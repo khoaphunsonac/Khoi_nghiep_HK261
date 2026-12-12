@@ -119,7 +119,8 @@ mark.sh{background:#ffe066;color:#000;border-radius:2px}
 .cheat .page ul{padding-left:15px}
 .cheat .page .blk{break-inside:avoid;margin-bottom:4px}
 .cheat .pg-title{column-span:all;font-weight:700;font-size:14px;border-bottom:2px solid var(--accent);margin-bottom:4px}
-.cheat .sheet2{margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)}
+.cheat .sheetb{margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)}
+.cheat .ak{font-size:.92em;line-height:1.35}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .fc{perspective:900px;height:150px;cursor:pointer}
 .fc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
@@ -155,8 +156,10 @@ mark.sh{background:#ffe066;color:#000;border-radius:2px}
   body.print-cheat #s51>h3,body.print-cheat #s51>.key,body.print-cheat .footer{display:none!important}
   body.print-cheat main{padding:0}
   body.print-cheat .cheat{border:0;padding:0;break-inside:auto}
-  body.print-cheat .cheat .page{font-size:9.2pt;line-height:1.25;columns:3;column-gap:5mm;column-fill:auto;height:277mm;overflow:hidden}
-  body.print-cheat .cheat .sheet2{break-before:page;border:0;margin:0;padding:0}
+  body.print-cheat .cheat .page{font-size:8.8pt;line-height:1.25;columns:3;column-gap:5mm;column-fill:auto;height:277mm;overflow:hidden}
+  body.print-cheat .cheat .sheetb{break-before:page;border:0;margin:0;padding:0}
+  body.print-cheat .cheat .page.p1{font-size:var(--fs1)}body.print-cheat .cheat .page.p2{font-size:var(--fs2)}body.print-cheat .cheat .page.p3{font-size:var(--fs3)}body.print-cheat .cheat .page.p4{font-size:var(--fs4)}
+  body.print-cheat{--fs1:8.3pt;--fs2:9pt;--fs3:9pt;--fs4:8.8pt}
   @page{size:A4;margin:9mm}
 }
 </style>
@@ -167,7 +170,7 @@ mark.sh{background:#ffe066;color:#000;border-radius:2px}
   <span class="brand">Khởi nghiệp · IM1021</span>
   <div class="search"><input id="q" type="search" placeholder="Tìm nhanh (vd: tiền tiêu, IRR, Hatton, SWOT)…" aria-label="Tìm nhanh"><span id="searchInfo"></span></div>
   <button class="ibtn" id="themeBtn" title="Đổi sáng/tối">◐ Sáng/tối</button>
-  <button class="ibtn" id="printCheat" title="In riêng bản nháp 2 tờ A4">🖨 In 2 tờ A4</button>
+  <button class="ibtn" id="printCheat" title="In riêng bản nháp 2 tờ A4 (4 mặt)">🖨 In 2 tờ A4 (4 mặt)</button>
  </div>
  <nav class="toc" id="toc"></nav>
 </header>
@@ -1204,64 +1207,153 @@ mark.sh{background:#ffe066;color:#000;border-radius:2px}
  <div class="stage-head"><h2>Chặng 5 · Mang vào phòng thi</h2><span class="when" data-when="5"></span><button class="donebtn" data-done="c5">Đánh dấu đã ôn</button></div>
 
  <article class="topic" id="s51">
-  <h3>1. Bản nháp 2 tờ A4 viết tay (chép lại theo bố cục này) <span class="src">Bấm "🖨 In 2 tờ A4" để in thử đúng khổ</span></h3>
+  <h3>1. Bản nháp 2 tờ A4 viết tay – 4 mặt (chép lại theo bố cục này) <span class="src">Bấm "🖨 In 2 tờ A4 (4 mặt)" để in thử đúng khổ</span></h3>
   <div class="key noprint">Gợi ý chép tay: mỗi tờ chia 2 cột; chữ nhỏ, dùng viết tắt (KH = khách hàng, SP = sản phẩm, DN = doanh nghiệp, NĐT = nhà đầu tư, NCC = nhà cung cấp, TT = thị trường). Ưu tiên <b>danh sách có thứ tự</b> và <b>con số</b> vì đề hay hỏi "bước nào", "bao nhiêu", "NGOẠI TRỪ".</div>
-  <div class="cheat"><div class="page">
-   <div class="pg-title">TỜ 1 – Tổng quan · Ý tưởng · Khả thi · Ngành (slide 1.1 → 2.2)</div>
-   <div class="blk"><h4>1.1 Khái niệm – quy trình</h4>
-    <p>ĐMST = sáng tạo + đổi mới trên nền sáng tạo, gắn thực tiễn thương mại. OECD 2005: SP · quy trình · tiếp thị · tổ chức. Cấp độ: gia tăng (cải tiến nhỏ liên tục) · duy trì · <b>phá vỡ (Grab)</b> · đột phá.</p>
-    <p>KN: gia tăng của cải + năng động tầm nhìn/thay đổi/sáng tạo + gắn SP. SME: 1 người, địa phương, tuyến tính. IDE: nhóm đa chuyên môn, toàn cầu, đường J (lỗ đầu).</p>
-    <p>Vai trò: động lực ĐMST · disruptor · vườn ươm nhân tài · cầu nối công nghệ. Quan trọng: việc làm, GDP, cạnh tranh QG, vốn (VC), ngành mới, lan tỏa.</p>
-    <p><b>6 bước:</b> ý tưởng&amp;cơ hội → khả thi TT&amp;SP (tiền tiêu, SP mẫu) → ngành&amp;cạnh tranh → MHKD (BMC) → vốn&amp;tài chính → KHKD.</p></div>
-   <div class="blk"><h4>1.2 Nhà KN – đội nhóm</h4>
-    <p>✓ đam mê · tập trung SP&amp;KH · kiên trì · am hiểu thực thi. ✗ sai lầm: bẩm sinh · thích mạo hiểm · vì tiền · phải trẻ · thích hào quang.</p>
-    <p>Tư duy: logic truyền thống = thói quen, kinh nghiệm (hạn chế vấn đề mới); phát triển = thận trọng, thích thử thách; sáng tạo = nhạy bén thay đổi. NKN ĐMST cần cả PT + ST. Không ngại <b>dấn thân</b>; khó <b>cân bằng gia đình</b>; không cần làm được mọi việc.</p>
-    <p>Tâm lý (6): thành đạt, chấp nhận chưa rõ, tầm nhìn, kiên định, hiệu quả cá nhân, linh hoạt; &gt;3 tốt, &lt;3 thấp. Holland RIASEC → NKN = <b>E+A+I</b>. Xu hướng: đồng ý 17–20. Liêm chính 12–60. Stress 0–56, ≥28 là stress.</p>
-    <p>Đội: có ý tưởng → tuyển (nhu cầu→ứng viên→phỏng vấn→chọn); có đội → tìm ý tưởng. Khó nhất: <b>cùng triết lý KD</b>. Pitch gọi vốn = ý tưởng tìm đội. Phối hợp (truyền thông, tin cậy, tri thức đa dạng) vs quan hệ chuyên môn (tin tri thức người khác, tri thức sâu). Mentor 4 GĐ: quan hệ&amp;nguyên tắc → định hướng ưu tiên → triển khai → kết thúc&amp;nâng cấp.</p></div>
-   <div class="blk"><h4>1.3 Ý tưởng – cơ hội</h4>
-    <p><b>Kéo</b>: nhu cầu KH → cải tiến công nghệ; rủi ro thấp; người nhiều KN ngành; dễ được chấp nhận. <b>Đẩy</b>: công nghệ mới → tìm TT; vốn lớn, rủi ro cao; mạnh công nghệ; cạnh tranh tốt hơn. KH chịu trả tiền &gt; công nghệ ưu việt. FacePass = cả 2.</p>
-    <p>Ý tưởng (Barringer) + niềm tin + suy xét + hành động → cơ hội. Cơ hội (Sarasvathy 2003): bán &gt; chi phí SX. Ardichvili: cảm nhận → nhận diện kết nối → tạo kết nối mới. Effectuation: tôi là ai/biết gì/biết ai → làm được gì → giao tiếp → cam kết bên liên quan → phương tiện/mục tiêu mới.</p>
-    <p>Tiếp cận: xu hướng MT (kinh tế · xã hội · công nghệ · chính sách–chính trị) · phỏng vấn · quan sát. <b>Quan sát trước, phỏng vấn sau.</b> Ý tưởng tốt ≠ cơ hội tốt (Sai). Cơ hội = thị trường + tài chính + năng lực (cả 3).</p></div>
-   <div class="blk"><h4>2.1.1 Khả thi thị trường</h4>
-    <p>Phân khúc: brainstorm → thu hẹp (7: có tiền, dễ tiếp cận, lý do mua, SP hoàn chỉnh nhờ đối tác, đối thủ mạnh, tạo đà, hợp nhóm) → nghiên cứu cơ bản. Hạng 1 = hấp dẫn nhất.</p>
-    <p>Tiền tiêu = KH đầu tiên mua; chiếm được → lan lân cận, đổi ít chi tiết. End user profile = tổng hợp nhiều người (ưu tiên cộng 100); persona = 1 người tiêu biểu nhất.</p>
-    <p>TAM = số người dùng cuối × DT/năm/người (100% thị phần). Top-down: thứ cấp, kim tự tháp ngược. Bottom-up: danh sách KH, khảo sát 1 khu → suy rộng. Checklist: đủ lớn, không quá lớn (truyền miệng), dòng tiền dương ~3 năm. CAGR. TT tiếp theo: SP mới–KH cũ / SP cũ–KH mới.</p></div>
-   <div class="blk"><h4>2.1.2 Khả thi sản phẩm</h4>
-    <p>Kiểm tra ý tưởng = đánh giá <b>tiềm năng giá trị</b>; 3 bước: chọn PP (phỏng vấn, quan sát) → khảo sát ≥ <b>300 KH</b> → chọn ý tưởng hứa hẹn nhất.</p>
-    <p>Vòng đời SP: nhu cầu&amp;xúc tác → tìm lựa chọn → phân tích lựa chọn → mua SP của bạn → trả tiền → <b>lắp đặt</b> → dùng&amp;nhận giá trị → xác nhận giá trị → mua thêm → nói cho người khác. (NH85: sau phân tích → "quyết định sử dụng thử".) Đánh giá vòng đời giúp <b>nhà KN</b> xây tình huống.</p>
-    <p>Mô tả tổng quát SP → nhóm hết hiểu lầm + <b>KH tiềm năng</b> hiểu để góp ý. Lượng hóa giá trị: hiện tại ↔ khả dĩ, ngôn ngữ KH.</p>
-    <p>SP mẫu = minh họa trực quan bước đầu; mục tiêu: nhận diện khái niệm SP nhanh, rõ, chính xác. Loại: vật lý–phân tích (hữu hình); tập trung–toàn diện (hoàn thiện). Risitano: đặc tả vấn đề → khái niệm → hiện thân (vật lý, hình học) → chi tiết (thông số).</p>
-    <p>Tư duy thiết kế (d.school): đồng cảm → xác định (POV: ai, nhu cầu tiềm ẩn, vì sao sâu sắc) → ý tưởng (không phê phán) → mẫu (đồng cảm, khám phá, kiểm tra, cảm hứng) → kiểm tra (không giải thích nhiều). Empathy map (NH90): <b>Thinks–Says–Feels–Does</b>.</p>
-    <p>Tinh gọn: <b>Build → Measure → Learn</b>. Olsen 6: KH mục tiêu → nhu cầu chưa phục vụ (giả thuyết) → đề xuất giá trị → MVP → mẫu → kiểm tra. Cơ hội = quan trọng cao + hài lòng thấp.</p></div>
-   <div class="blk"><h4>2.2 Ngành – cạnh tranh</h4>
-    <p>5 áp lực → hấp dẫn ngành → <b>có nên gia nhập</b>. Người mới: quy mô, khác biệt, vốn, chi phí, kênh, pháp lý. NCC: số NCC, chuyển đổi, SP thay thế, hội nhập <b>trước</b>. Người mua: ít hơn NCC, chi phí, tiêu chuẩn hóa, hội nhập <b>sau</b>. Thay thế: lựa chọn, giá, chi phí chuyển đổi. Nội ngành: số đối thủ, khác biệt, tăng trưởng, chi phí cố định. KHÔNG có năng lực tài chính NKN. Thứ tự: mua → NCC → mới → thay thế → nội ngành.</p>
-    <p>Giá trị cốt lõi: duy nhất · quan trọng · phát triển theo thời gian. Đối thủ: trực tiếp · gián tiếp · tương lai (không có quá khứ). 6 nguồn tin: hội chợ, mua SP đối thủ, web/MXH, Google alert, sách báo blog, hỏi KH.</p>
-    <p>SWOT: S,W trong; O,T ngoài. SO dùng S nắm O · WO dùng O khắc phục W · ST dùng S chặn T · WT phòng thủ. Mục đích: xây chiến lược. Nguy cơ = yếu tố ngoài bất lợi.</p></div>
-   </div><div class="page sheet2">
-   <div class="pg-title">TỜ 2 – MHKD · Tài chính · Vốn &amp; Pitch · KHKD · Mẹo (slide 2.3 → 3.3)</div>
+  <div class="cheat"><div class="page p1">
+   <div class="pg-title">TỜ 1 · MẶT TRƯỚC – Tổng quan · Nhà KN &amp; đội nhóm · Ý tưởng &amp; cơ hội (slide 1.1 → 1.3)</div>
+   <div class="blk"><h4>1.1 Đổi mới sáng tạo (ĐMST)</h4>
+    <p>ĐMST = "sáng tạo" + "đổi mới trên nền tảng sáng tạo": biến ý tưởng mới, có tiềm năng giá trị thành cái mới (công nghệ, quy trình, MHKD) có ích cho cộng đồng, hoàn thiện tới tối ưu năng suất &amp; giá trị, <b>gắn thực tiễn thương mại</b>.</p>
+    <p><b>OECD 2005 (Oslo Manual)</b>: ĐMST = <i>ứng dụng</i> SP (hàng hóa/dịch vụ) hoặc quy trình mới/cải tiến đáng kể, PP tiếp thị mới, PP tổ chức mới vào thực tiễn KD, tổ chức nơi làm việc, quan hệ đối ngoại.</p>
+    <p>Theo <b>đối tượng</b>: SP · quy trình · tiếp thị · tổ chức. Theo <b>cấp độ</b>: gia tăng (cải tiến nhỏ, liên tục) · duy trì · <b>phá vỡ (Grab)</b> · đột phá (radical/breakthrough).</p>
+    <p>"Tất cả đổi mới đều là kết quả sáng tạo" → <b>Sai</b>. Tư duy logic truyền thống hạn chế khi giải quyết vấn đề mới → <b>Đúng</b>.</p></div>
+   <div class="blk"><h4>Khởi nghiệp – nhà KN – DN KN</h4>
+    <p><b>Khởi nghiệp</b>: thành lập, tổ chức, quản lý DN mới, tạo SP cho thị trường. 3 đặc điểm: tạo <b>gia tăng của cải</b> · quá trình <b>năng động của tầm nhìn, thay đổi, sáng tạo</b> · <b>gắn với một SP</b> → câu "KN là quá trình" chọn <b>cả 3</b>.</p>
+    <p><b>Nhà KN</b>: có ý tưởng tiềm năng có giá trị → quyết định KN để biến thành SP; phải nhận diện cơ hội → ý tưởng SP → phân tích, đánh giá → quyết định khai thác. Câu "nhà KN là người" → <b>cả 3</b>.</p>
+    <p><b>SME</b>: thường 1 người sáng lập, nhóm nhỏ thân (gia đình), thị trường địa phương, tăng <b>tuyến tính</b>. <b>DN ĐMST (IDE)</b>: nhóm nhiều thành viên đa chuyên môn, thị trường khu vực/toàn cầu, đồ thị <b>chữ J</b> (lỗ đầu → tăng mạnh). DN ĐMST chắc có lãi năm đầu → <b>Sai</b>.</p></div>
+   <div class="blk"><h4>Vai trò · tầm quan trọng · quy trình</h4>
+    <p><b>4 vai trò</b>: động lực ĐMST · tác nhân "phá vỡ" (disruptor – buộc công ty lớn thay đổi) · vườn ươm nhân tài &amp; ý tưởng · cầu nối hấp thụ công nghệ mới.</p>
+    <p><b>6 tầm quan trọng</b>: việc làm mới chất lượng cao · GDP · năng lực cạnh tranh quốc gia · thu hút vốn (VC) · hình thành ngành mới · lan tỏa tinh thần KN → cần <b>hệ sinh thái</b> (chính sách, vốn, giáo dục).</p>
+    <p>Cần DN ĐMST vì: cạnh tranh khốc liệt, thế giới nhiều vấn đề, đòi hỏi thị trường tăng; NGOẠI TRỪ "lao động được đào tạo tốt hơn".</p>
+    <p><b>Quy trình 6 GĐ</b>: ① ý tưởng &amp; phân tích cơ hội (quan sát MT, nhu cầu chưa đáp ứng, chính sách mới; sở hữu công nghệ mới → đánh giá sơ bộ) ② khả thi TT &amp; SP (phân khúc, <b>tiền tiêu</b>, SP mẫu, tinh gọn, tư duy thiết kế) ③ ngành &amp; cạnh tranh (năng lực, vị thế) ④ MHKD (tạo – chuyển giao – thu hồi giá trị; <b>BMC</b>) ⑤ nguồn vốn &amp; tài chính (dự báo; vốn tự có, thiên thần, VC) ⑥ KHKD (tổng hợp, lộ trình nội bộ + thuyết phục NĐT, ngân hàng).</p></div>
+   <div class="blk"><h4>1.2 Nhà KN thành công &amp; tư duy</h4>
+    <p>✓ <b>4 đặc điểm</b>: đam mê mãnh liệt (tin DN ảnh hưởng tích cực) · tập trung SP &amp; KH · kiên trì bất chấp thất bại · am hiểu thực thi.</p>
+    <p>✗ <b>5 quan niệm sai</b>: bẩm sinh không rèn được · thích mạo hiểm · vì tiền · phải trẻ trung · thích hào quang.</p>
+    <p><b>Tư duy</b> (ngân hàng): logic truyền thống = thói quen, kinh nghiệm · phát triển = <b>thận trọng</b>, <b>muốn việc thử thách</b>, liên tục học · sáng tạo = <b>nhạy bén với thay đổi MT</b>. NKN ĐMST cần <b>cả</b> phát triển + sáng tạo.</p>
+    <p>NKN KHÔNG ngại <b>dấn thân</b> · NGOẠI TRỪ <b>tiêu tiền thoải mái</b> · KHÔNG quan trọng: <b>làm được mọi việc của DN</b> · khó xảy ra: <b>cân bằng gia đình–công việc</b>. Cần kỹ năng làm việc trong <b>bất định</b>.</p></div>
+   <div class="blk"><h4>Chuẩn bị cá nhân (các bài tự đánh giá)</h4>
+    <p><b>6 đặc điểm tâm lý</b>: nhu cầu thành đạt · chấp nhận điều chưa rõ ràng · tầm nhìn · kiên định · hiệu quả cá nhân · linh hoạt. Thang 1–5: &gt;3 khá tốt, gần 5 thế mạnh, &lt;3 thấp.</p>
+    <p><b>Holland (6 kiểu)</b>: R thực tế · I nghiên cứu · A nghệ sĩ · S xã hội · E dám nghĩ dám làm · C công chức → NKN nên kết hợp <b>E + A + I</b>.</p>
+    <p>Xu hướng KN: đồng ý <b>17–20</b> phát biểu. Kinh nghiệm–kỹ năng: "đồng ý" = điểm mạnh; ma trận mạnh/yếu do <b>chính mình và người biết rõ mình</b> nhận diện. Liêm chính: <b>12–60</b> (cao = liêm chính). Stress: <b>0–56</b>, TB 28, <b>≥ 28</b> là stress.</p>
+    <p>Cân bằng: quản lý thời gian, cân bằng mục tiêu, giao việc, làm tại nhà, kết bạn cộng đồng KN/cố vấn/NCC, thời gian riêng, kết hợp công tác + giải trí + gia đình.</p></div>
+   <div class="blk"><h4>Đội nhóm &amp; cố vấn</h4>
+    <p>2 cách: <b>có ý tưởng → tìm người</b> (hiểu nhu cầu → tìm ứng viên → phỏng vấn → chọn) · <b>có đội sẵn → tìm ý tưởng</b> (gia đình, bạn học, đồng nghiệp, KH chung; dễ thấy cơ hội trong ngành đang làm). Cùng chức năng → mời thêm người khác chức năng.</p>
+    <p>Khó nhất: tìm người <b>cùng triết lý KD</b>. Đi pitching gọi vốn = <b>ý tưởng tìm đội</b>.</p>
+    <p>QT <b>phối hợp</b>: truyền thông · tin cậy · phối hợp tri thức đa dạng. QT <b>quan hệ chuyên môn</b>: tin tri thức người khác · tri thức sâu hơn cho đội. Thay đổi đội khi: đạt mốc (thành lập, SP vào TT, lên sàn) · khủng hoảng, quyết định khó · nhu cầu thay đổi được nhận ra.</p>
+    <p><b>Mentor–mentee</b>: tương tác 2 chiều, chia sẻ tự nguyện; mentor bận. <b>4 GĐ</b>: xây quan hệ &amp; đồng thuận nguyên tắc → định hướng vấn đề ưu tiên → triển khai giải quyết → kết thúc &amp; nâng cấp mục tiêu.</p></div>
+   <div class="blk"><h4>1.3 Ý tưởng: kéo vs đẩy</h4>
+    <p><b>Thị trường kéo</b>: đã biết nhu cầu KH → SP qua cải tiến, đổi mới công nghệ của mình; hợp người nhiều kinh nghiệm ngành; <b>rủi ro thấp</b>; SP dễ được chấp nhận. VD DataBrain – FacePass.</p>
+    <p><b>Công nghệ đẩy</b>: khái niệm/công nghệ mới → tạo TT mới; hợp người mạnh công nghệ, R&amp;D; <b>vốn lớn, rủi ro cao</b> (chưa có KH); cạnh tranh tốt hơn. VD GCalls (nút gọi trên website). FacePass = <b>cả kéo + đẩy</b>. KH chịu trả tiền <b>quan trọng hơn</b> công nghệ ưu việt.</p>
+    <p><b>6 câu hỏi then chốt</b>: vấn đề cấp bách? KH trả bao nhiêu? bao nhiêu người gặp? cạnh tranh gay gắt? lợi thế cạnh tranh? giải bài toán lợi nhuận?</p>
+    <p><b>Điểm tựa bản thân (8)</b>: tri thức · năng lực · mối quan hệ · tài sản tài chính · tiếng tăm · kinh nghiệm làm việc · đam mê thị trường · cam kết.</p></div>
+   <div class="blk"><h4>Cơ hội khởi nghiệp</h4>
+    <p><b>Ý tưởng</b> (Barringer 2016): ý nghĩ/ấn tượng/ý niệm + niềm tin + suy xét cẩn trọng + hành động → cơ hội. <b>Cơ hội</b> (Sarasvathy 2003): SP/DV, nguyên vật liệu, cách tổ chức mới được bán <b>giá cao hơn chi phí SX</b>. Cơ hội xuất phát từ <b>nỗi đau KH</b>.</p>
+    <p><b>Ardichvili 2003</b>: cảm nhận nhu cầu/tài nguyên chưa khai thác tối ưu → nhận diện kết nối → tạo kết nối mới phù hợp nhất.</p>
+    <p><b>Effectuation (Sarasvathy 2001)</b>: tôi là ai/biết gì/biết ai → tôi làm được gì → giao tiếp với người biết/gặp → cam kết các bên → phương tiện mới (mở rộng nguồn lực) / mục tiêu mới (quy tụ ràng buộc) → DN, TT mới.</p>
+    <p><b>Tiếp cận</b>: quan sát xu hướng (kinh tế · xã hội · tiến bộ công nghệ · chính sách–chính trị) · phỏng vấn (hiểu suy nghĩ; khó tiếp cận, miễn cưỡng, dữ liệu ít) · quan sát (tin cậy, tự nhiên; khó tổng quát, không thấy thái độ, chủ quan). <b>Quan sát trước, phỏng vấn sau</b>.</p>
+    <p>Ý tưởng tốt → cơ hội tuyệt vời: <b>Sai</b>. Thành cơ hội khi đáp ứng TT + phù hợp tài chính + phù hợp năng lực (<b>cả 3</b>). Cơ hội tốt phải khả thi thực tế &amp; tài chính: <b>Đúng</b>. Không cần NC thị trường: <b>Sai</b>. SP bắt buộc đột phá: <b>Sai</b>. Đánh giá cơ hội TT KHÔNG hỏi "<b>bao nhiêu đối thủ</b>".</p></div>
+
+  </div><div class="page sheetb p2">
+   <div class="pg-title">TỜ 1 · MẶT SAU – Khả thi thị trường &amp; sản phẩm (slide 2.1.1 → 2.1.2)</div>
+   <div class="blk"><h4>2.1.1 Phân khúc thị trường</h4>
+    <p>Chia TT thành các đoạn; mỗi đoạn <b>đồng nhất nhu cầu</b>, <b>phản ứng như nhau</b> với tiếp thị; dựa trên nhu cầu SP, đặc tính KH, hành vi tiêu dùng.</p>
+    <p><b>3 GĐ</b>: ① phát ý tưởng (brainstorm) → ② thu hẹp → ③ nghiên cứu cơ bản (tiếp xúc, lắng nghe KH; bảng: người dùng cuối, ứng dụng, lợi ích, KH tiềm năng, đặc tính TT, đối tác, quy mô, đối thủ, giá trị bổ sung). VD: bút 3D PHANToM của SensAble.</p>
+    <p><b>7 tiêu chí thu hẹp</b>: KH có tiền? (không tiền = không hấp dẫn) · đội bán hàng dễ tiếp cận? · KH có lý do thích đáng để mua? · có SP hoàn chỉnh ngay nhờ đối tác? · có đối thủ đủ mạnh ngăn cản? · tạo đà chiếm phân khúc khác? · hợp giá trị, đam mê nhóm sáng lập?</p>
+    <p>Bảng chọn tiền tiêu: chấm Rất tốt → Rất kém; <b>mức hạng 1 = hấp dẫn nhất … 4 = ít nhất</b>; ghi yếu tố quyết định chính. SensAble chọn thiết kế công nghiệp (đồ chơi &amp; giày dép).</p></div>
+   <div class="blk"><h4>Thị trường tiền tiêu (beachhead)</h4>
+    <p>TT mà khi chiếm ưu thế, DN có sức mạnh chiếm TT lân cận bằng cách <b>thay đổi ít chi tiết SP</b>. Ngân hàng: tiền tiêu = <b>những KH đầu tiên sẽ mua SP</b>. Xác định: nhóm KH đầu tiên + tiêu chuẩn của họ + mình cần gì ở họ (cả 3).</p>
+    <p><b>3 câu hỏi phân đoạn</b>: KH mua SP tương tự, kỳ vọng giá trị tương tự? · đội bán chuyển KH vẫn hiệu quả? · có truyền miệng?</p>
+    <p>Thấu hiểu KH để biết: phân khúc hợp năng lực, hành vi mua, đặc điểm ảnh hưởng quá trình mua; KHÔNG để biết lợi nhuận từ KH. Phân tích TT cần: chân dung người dùng cuối, phân khúc mục tiêu, nhu cầu tiền tiêu; KHÔNG cần "ai đang bán và lời thế nào".</p></div>
+   <div class="blk"><h4>Chân dung người dùng cuối &amp; persona</h4>
+    <p><b>End user profile</b> = tổng hợp nhiều cá nhân đại diện KH mục tiêu, giống nhất KH cơ bản của tiền tiêu. Mục: nhân khẩu (giới, tuổi, thu nhập, địa lý, chức danh, học vấn…) · tâm lý (khát vọng, nỗi sợ, động lực, thói quen, giá trị) · SP mua cùng · nơi lui tới · thói quen hằng ngày · <b>ưu tiên (trọng số cộng = 100)</b>. Câu hỏi gợi ý: động cơ? sợ gì? người hùng? đọc/xem gì?</p>
+    <p><b>Persona</b> = <b>1 người tiêu biểu nhất</b> trong chân dung: chọn 1 người dùng cuối → mô tả chi tiết → mọi người trong DN hiểu, tham chiếu thường xuyên. Bảng 8 mục: tên, đến từ đâu, thiên kiến (bias) &amp; cách giảm, cách tiếp cận, điểm mạnh, điểm yếu, có phải persona tốt nhất. GCalls: BOD, trưởng phòng KD/CSKH/IT/tiếp thị; nỗi sợ = chất lượng cuộc gọi, mất dữ liệu.</p></div>
+   <div class="blk"><h4>TAM &amp; thị trường tiếp theo</h4>
+    <p><b>TAM</b> = tổng doanh thu nếu chiếm <b>100% thị phần</b> = <b>số người dùng cuối × DT/năm mỗi người</b>.</p>
+    <p>Bước 1 – số người dùng cuối: <b>top-down</b> (nghiên cứu thứ cấp, báo cáo; <b>kim tự tháp ngược</b>; vd dân số TP.HCM × % nữ × % 28–40 × % văn phòng) + <b>bottom-up</b> (danh sách KH, hiệp hội; khảo sát 1 khu rồi suy ra; vd tổng trẻ em × 25% × 80%).</p>
+    <p>Bước 2 – DT/người: KH đang chi gì (giá, số lượng, vòng đời SP) · ngân sách sẵn có · so sánh SP tương tự ở TT khác. VD SensAble: chi tiêu/nhà thiết kế khoảng 9.000 USD/năm (Mỹ) → TAM Mỹ ≈ 20,25 triệu USD/năm.</p>
+    <p>Xét thêm: chia nhỏ TAM, khả năng sinh lời, thời gian chinh phục, <b>CAGR</b> (tăng trưởng kép hằng năm), thị phần dự kiến.</p>
+    <p><b>Checklist</b>: đủ lớn? · hợp lý, <b>không quá lớn</b>, hợp truyền miệng? · dòng tiền dương trong khoảng <b>3 năm</b>? · vẫn tốt như ban đầu?</p>
+    <p><b>TT tiếp theo</b>: bán SP mới cho KH hiện tại · hoặc SP cơ bản (chỉnh) cho KH mới → lập bảng TAM &amp; thứ tự ưu tiên.</p></div>
+   <div class="blk"><h4>2.1.2 Kiểm tra ý tưởng SP</h4>
+    <p>Đánh giá <b>tiềm năng giá trị</b> qua nhiều khía cạnh → xem xét, hiệu chỉnh, thay đổi ý tưởng từ phản hồi (KH tiềm năng, chuyên gia, xu hướng ngành). ① chọn PP (phỏng vấn, quan sát/khảo sát) → ② thiết kế &amp; kiểm tra phản hồi, ≥ <b>300 KH mục tiêu</b> → ③ chọn ý tưởng hứa hẹn nhất.</p></div>
+   <div class="blk"><h4>Tình huống sử dụng vòng đời SP</h4>
+    <p>Giúp <b>nhà KN</b> xây tình huống KH mua &amp; dùng SP xuyên suốt vòng đời; vạch quy trình cho persona rồi kiểm tra với KH khác.</p>
+    <p><b>10 bước</b>: ① nhận diện nhu cầu &amp; xúc tác hành động ② tìm ra các lựa chọn ③ <b>phân tích các lựa chọn</b> ④ mua SP của bạn ⑤ trả tiền ⑥ <b>lắp đặt</b> ⑦ sử dụng &amp; nhận giá trị ⑧ xác nhận giá trị ⑨ mua nhiều hơn ⑩ nói cho nhiều người khác.</p>
+    <p>Ngân hàng NH85: sau nhận diện–phân tích lựa chọn → "<b>quyết định sử dụng thử</b>".</p></div>
+   <div class="blk"><h4>Mô tả SP &amp; lượng hóa giá trị</h4>
+    <p><b>Mô tả tổng quát</b> (hình, sơ đồ, quy trình) → loại hiểu lầm trong nhóm + <b>KH tiềm năng hiểu rõ SP để góp ý</b>. Bảng lợi ích theo ưu tiên #1–#3: giá trị mới → tính năng → chức năng → lợi ích (GCalls: click-to-call, hiển thị thông tin KH, SMS brandname).</p>
+    <p><b>Lượng hóa tuyên bố giá trị</b>: tập trung điều KH muốn (không sa vào công nghệ); <b>trạng thái hiện tại ↔ khả dĩ</b> bằng ngôn ngữ KH. VD GCalls: 27 phút/cuộc → khoảng 6 phút nhờ tự động hóa.</p></div>
+   <div class="blk"><h4>Sản phẩm mẫu</h4>
+    <p>= <b>minh họa trực quan bước đầu</b> cho SP hoàn thiện; phiên bản gần đúng; thực thể (hữu hình/vô hình) thể hiện ≥ 1 đặc tính; có thể là giấy, video, bản vẽ giao diện. Là công cụ <b>học &amp; giao tiếp</b>; mục tiêu: <b>nhận diện khái niệm SP nhanh, rõ, chính xác hơn</b>. Không phải SP hoàn thiện để bán/tặng/cho mượn.</p>
+    <p>Phân loại: hữu hình (<b>vật lý – phân tích</b>) · hoàn thiện (<b>tập trung – toàn diện</b>).</p>
+    <p><b>Risitano 2011</b>: đặc tả vấn đề (ý tưởng, yêu cầu KH, TT, chiến lược) → thiết kế khái niệm (trừu tượng, tính năng chủ đạo) → hiện thân (vật lý, hình học trực quan) → chi tiết (đầy đủ thông số).</p></div>
+   <div class="blk"><h4>Tư duy thiết kế (d.school 2016)</h4>
+    <p>① <b>Đồng cảm</b> (biểu đồ thấu cảm: nghĩ &amp; cảm nhận · nghe · nhìn · nói &amp; làm · mong muốn · nỗi đau; ngân hàng NH90: <b>Thinks–Says–Feels–Does</b>) ② <b>Xác định vấn đề</b> – POV: ai là người dùng · nhu cầu tiềm ẩn chưa thỏa mãn · vì sao sâu sắc; "KH ___ cần giải pháp để ___ bởi vì ___" ③ <b>Tìm ý tưởng</b> – không phê phán; "Làm thế nào chúng ta có thể…?" ④ <b>Tạo mẫu</b> – 4 mục đích: đồng cảm · khám phá · kiểm tra · cảm hứng ⑤ <b>Kiểm tra</b> – cho trải nghiệm, <b>không giải thích nhiều</b>, đề nghị so sánh.</p></div>
+   <div class="blk"><h4>Khởi nghiệp tinh gọn</h4>
+    <p>Vòng lặp <b>Build → Measure → Learn</b> (Blank 2015). Tamboryn 2017: kết hợp tư duy thiết kế + tinh gọn.</p>
+    <p><b>Olsen 2015, 6 bước</b>: KH mục tiêu (phân khúc hoặc vòng đời chấp nhận công nghệ: đổi mới → thích nghi nhanh → chấp nhận sớm → muộn → lạc hậu) → nhu cầu chưa phục vụ (giả thuyết "KH X thấy lợi ích Y đáng giá") → đề xuất giá trị → tính năng <b>MVP</b> → tạo mẫu → kiểm tra với KH.</p>
+    <p>Ma trận: quan trọng cao + hài lòng thấp = <b>cơ hội</b>; cao + cao = cạnh tranh; quan trọng thấp = không đáng/theo sau.</p></div>
+
+  </div><div class="page sheetb p3">
+   <div class="pg-title">TỜ 2 · MẶT TRƯỚC – Ngành &amp; cạnh tranh · Mô hình kinh doanh (slide 2.2 → 2.3)</div>
+   <div class="blk"><h4>2.2 Cạnh tranh – 5 áp lực (Porter)</h4>
+    <p>Cạnh tranh – góc <b>quản lý</b>: SX &amp; bán SP chất lượng cao, giá thấp so với đối thủ trong nước, quốc tế; góc <b>kinh tế học</b>: sức mạnh kinh tế chống đối thủ trên TT quốc tế không biên giới.</p>
+    <p>5 áp lực → hiểu cấu trúc ngành → mức hấp dẫn → <b>có nên gia nhập</b>. Áp lực càng cao → lợi nhuận ngành càng thấp.</p>
+    <p><b>Người mới</b>: kinh tế nhờ quy mô · khác biệt hóa · yêu cầu vốn · lợi thế chi phí không phụ thuộc quy mô · tiếp cận kênh phân phối · rào cản pháp lý.</p>
+    <p><b>NCC</b>: số NCC · chi phí chuyển đổi · hấp dẫn SP thay thế · hội nhập <b>về phía trước</b>.</p>
+    <p><b>Người mua</b>: người mua ít hơn NCC · chi phí người mua · tiêu chuẩn hóa SP NCC · hội nhập <b>về phía sau</b>.</p>
+    <p><b>SP thay thế</b>: nhiều lựa chọn? · giá SP thay thế · chi phí chuyển đổi KH.</p>
+    <p><b>Nội ngành</b>: số đối thủ · mức khác biệt SP · tốc độ tăng trưởng ngành · chi phí cố định.</p>
+    <p><b>3 bước</b>: định nghĩa ngành → mô tả hiện tại theo thứ tự <i>mua → NCC → mới → thay thế → nội ngành</i> → dự đoán thay đổi &amp; ảnh hưởng lợi nhuận biên.</p>
+    <p>KHÔNG phân tích "năng lực tài chính NKN"; không ước lượng lợi nhuận, nhân sự, cung–cầu.</p></div>
+   <div class="blk"><h4>Giá trị cốt lõi &amp; định vị</h4>
+    <p>Giá trị cốt lõi = tri thức kỹ năng tạo SP tốt hơn, <b>rất khó sao chép</b>: <b>duy nhất · quan trọng · phát triển theo thời gian</b>.</p>
+    <p>5 bài thực hành: ① hỏi khám phá (điều bên liên quan quan tâm / mục đích tồn tại) ② giá trị cá nhân → chung (hỏi nhóm nhỏ → giá trị chia sẻ → kiểm tra → chia sẻ toàn công ty → hoàn thiện) ③ đồng thuận (nhóm nhỏ → phân tích → so sánh → xác nhận) ④ gắn hành động → quy tắc đạo đức, đào tạo ⑤ kiểm tra cam kết – không đạt thì <b>sửa hành vi nhân viên</b>, không cắt giá trị.</p>
+    <p>Đối thủ: <b>trực tiếp · gián tiếp · tương lai</b> (KHÔNG có quá khứ). Phân tích cạnh tranh: ai là đối thủ, họ cạnh tranh bằng gì, mình đáp lại bằng gì (không hỏi vốn).</p>
+    <p>6 nguồn tin: hội nghị/triển lãm · mua SP đối thủ (hiểu cách phục vụ KH) · website/MXH · cảnh báo e-mail Google · sách, tạp chí, blog · trò chuyện KH. Vẽ biểu đồ vị thế cạnh tranh.</p></div>
+   <div class="blk"><h4>SWOT</h4>
+    <p>Mục đích: dùng S bên trong tận dụng O, tránh T, khắc phục W → <b>xây dựng chiến lược</b>. S, W = bên trong; O, T = bên ngoài. Nguy cơ = <b>yếu tố bên ngoài bất lợi</b> (yếu kém nhân sự/công nghệ là W).</p>
+    <p>O: TT nở rộ · đối thủ chậm chạp, yếu kém, tiếng xấu · xu hướng công nghệ, toàn cầu · hợp đồng, đối tác · mùa, thời tiết · chính sách, luật. T: đối thủ tiềm tàng · giá NCC · công nghệ ảnh hưởng xấu · hành vi KH đổi · xu thế TT.</p>
+    <p><b>SO</b> dùng S nắm O · <b>WO</b> dùng O khắc phục W · <b>ST</b> dùng S ngăn T · <b>WT</b> phòng thủ giảm W tránh T. Ngân hàng: SWOT hỗ trợ GĐ <b>phân tích cạnh tranh</b>.</p></div>
    <div class="blk"><h4>2.3 Mô hình kinh doanh</h4>
-    <p>MHKD = tạo, chuyển giao, nắm bắt giá trị. Mọi tổ chức đều có. Nghĩa hẹp = <b>mô hình doanh thu</b>. Xác định sau đánh giá sơ bộ ý tưởng.</p>
-    <p>Chuẩn: bán lẻ truyền thống (Walmart, Amazon, Tiki, Shopee) · NSX/bán lẻ (Tesla, Apple, Vinamilk) · nhượng quyền (KFC, Highlands, Urban Station). Phá vỡ: TT mới (Xerox, Google Ads) · bình dân giá rẻ vừa đủ (Southwest, Ryanair) · bình dân đơn giản tiện (Grab, Xanh SM, Bee). Xerox 1958: bán → cho thuê. Thuê bao: phí định kỳ. Đa phương: ≥2 nhóm KH + phụ thuộc. Ngách: 1 phân khúc riêng.</p>
-    <p>Công cụ: bản đồ MT (zoom out) · BMC · VPC (zoom in).</p>
-    <p><b>BMC 9 khối</b>: HOW (đối tác chính – cung cấp nguồn lực; hoạt động chính – không thuê ngoài; nguồn lực chính – tài sản quan trọng nhất, đối thủ phải bắt chước) · WHAT (tuyên bố giá trị) · WHO (quan hệ KH, kênh, phân khúc KH) · chi phí (chỉ ghi tên) · doanh thu. 3 nhóm: tiếp thị – vận hành – tài chính. Không có "chi phí đầu tư ban đầu".</p>
-    <p><b>VPC</b> = phóng to VP + CS. Hồ sơ KH: jobs · pains · gains (KH mong muốn). Bản đồ giá trị: SP&amp;DV · pain relievers · gain creators.</p>
-    <p><b>Bản đồ MT</b> (bên ngoài): xu hướng chính (công nghệ, luật định, văn hóa–XH, kinh tế–XH) · lực lượng TT (phân khúc, nhu cầu, vấn đề TT, <b>chi phí chuyển đổi</b>, hấp dẫn DT) · lực lượng ngành (<b>NCC &amp; chuỗi giá trị</b>, bên liên quan, đối thủ, đối thủ mới, thay thế) · kinh tế vĩ mô (TT toàn cầu, TT vốn, hàng hóa&amp;nguồn lực, hạ tầng). KHÔNG có "lực lượng xã hội".</p>
-    <p>Phát triển MHKD: BMC ban đầu → kiểm định giá trị với KH → kiểm định SP (prototype/MVP) → xoay chuyển đến khi mở rộng.</p></div>
-   <div class="blk"><h4>3.1 Tài chính</h4>
-    <p>Doanh thu: bán/thuê, phí DV/thuê bao, cấp phép/nhượng quyền, môi giới/quảng cáo. Giá cố định (niêm yết, tính năng, phân khúc, khối lượng) vs linh hoạt (thương lượng, đấu giá, thị trường, tồn kho–thời gian). Định giá theo <b>giá trị</b>, <b>cao rồi giảm</b>.</p>
-    <p>5 nhóm: tín đồ CN (mua đầu tiên) → tiếp nhận sớm (không nhạy giá, muốn đặc biệt) → số đông sớm (quy mô, điểm giá chính) → số đông trễ (rõ ràng, chắc chắn) → bảo thủ.</p>
-    <p>LTV = Σ PV lợi nhuận gộp, 5 năm đầu. COCA = (TMSE − IBSE)/KH mới; nhỏ càng tốt. <b>LTV : COCA ≥ 3 : 1</b> (David Skok).</p>
-    <p>NPV ≥ 0 · IRR ≥ r · PP ≤ yêu cầu ⇒ khả thi. PP = năm trước khi hoàn vốn + phần còn thiếu / CF năm sau (vd 3 + 369,6/437 ≈ 3,85). Excel có NPV, IRR; không có PP. 5 bước: nhận diện → gán giá trị → dòng tiền → tính chỉ số → phân tích. Chìm = đã chi, không thu hồi; cơ hội = lợi ích bỏ lỡ. TV = CF(t+1)/(r − g).</p></div>
-   <div class="blk"><h4>3.2 Nguồn vốn – pitching</h4>
-    <p>Vì: dòng tiền (chi trước có DT) · đầu tư lớn · R&amp;D 3–5 năm. Cá nhân (quỹ riêng, gia đình, bootstrapping) · chủ sở hữu (thiên thần, VC, IPO) · vay (NH, online, P2P, tín dụng NCC, factoring) · khác (crowdfunding, leasing, grant, đối tác chiến lược).</p>
-    <p>Elevator: ≤2 phút, ≤300 từ, khái niệm, WHAT; bất kỳ NĐT, bất kỳ đâu. On-stage: có điều kiện, đầy đủ, demo (bài tập ≤15 phút). Hatton 2007: điểm mạnh/yếu của đội khi pitch.</p>
-    <p>12 slide: tiêu đề · mô tả công ty · vấn đề · giải pháp · cơ hội TT (TAM–SAM–<b>SOM</b> quyết định) · thu hút KH · cạnh tranh (CPM) · MHKD · cột mốc · tài chính (3–5 năm, NPV, IRR, PP) · đội · <b>kêu gọi</b> (tiền, % cổ phần, dùng vốn) + phụ lục Q&amp;A.</p></div>
+    <p>MHKD = cách DN <b>tạo ra, chuyển giao, nắm bắt giá trị</b> từ các bên liên quan. <b>Mọi tổ chức đều có</b>. Nghĩa hẹp = cách "kiếm cơm" = <b>mô hình doanh thu</b>/lợi nhuận. Xác định <b>sau đánh giá sơ bộ ý tưởng</b>. MHKD tốt nhất: mô tả hiệu quả giá trị tạo cho các bên + hành động cần thiết.</p>
+    <p><b>Chuẩn</b>: bán lẻ truyền thống (bán SP hãng khác giá cao hơn; Walmart, Amazon, Zappos, Tiki, Shopee) · NSX/bán lẻ (Tesla, Apple, Vinamilk) · nhượng quyền (KFC, Highlands, Urban Station).</p>
+    <p><b>Phá vỡ</b>: đột phá TT mới (TT chưa tồn tại; Xerox, Google Ads) · đột phá bình dân: giá rẻ vừa đủ (Southwest, Ryanair) hoặc đơn giản, rẻ, tiện (Grab, Xanh SM, Bee).</p>
+    <p>Ngân hàng: Xerox 1958 <b>bán → cho thuê</b> · thuê bao = phí tháng/quý/năm · đa phương = ≥2 nhóm KH <b>và</b> phụ thuộc · ngách = 1 phân khúc riêng.</p></div>
+   <div class="blk"><h4>BMC – 9 khối</h4>
+    <p>Bản tốc ký bằng hình ảnh; 9 thành phần; 3 nhóm <b>tiếp thị – vận hành – tài chính</b>; HOW (KP, KA, KR) · WHAT (VP) · WHO (CR, CH, CS).</p>
+    <p><b>Phân khúc KH</b>: tạo giá trị cho ai, ai quan trọng nhất; càng cụ thể càng tốt. <b>Tuyên bố giá trị</b>: gói SP/DV, giải quyết vấn đề gì, thỏa mãn nhu cầu nào; không chỉ là danh sách tính năng – phải <b>mang lợi ích, giảm đau</b>. <b>Kênh</b>: tiếp cận &amp; phân phối giá trị, từ thông tin đến giao hàng; kênh hiệu quả kinh tế nhất. <b>Quan hệ KH</b>: duy trì &amp; phát triển (biết, nhớ, mua lặp, tăng doanh số). <b>Dòng doanh thu</b>: KH trả cho giá trị gì, trả thế nào, đóng góp bao nhiêu.</p>
+    <p><b>Hoạt động chính</b>: cốt lõi, chiến lược, <b>không thuê ngoài</b>. <b>Nguồn lực chính</b>: <b>tài sản quan trọng nhất</b>; đối thủ phải bắt chước. <b>Đối tác chính</b>: đóng vai trò chính / <b>cung cấp nguồn lực</b>, năng lực ngoài cốt lõi (thuê). <b>Cơ cấu chi phí</b>: chi phí, nguồn lực, hoạt động đắt nhất; <b>chỉ ghi tên, không ghi số tiền</b>. KHÔNG có khối "chi phí đầu tư ban đầu".</p></div>
+   <div class="blk"><h4>VPC &amp; bản đồ môi trường</h4>
+    <p>Zoom out: <b>bản đồ MT</b> · giữa: BMC · zoom in: <b>VPC</b> = phóng to <b>tuyên bố giá trị + phân khúc KH</b>. VD: VPC của Uber cho người đi xe.</p>
+    <p>Hồ sơ KH: <b>jobs</b> (việc KH cần làm – mục đích mua) · <b>pains</b> (đau đớn khi làm jobs) · <b>gains</b> (lợi ích KH mong muốn). Bản đồ giá trị: SP &amp; DV · pain relievers · gain creators. (Khung = hồ sơ KH + <b>bản đồ giá trị</b>, không phải "+ sản phẩm".)</p>
+    <p><b>Bản đồ MT</b> = môi trường <b>bên ngoài</b>: xu hướng chính/dự báo (công nghệ, luật định, văn hóa–XH, kinh tế–XH) · lực lượng thị trường (phân khúc, nhu cầu, vấn đề TT, <b>chi phí chuyển đổi</b>, hấp dẫn DT) · lực lượng trong ngành (<b>NCC &amp; chuỗi giá trị</b>, bên liên quan, đối thủ hiện tại, đối thủ mới, SP thay thế) · kinh tế vĩ mô (TT toàn cầu, TT vốn, hàng hóa &amp; nguồn lực, hạ tầng). KHÔNG có "lực lượng xã hội".</p>
+    <p><b>Phát triển MHKD</b>: BMC ban đầu → kiểm định tuyên bố giá trị với KH → kiểm định SP bằng prototype/MVP → xoay chuyển đến khi sẵn sàng mở rộng.</p></div>
+
+  </div><div class="page sheetb p4">
+   <div class="pg-title">TỜ 2 · MẶT SAU – Tài chính · Vốn &amp; pitching · KHKD · Đáp án ngân hàng (slide 3.1 → 3.3)</div>
+   <div class="blk"><h4>3.1 Doanh thu &amp; khung giá</h4>
+    <p>Mô hình doanh thu quản lý dòng doanh thu: bán/cho thuê · phí DV, thuê bao · cấp phép SHTT, nhượng quyền · môi giới, quảng cáo. Chọn theo 4 góc: KH · tuyên bố giá trị · cạnh tranh · vận hành.</p>
+    <p>Giá <b>cố định</b> (niêm yết; theo tính năng, phân khúc, khối lượng) · <b>linh hoạt</b> (thương lượng, đấu giá, giá TT, tồn kho &amp; thời gian). Định giá theo <b>giá trị cho KH</b> (không theo chi phí) · hiểu SP thay thế · giá đa dạng theo nhóm · <b>cao rồi giảm</b> · linh hoạt với người thử sớm, KH dẫn đường.</p>
+    <p>5 nhóm KH công nghệ: tín đồ CN (mua đầu tiên, mua bất kỳ) → tiếp nhận sớm (không nhạy giá, muốn đặc biệt, dịch vụ thêm) → số đông sớm (<b>quy mô</b>, điểm giá chính) → số đông trễ (kế hoạch rõ, chắc) → bảo thủ (sau cùng).</p></div>
+   <div class="blk"><h4>LTV · COCA · NPV/IRR/PP</h4>
+    <p><b>LTV</b> = Σ PV(<b>lợi nhuận gộp</b>) mỗi KH; startup tính <b>5 năm đầu</b>. VD slide: giá 10.000 USD, bảo trì 15%, suất 50% → LTV ≈ 9.264,65 USD.</p>
+    <p><b>COCA</b> = (TMSE − IBSE) / số KH mới; <b>nhỏ càng tốt</b>, luôn biến đổi, không phải chỉ số duy nhất. VD: năm 1 → 3: 394.000 → 236.333 → 147.500 USD. <b>LTV : COCA ≥ 3 : 1</b> (David Skok). Bền vững: COCA giảm dưới LTV; vùng COCA &gt; LTV = đốt tiền.</p>
+    <p>Quan trọng nhất: <b>tổng vốn đầu tư &amp; sức hấp dẫn tài chính</b>. <b>NPV ≥ 0</b> · <b>IRR ≥ r</b> · <b>PP ≤ yêu cầu</b> → khả thi/phù hợp. IRR 12% ≈ lãi 12%/năm. PP = năm trước khi hoàn vốn + còn thiếu / CF năm sau (vd 3 + 369,6/437 ≈ 3,85 năm). Excel có NPV, IRR; <b>không có PP</b>. TV = CF(t+1)/(r − g). VD slide: NPV ≈ 4.208 tr, IRR ≈ 73,8%.</p>
+    <p>5 bước: nhận diện chi phí &amp; lợi ích → gán giá trị → dòng tiền → tính chỉ số → phân tích. <b>Chìm</b>: đã chi, không thu hồi. <b>Cơ hội</b>: lợi ích bỏ lỡ.</p></div>
+   <div class="blk"><h4>3.2 Nguồn vốn &amp; pitching</h4>
+    <p>Cần vốn vì: dòng tiền (chi trước có DT) · đầu tư lớn (BĐS, hạ tầng, thiết bị) · R&amp;D 3–5 năm. <b>Cá nhân</b>: quỹ riêng, gia đình &amp; bạn bè, bootstrapping · <b>chủ sở hữu</b>: thiên thần, VC, IPO · <b>vay</b>: ngân hàng, online, ngang hàng, tín dụng NCC, factoring · <b>khác</b>: crowdfunding, leasing, grant, đối tác chiến lược.</p>
+    <p><b>Elevator</b>: bất kỳ NĐT, bất kỳ đâu, ≤ 2 phút, ≤ 300 từ, khái niệm, WHAT. <b>On-stage</b>: có điều kiện thời gian, không gian, chuẩn bị; đầy đủ + demo (bài tập ≤ 15 phút, 5 NĐT). <b>Hatton 2007</b>: điểm mạnh/yếu của đội khi pitch (mạnh: đáng tin, kỹ năng thuyết trình; yếu: không chuẩn bị câu hỏi tài chính, không hiểu NĐT).</p>
+    <p>9 câu hỏi: vấn đề · giải pháp riêng · KH &amp; đủ lớn · quy mô · tiếp cận, giữ KH · cạnh tranh · mô hình DT/chi phí · năng lực đội · kêu gọi.</p>
+    <p>12 slide: tiêu đề · mô tả công ty · vấn đề · giải pháp · cơ hội TT (TAM–SAM–<b>SOM quyết định</b>) · thu hút KH · cạnh tranh (CPM) · MHKD · cột mốc (3–5 năm) · tài chính (3–5 năm, NPV, IRR, PP) · đội · <b>kêu gọi</b> (số tiền, % cổ phần, dùng vốn) + phụ lục Q&amp;A. Kêu gọi: NĐT → vốn · cuộc thi → phản hồi BTC · bạn bè → phản hồi · chuyên gia → cố vấn.</p></div>
    <div class="blk"><h4>3.3 Kế hoạch kinh doanh</h4>
-    <p>Lý do: trong (suy nghĩ hệ thống) – ngoài (NĐT, ngân hàng). Vai trò: kiểm tra thực tế · lời khuyên · mời đầu tư · giới thiệu công ty. Tóm tắt 10–15 (mới bắt đầu) · đầy đủ 25–35 (NĐT) · vận hành 40–100 (nội bộ). Dấu hiệu kém: sáng lập không góp tiền, thiếu khách quan, TT quá rộng, quá lạc quan, lỗi chính tả.</p>
-    <p>Cấu trúc: bìa · tóm tắt · ngành · công ty · TT (có đối thủ) · kinh tế DN (hòa vốn) · tiếp thị · thiết kế&amp;phát triển SP (tình hình, rủi ro, chi phí, SHTT) · vận hành · đội ngũ · lịch trình (mốc) · dự báo TC (nguồn&amp;dùng vốn, giả định, BCTC, rủi ro) · phụ lục.</p>
-    <p>8 bước: chuẩn bị → thu thập → tổng hợp&amp;phân tích → chiến lược&amp;KH hoạt động → tổng hợp số liệu → phân tích&amp;đánh giá KQ → <b>phân tích rủi ro</b> → hoàn thành.</p></div>
+    <p>Tài liệu giải thích cơ hội, thị trường phục vụ, cách theo đuổi. Trong: suy nghĩ hệ thống · ngoài: NĐT, ngân hàng. Vai trò: kiểm tra thực tế · lời khuyên/phản biện · mời đầu tư · giới thiệu công ty. Chất lượng phụ thuộc <b>thời gian suy nghĩ &amp; viết</b>. Phần mềm: chọn lọc, không sao chép mẫu.</p>
+    <p>Tóm tắt <b>10–15</b> tr (mới bắt đầu) · đầy đủ <b>25–35</b> (NĐT) · vận hành <b>40–100</b> (nội bộ). Kém: sáng lập không góp tiền · thiếu khách quan, trích dẫn · TT quá rộng · quá lạc quan · lỗi chính tả.</p>
+    <p>Cấu trúc: bìa (tên, địa chỉ, liên lạc) · tóm tắt · ngành (quy mô, tăng trưởng, cơ cấu, xu hướng) · công ty (lịch sử, sứ mệnh, pháp lý) · thị trường (phân khúc, hành vi, <b>đối thủ</b>, thị phần) · kinh tế DN (DT, LN gộp, chi phí, hòa vốn) · tiếp thị (giá, khuyến mãi, phân phối) · thiết kế &amp; phát triển SP (hiện trạng, rủi ro, chi phí, SHTT) · vận hành (địa điểm, thiết bị) · đội ngũ &amp; cấu trúc · lịch trình (mốc) · dự báo TC (nguồn &amp; dùng vốn, giả định, BCTC, rủi ro) · phụ lục. KHÔNG có "phân tích SP thay thế".</p>
+    <p>8 bước: chuẩn bị → thu thập → tổng hợp &amp; phân tích → chiến lược &amp; KH hoạt động → tổng hợp số liệu → phân tích &amp; đánh giá KQ → <b>phân tích rủi ro</b> (nhận diện, đo lường, phân tích, phương án xử lý) → hoàn thành. Sai (NH62): "làm MHKD rồi mới KHKD để tránh lập nhiều lần".</p></div>
+   <div class="blk"><h4>Đáp án 90 câu ngân hàng</h4>
+    <p class="ak"><b>1d</b> Cả 3 câu trên · <b>2d</b> Cả ba câu trên đều đúng · <b>3a</b> Dấn thân · <b>4b</b> Tiêu tiền thoải mái · <b>5c</b> Cả a và b đều cần · <b>6b</b> Có năng lực thực hiện được… · <b>7b</b> Suy nghĩ thận trọng · <b>8a</b> Nhạy bén với sự thay đổi… · <b>9b</b> Sai · <b>10b</b> Sai · <b>11a</b> Đúng · <b>12b</b> Sai · <b>13a</b> Gia tăng · <b>14c</b> Phá vỡ · <b>15c</b> Có cùng triết lý kinh doanh · <b>16a</b> Ý tưởng khởi nghiệp đi tìm… · <b>17d</b> Thị trường lao động đã được… · <b>18b</b> Logic truyền thống · <b>19a</b> Muốn làm những công việc thử… · <b>20d</b> Cân bằng được thời gian cho… · <b>21b</b> Sai · <b>22a</b> Căn cứ vào nhu cầu của… · <b>23b</b> Tập trung vào nghiên cứu công… · <b>24d</b> Cả ba câu a, b, c… · <b>25d</b> Cả ba câu a, b, c… · <b>26d</b> Sẽ có được lợi nhuận là… · <b>27d</b> Ý tưởng của mình cần bao… · <b>28c</b> Ai đang bán sản phẩm cho… · <b>29b</b> Năng lực tài chính của nhà… · <b>30a</b> Cân nhắc có nên tham gia… · <b>31c</b> Đối thủ cạnh tranh trong quá… · <b>32a</b> Có bao nhiêu đối thủ cạnh… · <b>33d</b> Cả ba câu trên đều đúng · <b>34a</b> Những khách hàng đầu tiên sẽ… · <b>35a</b> Xây dựng chiến lược cho doanh… · <b>36c</b> Những yếu tố bên ngoài gây… · <b>37d</b> Cả ba câu trên đều đúng · <b>38a</b> Đúng · <b>39b</b> Sai · <b>40b</b> Sai · <b>41a</b> Mô hình doanh thu · <b>42b</b> Thay đổi cách thức từ bán… · <b>43c</b> Không phải tổ chức nào cũng… · <b>44b</b> Đối tác chính · <b>45d</b> Nguồn lực chính · <b>46d</b> Chi phí đầu tư ban đầu · <b>47b</b> KFC · <b>48b</b> Mô hình thuê bao · <b>49b</b> Mô hình kinh doanh bán lẻ… · <b>50c</b> Thị trường ngách · <b>51c</b> Cả hai câu a và b… · <b>52a</b> Mô hình nhắm vào các thị… · <b>53c</b> Mô hình kinh doanh “tốt nhất”… · <b>54c</b> Bản đồ môi trường tập trung… · <b>55b</b> Chi phí chuyển đổi · <b>56a</b> Các lực lượng xã hội · <b>57c</b> Các lực lượng trong ngành · <b>58a</b> Công việc khách hàng cần làm,… · <b>59b</b> Tuyên bố giá trị và Phân… · <b>60b</b> Các lợi ích mà khách hàng… · <b>61d</b> Cả ba câu trên đều đúng · <b>62c</b> Các nhà khởi nghiệp thường phát… · <b>63d</b> Phân tích và đánh giá kết… · <b>64a</b> Phân tích thị trường · <b>65c</b> Phân tích sản phẩm thay thế · <b>66b</b> Phân tích cạnh tranh · <b>67c</b> Kế hoạch kinh doanh vận hành · <b>68d</b> Cả ba câu trên đều đúng · <b>69d</b> Cả ba câu trên đều đúng · <b>70d</b> Cả ba câu trên đều đúng · <b>71a</b> Kế hoạch kinh doanh tóm tắt · <b>72a</b> Thường dài từ 25 đến 35… · <b>73d</b> Mô tả tình hình hiện tại… · <b>74c</b> Nhận diện, đo lường, phân tích… · <b>75c</b> Cả hai câu a và b… · <b>76a</b> Báo cáo nguồn vốn và việc… · <b>77c</b> Elevator Pitch · <b>78c</b> Có điều kiện về thời gian,… · <b>79b</b> Phân tích những điểm mạnh, điểm… · <b>80d</b> Kêu gọi hành động · <b>81a</b> Đánh giá tiềm năng giá trị… · <b>82c</b> Nhà khởi nghiệp xây dựng tình… · <b>83a</b> Phân tích các lựa chọn · <b>84a</b> Lắp đặt để sử dụng · <b>85c</b> Quyết định sử dụng thử · <b>86a</b> Khách hàng tiềm năng hiểu biết… · <b>87a</b> Minh hoạ trực quan bước đầu… · <b>88c</b> Nhận diện khái niệm sản phẩm… · <b>89b</b> Xây dựng (build) – Đo lường… · <b>90a</b> Thinks (nghĩ) – Says (nói) –…</p></div>
    <div class="blk"><h4>Mẹo chọn đáp án</h4>
-    <p>Đọc kỹ KHÔNG / NGOẠI TRỪ / SAI. Câu Đúng/Sai có từ tuyệt đối ("chắc chắn", "bắt buộc", "không cần", "tất cả") thường <b>Sai</b>. Khi các ý đều đúng → "cả ba câu trên". Đáp án ngân hàng hay chọn phương án <b>dài, đầy đủ nhất</b>.</p></div>
+    <p>Gạch KHÔNG / NGOẠI TRỪ / SAI. Câu Đúng/Sai có "chắc chắn, bắt buộc, không cần, tất cả" thường <b>Sai</b>. Các ý đều đúng → "cả ba". Ưu tiên phương án <b>dài, đầy đủ</b>.</p></div>
   </div></div>
  </article>
 
@@ -1288,7 +1380,7 @@ mark.sh{background:#ffe066;color:#000;border-radius:2px}
    <figure class="fig" style="margin:0">
     <svg class="sv" viewBox="0 0 600 150" aria-label="Phân bổ thời gian 70 phút">
      <rect class="bxo" x="10" y="30" width="386" height="50"/><text class="t-b" x="203" y="52" text-anchor="middle" font-size="13">Vòng 1 · khoảng 45 phút</text><text x="203" y="70" text-anchor="middle" font-size="12">làm hết câu chắc chắn, đánh dấu câu phân vân</text>
-     <rect class="bxw" x="396" y="30" width="120" height="50"/><text class="t-b" x="456" y="52" text-anchor="middle" font-size="13">Vòng 2 · 15'</text><text x="456" y="70" text-anchor="middle" font-size="12">tra 2 tờ A4</text>
+     <rect class="bxw" x="396" y="30" width="120" height="50"/><text class="t-b" x="456" y="52" text-anchor="middle" font-size="13">Vòng 2 · 15'</text><text x="456" y="70" text-anchor="middle" font-size="12">tra 4 mặt A4</text>
      <rect class="bxr" x="516" y="30" width="74" height="50"/><text class="t-b" x="553" y="52" text-anchor="middle" font-size="13">10'</text><text x="553" y="70" text-anchor="middle" font-size="12">soát</text>
      <g class="t-sm" font-size="11.5"><text x="10" y="100">0'</text><text x="396" y="100" text-anchor="middle">45'</text><text x="516" y="100" text-anchor="middle">60'</text><text x="590" y="100" text-anchor="end">70'</text></g>
      <text x="300" y="132" text-anchor="middle" font-size="12.5">Không bỏ trống câu nào: hết giờ thì chọn phương án đầy đủ/dài nhất.</text>
@@ -1296,7 +1388,7 @@ mark.sh{background:#ffe066;color:#000;border-radius:2px}
    </figure>
    <div class="notes"><ol>
     <li><b>Vòng 1</b>: đọc câu, gạch chân từ khóa (KHÔNG, NGOẠI TRỪ, SAI, thứ tự, con số). Câu nhận biết làm ngay, câu phân vân &gt; 1 phút thì đánh dấu và đi tiếp.</li>
-    <li><b>Vòng 2</b>: chỉ tra 2 tờ A4 cho câu đã đánh dấu – tờ 1 cho slide 1.1–2.2, tờ 2 cho 2.3–3.3. Câu có đáp án trong ngân hàng thì nhớ nguyên văn.</li>
+    <li><b>Vòng 2</b>: chỉ tra bản nháp cho câu đã đánh dấu – tờ 1 mặt trước: 1.1–1.3, mặt sau: 2.1; tờ 2 mặt trước: 2.2–2.3, mặt sau: 3.1–3.3 + đáp án ngân hàng. Câu có đáp án trong ngân hàng thì nhớ nguyên văn.</li>
     <li><b>Vòng 3</b>: soát phiếu, kiểm tra không lệch dòng, không bỏ trống.</li>
    </ol>
    <div class="key">Trước ngày thi: làm ít nhất 2 đề thi thử 70 câu/70 phút trong file luyện trắc nghiệm, ôn hết danh sách "câu sai".</div></div>
@@ -1331,7 +1423,7 @@ var STAGES = [
  {id:'c4', name:'Chặng 4 · Tài chính, vốn, pitch, KHKD', short:'Tài chính & KHKD', color:'#a86a12', from:2, to:2, x:820, y:300, subs:[
   ['s41','Mô hình doanh thu, khung giá'],['s42','LTV & COCA'],['s43','NPV, IRR, PP'],['s44','Các loại nguồn vốn'],['s45','Pitching, Hatton, 12 slide'],['s46','Kế hoạch kinh doanh']]},
  {id:'c5', name:'Chặng 5 · Mang vào phòng thi', short:'Phòng thi', color:'#c0392b', from:1, to:0, x:420, y:560, subs:[
-  ['s51','Bản nháp 2 tờ A4'],['s52','Tình huống → đáp án'],['s53','Đáp án 90 câu ngân hàng'],['s54','30 thẻ tự kiểm tra'],['s55','Chiến lược 70 phút']]}
+  ['s51','Bản nháp 2 tờ A4 (4 mặt)'],['s52','Tình huống → đáp án'],['s53','Đáp án 90 câu ngân hàng'],['s54','30 thẻ tự kiểm tra'],['s55','Chiến lược 70 phút']]}
 ];
 var done = load('done', {});
 
@@ -1410,7 +1502,7 @@ function drawMap(){
   // mục lục, nhãn ngày, nút đã ôn
   var toc = '';
   STAGES.forEach(function(st){ toc += '<a href="#'+st.id+'"'+(st.id===tdy?' class="today"':'')+'>'+(done[st.id]?'✓ ':'')+esc(st.name.replace(/ · .*/, ''))+': '+esc(st.short)+'</a>'; });
-  toc += '<a href="#s51">2 tờ A4</a><a href="#s53">Đáp án 90 câu</a><a href="#s54">Thẻ lật</a>';
+  toc += '<a href="#s51">Bản nháp 4 mặt A4</a><a href="#s53">Đáp án 90 câu</a><a href="#s54">Thẻ lật</a>';
   $('toc').innerHTML = toc;
   STAGES.forEach(function(st, i){
     var w = document.querySelector('[data-when="'+(i+1)+'"]');
