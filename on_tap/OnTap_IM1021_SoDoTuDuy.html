@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Khởi nghiệp IM1021 – Sơ đồ tư duy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&subset=vietnamese&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa;--card:#fff;--ink:#1c2333;--muted:#5b6476;--line:#dce1ea;
+  --accent:#2f5bd3;--accent-soft:#e8eeff;--ok:#1b8a4c;--ok-soft:#e2f5e9;--bad:#c0392b;--bad-soft:#fde9e7;
+  --warn:#a86a12;--warn-soft:#fff3d9;--vio:#7a45c9;--vio-soft:#f1e9ff;--teal:#0f8b8d;--teal-soft:#e0f5f5;
+  --font:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;--mono:"JetBrains Mono",Consolas,monospace;
+}
+[data-theme=dark]{
+  --bg:#10141c;--card:#19202b;--ink:#e5e9f1;--muted:#a1abbd;--line:#2c3544;
+  --accent:#86a5ff;--accent-soft:#222c46;--ok:#55cf8e;--ok-soft:#17321f;--bad:#ff8a7d;--bad-soft:#3b1f1c;
+  --warn:#f1b84e;--warn-soft:#382d16;--vio:#c2a0ff;--vio-soft:#2c2240;--teal:#5fd3d4;--teal-soft:#14302f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .4em}
+code,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--accent)}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+/* ---- header ---- */
+header.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.topbar{max-width:1240px;margin:0 auto;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.topbar .brand{font-weight:700;font-size:16px;white-space:nowrap}
+.search{flex:1 1 220px;display:flex;gap:6px;min-width:0}
+.search input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 10px}
+.toc{max-width:1240px;margin:0 auto;padding:0 14px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.toc a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.toc a.today{background:var(--warn);color:#fff}
+.ibtn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+#searchInfo{font-size:12px;color:var(--muted);white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:16px 14px 60px}
+/* ---- hero & mind map ---- */
+.hero{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hero h1{font-size:26px;margin:0}
+.hero .sub{color:var(--muted);font-size:14px}
+.datebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.datebox input{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 6px}
+.mapwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;overflow-x:auto}
+#mindmap{display:block;width:100%;min-width:980px;height:auto}
+#mindmap text{font-family:var(--font);fill:var(--ink)}
+#mindmap a:hover text{fill:var(--accent);text-decoration:underline}
+#mindtree{display:none}
+@media (max-width:760px){.mapwrap{display:none}#mindtree{display:block}}
+.tree .br{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.tree .br.today{box-shadow:0 0 0 2px var(--warn)}
+.tree .br h3{font-size:16px;margin:0 0 4px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tree .br ul{margin:0;padding-left:18px;font-size:14px}
+.tree .center{text-align:center;background:var(--accent);color:#fff;border-radius:12px;padding:10px;margin-bottom:10px;font-weight:700}
+/* ---- stage & topic ---- */
+.stage{margin-top:34px}
+.stage-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-bottom:3px solid var(--c,var(--accent));padding-bottom:6px;margin-bottom:14px}
+.stage-head h2{font-size:24px;margin:0;color:var(--c,var(--accent))}
+.stage-head .when{font-size:13px;color:var(--muted)}
+.donebtn{border:1.5px solid var(--ok);color:var(--ok);background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.donebtn.on{background:var(--ok);color:#fff}
+.badge-today{background:var(--warn);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.topic h3{font-size:19px;color:var(--ink)}
+.topic h3 .src{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.fig{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.fig.narrow svg{min-width:360px}
+.topic>figure.fig svg{max-width:900px;margin:0 auto}
+.fig figcaption{font-size:12px;color:var(--muted);text-align:center;padding:4px 4px 0}
+.notes ul{margin:.2em 0 .6em;padding-left:20px}
+.notes li{margin:.15em 0}
+.notes p{margin:.3em 0}
+.tbl{overflow-x:auto;margin:.6em 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+.tbl.sm table{min-width:300px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+tr:last-child td{border-bottom:0}
+.trap{background:var(--bad-soft);border-left:5px solid var(--bad);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:15px}
+.trap b.t{color:var(--bad)}
+.trap ul{margin:.2em 0;padding-left:20px}
+.key{background:var(--ok-soft);border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}
+.hl{background:var(--warn-soft);padding:0 3px;border-radius:3px}
+mark.sh{background:#ffe066;color:#000;border-radius:2px}
+.topic.dim{opacity:.25}
+/* SVG chung */
+.sv{font-size:14px}
+.sv text{font-family:var(--font);fill:var(--ink)}
+.sv .t-sm{fill:var(--muted)}
+.sv .t-sm:not([font-size]){font-size:12px}
+.sv .t-b{font-weight:700}
+.sv .t-w{fill:#fff}
+.sv .bx{fill:var(--card);stroke:var(--accent);stroke-width:1.6}
+.sv .bxa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.sv .bxo{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.6}
+.sv .bxr{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.6}
+.sv .bxw{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.6}
+.sv .bxv{fill:var(--vio-soft);stroke:var(--vio);stroke-width:1.6}
+.sv .bxt{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.6}
+.sv .solid{fill:#2f5bd3;stroke:none}
+.sv .ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+.sv .lnA{stroke:var(--accent);stroke-width:2;fill:none}
+.sv .lnO{stroke:var(--ok);stroke-width:2.5;fill:none}
+.sv .lnR{stroke:var(--bad);stroke-width:2.5;fill:none}
+.sv .dash{stroke-dasharray:5 4}
+.sv .ax{stroke:var(--ink);stroke-width:1.5;fill:none}
+/* ---- phòng thi ---- */
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cheat .page{columns:2 340px;column-gap:18px;font-size:13px;line-height:1.38}
+.cheat .page h4{font-size:13.5px;margin:.5em 0 .15em;color:var(--accent);break-after:avoid}
+.cheat .page p,.cheat .page ul{margin:.1em 0 .3em}
+.cheat .page ul{padding-left:15px}
+.cheat .page .blk{break-inside:avoid;margin-bottom:4px}
+.cheat .pg-title{column-span:all;font-weight:700;font-size:14px;border-bottom:2px solid var(--accent);margin-bottom:4px}
+.cheat .sheet2{margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fc{perspective:900px;height:150px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .fa,.fc .fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14.5px;overflow:auto;border:1px solid var(--line)}
+.fc .fa{background:var(--card);font-weight:600}
+.fc .fb{background:var(--ok-soft);transform:rotateY(180deg)}
+.fc .num{position:absolute;top:6px;left:10px;font-size:11px;color:var(--muted)}
+.akey{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 14px;font-size:13.5px}
+.akey div{border-bottom:1px dotted var(--line);padding:2px 0;overflow-wrap:anywhere}
+.akey b{font-family:var(--mono);color:var(--accent)}
+.footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:480px){
+  body{font-size:15px}
+  .hero h1{font-size:21px}
+  .topic{padding:12px}
+  .topic h3{font-size:17px}
+  .stage-head h2{font-size:20px}
+  .topbar .brand{display:none}
+}
+@media print{
+  header.top,.datebox,.donebtn,.ibtn,.noprint{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .topic,.cheat,.mapwrap{border-color:#bbb;break-inside:avoid-page}
+  .fig{background:#fff}
+  .fc .in{transform:none!important}.fc{height:auto}.fc .fa,.fc .fb{position:static;backface-visibility:visible;transform:none;border:0;padding:2px}
+  .mapwrap{overflow:visible}#mindmap{min-width:0}
+  #mindtree{display:none!important}.mapwrap{display:block!important}
+  .stage{break-before:page}
+  body.print-cheat main>*:not(#c5){display:none!important}
+  body.print-cheat #c5>*:not(#s51){display:none!important}
+  body.print-cheat #c5,body.print-cheat #s51{break-before:auto!important;break-inside:auto!important;margin:0;border:0;padding:0}
+  body.print-cheat #s51>h3,body.print-cheat #s51>.key,body.print-cheat .footer{display:none!important}
+  body.print-cheat main{padding:0}
+  body.print-cheat .cheat{border:0;padding:0;break-inside:auto}
+  body.print-cheat .cheat .page{font-size:9.2pt;line-height:1.25;columns:3;column-gap:5mm;column-fill:auto;height:277mm;overflow:hidden}
+  body.print-cheat .cheat .sheet2{break-before:page;border:0;margin:0;padding:0}
+  @page{size:A4;margin:9mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="topbar">
+  <span class="brand">Khởi nghiệp · IM1021</span>
+  <div class="search"><input id="q" type="search" placeholder="Tìm nhanh (vd: tiền tiêu, IRR, Hatton, SWOT)…" aria-label="Tìm nhanh"><span id="searchInfo"></span></div>
+  <button class="ibtn" id="themeBtn" title="Đổi sáng/tối">◐ Sáng/tối</button>
+  <button class="ibtn" id="printCheat" title="In riêng bản nháp 2 tờ A4">🖨 In 2 tờ A4</button>
+ </div>
+ <nav class="toc" id="toc"></nav>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <h1>Ôn thi cuối kỳ: Khởi nghiệp (IM1021)</h1>
+  <div class="sub">60–80 câu trắc nghiệm lý thuyết · 70 phút · được mang 2 tờ A4 viết tay · GV: TS. Đào Hồng Hải · Nguồn: 12 bộ slide + Ngân hàng câu hỏi (90 câu)</div>
+ </div>
+ <div class="datebox">Ngày thi: <input type="date" id="examDate"> <span id="countdown"></span></div>
+</section>
+<div class="mapwrap"><svg id="mindmap" viewBox="0 0 1200 760" role="img" aria-label="Sơ đồ tư duy các chặng ôn tập"></svg></div>
+<div id="mindtree" class="tree"></div>
+<p class="sub" style="font-size:13px;color:var(--muted);margin:.5em 0 0">Bấm vào chủ đề trên sơ đồ để nhảy tới phần chi tiết. Lịch chặng tự tính lùi từ ngày thi; chặng của hôm nay có viền cam. Luyện câu hỏi: mở file <b>OnTap_TracNghiem_IM1021.html</b> cùng thư mục.</p>
+
+<!-- ================= CHẶNG 1 ================= -->
+<section class="stage" id="c1" style="--c:#2f5bd3">
+ <div class="stage-head"><h2>Chặng 1 · Tổng quan khởi nghiệp</h2><span class="when" data-when="1"></span><button class="donebtn" data-done="c1">Đánh dấu đã ôn</button></div>
+
+ <article class="topic" id="s11">
+  <h3>1. Đổi mới sáng tạo (ĐMST) và các cách phân loại <span class="src">Slide 1.1</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 560 282" aria-label="Cây phân loại đổi mới sáng tạo">
+     <rect class="solid" x="190" y="8" width="180" height="40" rx="8"/><text class="t-w t-b" x="280" y="33" text-anchor="middle">Đổi mới sáng tạo</text>
+     <path class="ln" d="M280 48 V64 H140 V80 M280 64 H420 V80"/>
+     <rect class="bxa" x="20" y="80" width="240" height="36" rx="7"/><text class="t-b" x="140" y="103" text-anchor="middle">Theo ĐỐI TƯỢNG (OECD 2005)</text>
+     <rect class="bxw" x="300" y="80" width="240" height="36" rx="7"/><text class="t-b" x="420" y="103" text-anchor="middle">Theo CẤP ĐỘ đổi mới</text>
+     <path class="ln" d="M32 116 V250 M32 142 H46 M32 178 H46 M32 214 H46 M32 250 H46"/>
+     <path class="ln" d="M312 116 V250 M312 142 H326 M312 178 H326 M312 214 H326 M312 250 H326"/>
+     <g font-size="13">
+      <rect class="bx" x="46" y="128" width="214" height="28" rx="6"/><text x="56" y="147">Sản phẩm (product)</text>
+      <rect class="bx" x="46" y="164" width="214" height="28" rx="6"/><text x="56" y="183">Quy trình (process)</text>
+      <rect class="bx" x="46" y="200" width="214" height="28" rx="6"/><text x="56" y="219">Tiếp thị (marketing)</text>
+      <rect class="bx" x="46" y="236" width="214" height="28" rx="6"/><text x="56" y="255">Tổ chức (organisational)</text>
+      <rect class="bx" x="326" y="128" width="214" height="28" rx="6"/><text x="336" y="147">Gia tăng – cải tiến nhỏ</text>
+      <rect class="bx" x="326" y="164" width="214" height="28" rx="6"/><text x="336" y="183">Duy trì (sustaining)</text>
+      <rect class="bxr" x="326" y="200" width="214" height="28" rx="6"/><text x="336" y="219">Phá vỡ (disruptive) – vd Grab</text>
+      <rect class="bx" x="326" y="236" width="214" height="28" rx="6"/><text x="336" y="255">Đột phá (radical)</text>
+     </g>
+    </svg>
+    <figcaption>Hai cách chia: theo đối tượng áp dụng (4 loại OECD) và theo cấp độ (4 mức).</figcaption>
+   </figure>
+   <div class="notes">
+    <p><b>ĐMST = "sáng tạo" + "đổi mới (trên nền tảng) sáng tạo"</b>: quá trình biến ý tưởng mới, có tiềm năng giá trị thành cái mới (công nghệ, quy trình, mô hình KD…) có ích cho cộng đồng, hoàn thiện tới tối ưu về năng suất và giá trị, <b>gắn với thực tiễn thương mại</b>.</p>
+    <p><b>OECD (2005, Oslo Manual):</b> ĐMST là việc <i>ứng dụng</i> một sản phẩm (hàng hóa/dịch vụ) hoặc quy trình mới hay cải tiến đáng kể, phương pháp tiếp thị mới, phương pháp tổ chức mới vào thực tiễn kinh doanh, tổ chức nơi làm việc hay quan hệ đối ngoại.</p>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>"Cải tiến nhỏ, liên tục cho sản phẩm" → <b>gia tăng</b> (không phải duy trì) – NH câu 13.</li>
+     <li>Mô hình của Grab trong giao thông → đổi mới <b>phá vỡ</b> – NH câu 14.</li>
+     <li>"Tất cả đổi mới đều là kết quả của sáng tạo" → <b>Sai</b> – NH câu 12.</li>
+     <li>Đừng lẫn 2 bộ 4: <i>sản phẩm/quy trình/tiếp thị/tổ chức</i> là theo <b>đối tượng</b>; <i>gia tăng/duy trì/phá vỡ/đột phá</i> là theo <b>cấp độ</b>.</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s12">
+  <h3>2. Khởi nghiệp – Nhà khởi nghiệp – Doanh nghiệp khởi nghiệp <span class="src">Slide 1.1</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 560 228" aria-label="Hai loại hình khởi nghiệp">
+     <text class="t-b" x="150" y="24" text-anchor="middle" font-size="13.5">Khởi sự kinh doanh nhỏ (SME)</text>
+     <path class="ax" d="M45 40 V185 H262"/><path class="ax" d="M256 180 L262 185 L256 190"/>
+     <path class="lnO" d="M45 185 L250 112"/>
+     <text class="t-sm" x="50" y="52">Doanh thu / dòng tiền</text>
+     <text class="t-sm" x="262" y="204" text-anchor="end">Thời gian</text>
+     <text x="150" y="222" text-anchor="middle" font-size="12.5">Tăng đều, tuyến tính · thị trường địa phương</text>
+     <text class="t-b" x="420" y="24" text-anchor="middle" font-size="13.5">Khởi nghiệp sáng tạo đột phá (IDE)</text>
+     <path class="ax" d="M310 40 V195 M310 140 H545"/><path class="ax" d="M539 135 L545 140 L539 145"/>
+     <path class="lnR" d="M310 140 C345 190 405 190 440 140 S505 62 535 44"/>
+     <text class="t-sm" x="315" y="52">Doanh thu / dòng tiền</text>
+     <text class="t-sm" x="378" y="202" text-anchor="middle">lỗ giai đoạn đầu</text>
+     <text class="t-sm" x="545" y="158" text-anchor="end">Thời gian</text>
+     <text x="425" y="222" text-anchor="middle" font-size="12.5">Đường cong J · khu vực &amp; toàn cầu</text>
+    </svg>
+    <figcaption>Slide 1.1 trang 9: "Hai loại hình khởi nghiệp phổ biến".</figcaption>
+   </figure>
+   <div class="notes">
+    <p><b>Khởi nghiệp (entrepreneurship)</b>: thành lập, tổ chức, quản lý DN mới, tạo sản phẩm cho thị trường. 3 đặc điểm: (1) tiến trình <b>tạo ra sự gia tăng của cải</b>; (2) quá trình <b>năng động của tầm nhìn, thay đổi và sáng tạo</b>; (3) <b>gắn liền với một sản phẩm</b>.</p>
+    <p><b>Nhà khởi nghiệp</b>: người có ý tưởng tiềm năng có giá trị, rồi quyết định khởi nghiệp để biến ý tưởng thành sản phẩm cho thị trường; phải nhận diện cơ hội → có ý tưởng SP → phân tích, đánh giá → quyết định khai thác.</p>
+    <div class="tbl"><table><tr><th></th><th>DN nhỏ và vừa (SME)</th><th>DN ĐMST (IDE)</th></tr>
+     <tr><td>Sáng lập</td><td>Thường 1 người, nhóm nhỏ thân thiết (gia đình)</td><td>Nhóm nhiều thành viên, chuyên môn khác nhau</td></tr>
+     <tr><td>Thị trường</td><td>Địa phương</td><td>Khu vực, toàn cầu</td></tr>
+     <tr><td>Tăng trưởng</td><td>Tuyến tính</td><td>Lỗ đầu, sau tăng mạnh (J)</td></tr></table></div>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>"Khởi nghiệp được hiểu là quá trình…" → chọn <b>cả 3</b> (SP-DV, thay đổi-sáng tạo, năng động của tầm nhìn) – NH 1. "Nhà khởi nghiệp là người…" → <b>cả 3</b> – NH 2.</li>
+     <li>"DN ĐMST chắc chắn có lợi nhuận năm đầu" → <b>Sai</b> (đường J lỗ lúc đầu) – NH 10.</li>
+     <li>"Không cần kỹ năng làm việc trong điều kiện bất định, chỉ cần tài chính" → <b>Sai</b> – NH 9.</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s13">
+  <h3>3. Vai trò, tầm quan trọng và quy trình khởi nghiệp ĐMST (6 giai đoạn) <span class="src">Slide 1.1</span></h3>
+  <figure class="fig" style="margin:0 0 10px">
+   <svg class="sv" viewBox="0 0 760 150" aria-label="Quy trình khởi nghiệp 6 giai đoạn">
+    <g font-size="12.5">
+     <polygon class="bxa" points="10,20 118,20 128,50 118,80 10,80 20,50"/><text class="t-b" x="69" y="45" text-anchor="middle">1. Ý tưởng &amp;</text><text class="t-b" x="69" y="62" text-anchor="middle">phân tích cơ hội</text>
+     <polygon class="bxa" points="134,20 242,20 252,50 242,80 134,80 144,50"/><text class="t-b" x="193" y="45" text-anchor="middle">2. Khả thi thị</text><text class="t-b" x="193" y="62" text-anchor="middle">trường &amp; SP</text>
+     <polygon class="bxa" points="258,20 366,20 376,50 366,80 258,80 268,50"/><text class="t-b" x="317" y="45" text-anchor="middle">3. Ngành &amp;</text><text class="t-b" x="317" y="62" text-anchor="middle">cạnh tranh</text>
+     <polygon class="bxa" points="382,20 490,20 500,50 490,80 382,80 392,50"/><text class="t-b" x="441" y="45" text-anchor="middle">4. Mô hình</text><text class="t-b" x="441" y="62" text-anchor="middle">kinh doanh</text>
+     <polygon class="bxa" points="506,20 614,20 624,50 614,80 506,80 516,50"/><text class="t-b" x="565" y="45" text-anchor="middle">5. Nguồn vốn &amp;</text><text class="t-b" x="565" y="62" text-anchor="middle">phân tích TC</text>
+     <polygon class="bxo" points="630,20 738,20 748,50 738,80 630,80 640,50"/><text class="t-b" x="689" y="45" text-anchor="middle">6. Kế hoạch</text><text class="t-b" x="689" y="62" text-anchor="middle">kinh doanh</text>
+    </g>
+    <g class="t-sm" font-size="11.5">
+     <text x="69" y="104" text-anchor="middle" class="t-sm">kéo / đẩy,</text><text x="69" y="119" text-anchor="middle" class="t-sm">đánh giá sơ bộ</text>
+     <text x="193" y="104" text-anchor="middle" class="t-sm">tiền tiêu,</text><text x="193" y="119" text-anchor="middle" class="t-sm">SP mẫu, tinh gọn</text>
+     <text x="317" y="104" text-anchor="middle" class="t-sm">5 áp lực,</text><text x="317" y="119" text-anchor="middle" class="t-sm">vị thế, SWOT</text>
+     <text x="441" y="104" text-anchor="middle" class="t-sm">BMC (công cụ</text><text x="441" y="119" text-anchor="middle" class="t-sm">phổ biến nhất)</text>
+     <text x="565" y="104" text-anchor="middle" class="t-sm">dự báo, vốn tự có,</text><text x="565" y="119" text-anchor="middle" class="t-sm">thiên thần, VC</text>
+     <text x="689" y="104" text-anchor="middle" class="t-sm">tổng hợp tất cả,</text><text x="689" y="119" text-anchor="middle" class="t-sm">thuyết phục NĐT</text>
+    </g>
+    <text x="380" y="143" text-anchor="middle" font-size="12">Mô hình KD trả lời: KH là ai? Giá trị gì? Tiếp cận thế nào? Kiếm tiền (revenue streams) ra sao?</text>
+   </svg>
+  </figure>
+  <div class="tgrid">
+   <div class="notes"><p><b>4 vai trò của khởi nghiệp</b></p><ul>
+    <li><b>Động lực của ĐMST</b> – giải quyết vấn đề chưa được giải quyết hoặc giải quyết tốt hơn.</li>
+    <li><b>Tác nhân gây "phá vỡ" (disruptor)</b> – thách thức công ty lớn, buộc họ thay đổi.</li>
+    <li><b>Vườn ươm nhân tài và ý tưởng</b>.</li>
+    <li><b>Cầu nối hấp thụ công nghệ mới</b>.</li></ul></div>
+   <div class="notes"><p><b>6 tầm quan trọng</b>: việc làm mới chất lượng cao · thúc đẩy GDP · năng lực cạnh tranh quốc gia · thu hút vốn (đặc biệt đầu tư mạo hiểm) · hình thành ngành kinh tế mới · lan tỏa tinh thần khởi nghiệp → cần <b>hệ sinh thái hỗ trợ</b> (chính sách, vốn, giáo dục).</p>
+    <div class="trap"><b class="t">Bẫy:</b> Lý do cần DN ĐMST <b>NGOẠI TRỪ</b> "thị trường lao động được đào tạo tốt hơn" (NH 17). Các lý do đúng: cạnh tranh khốc liệt, thế giới nhiều vấn đề, đòi hỏi thị trường tăng.</div></div>
+  </div>
+ </article>
+
+ <article class="topic" id="s14">
+  <h3>4. Nhà khởi nghiệp thành công, quan niệm sai lầm và kiểu tư duy <span class="src">Slide 1.2 + NH 3–8, 11, 18–20</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 560 236" aria-label="Đặc điểm thành công và quan niệm sai lầm">
+     <rect class="bxo" x="10" y="10" width="262" height="216" rx="10"/>
+     <text class="t-b" x="141" y="36" text-anchor="middle">✓ 4 đặc điểm thành công</text>
+     <g font-size="13"><text x="24" y="70">1. Đam mê mãnh liệt với DN</text><text x="24" y="104">2. Tập trung vào SP &amp; khách hàng</text><text x="24" y="138">3. Kiên trì bất chấp thất bại</text><text x="24" y="172">4. Am hiểu trong thực thi</text></g>
+     <text class="t-sm" x="24" y="210" font-size="11">(ý tưởng phải thành hiện thực)</text>
+     <rect class="bxr" x="288" y="10" width="262" height="216" rx="10"/>
+     <text class="t-b" x="419" y="36" text-anchor="middle">✗ 5 quan niệm SAI LẦM</text>
+     <g font-size="13"><text x="300" y="66">1. Bẩm sinh, không rèn luyện được</text><text x="300" y="98">2. Là người thích mạo hiểm</text><text x="300" y="130">3. Bị thúc đẩy chủ yếu bởi tiền</text><text x="300" y="162">4. Phải trẻ trung, tràn sức sống</text><text x="300" y="194">5. Yêu thích ánh hào quang</text></g>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>Ba kiểu tư duy</b> (chỉ có trong ngân hàng câu hỏi):</p>
+    <div class="tbl sm"><table><tr><th>Kiểu tư duy</th><th>Dấu hiệu</th></tr>
+     <tr><td>Logic truyền thống</td><td>Làm theo thói quen, kinh nghiệm; <b>hạn chế khi giải quyết vấn đề mới</b> (Đúng)</td></tr>
+     <tr><td>Phát triển</td><td>Suy nghĩ <b>thận trọng</b>; <b>muốn làm việc thử thách</b>; liên tục học hỏi</td></tr>
+     <tr><td>Sáng tạo</td><td><b>Nhạy bén với thay đổi</b> của môi trường xung quanh</td></tr></table></div>
+    <p>Nhà KN ĐMST cần <b>cả</b> hệ thống tư duy phát triển <b>và</b> sáng tạo (NH 5).</p>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>Nhà KN KHÔNG ngại → <b>dấn thân</b> (không phải "chi tiền", "ngành rủi ro cao") – NH 3.</li>
+     <li>NGOẠI TRỪ → <b>tiêu tiền thoải mái</b> – NH 4. KHÔNG quan trọng → <b>làm được tất cả công việc của DN</b> – NH 6.</li>
+     <li>Khó xảy ra với nhà KN → <b>cân bằng thời gian gia đình &amp; công việc</b> – NH 20.</li>
+     <li>"Thích mạo hiểm" nghe hợp lý nhưng là <b>quan niệm sai</b>.</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s15">
+  <h3>5. Chuẩn bị cá nhân: tâm lý, tố chất Holland, các ngưỡng điểm <span class="src">Slide 1.2</span></h3>
+  <div class="tgrid">
+   <figure class="fig narrow" style="margin:0">
+    <svg class="sv" viewBox="0 0 540 262" aria-label="Lục giác Holland RIASEC">
+     <polygon class="ln" points="150,35 232,82 232,178 150,225 68,178 68,82"/>
+     <g font-size="15" class="t-b">
+      <circle class="bx" cx="150" cy="35" r="20"/><text x="150" y="40" text-anchor="middle">R</text>
+      <circle class="bxo" cx="232" cy="82" r="20"/><text x="232" y="87" text-anchor="middle">I</text>
+      <circle class="bxo" cx="232" cy="178" r="20"/><text x="232" y="183" text-anchor="middle">A</text>
+      <circle class="bx" cx="150" cy="225" r="20"/><text x="150" y="230" text-anchor="middle">S</text>
+      <circle class="bxo" cx="68" cy="178" r="20"/><text x="68" y="183" text-anchor="middle">E</text>
+      <circle class="bx" cx="68" cy="82" r="20"/><text x="68" y="87" text-anchor="middle">C</text>
+     </g>
+     <text class="t-sm" x="150" y="134" text-anchor="middle">John Holland</text>
+     <g font-size="13.5"><text x="285" y="45">R – Thực tế (Realistic)</text><text x="285" y="78">I – Thích nghiên cứu ★</text><text x="285" y="111">A – Có tính nghệ sĩ ★</text><text x="285" y="144">S – Có tính xã hội</text><text x="285" y="177">E – Dám nghĩ dám làm ★</text><text x="285" y="210">C – Công chức (Conventional)</text></g>
+     <text x="285" y="246" font-size="12.5" class="t-b">★ Nhà KN nên kết hợp E + A + I</text>
+    </svg>
+   </figure>
+   <div class="notes">
+    <div class="tbl sm"><table><tr><th>Bài tự đánh giá</th><th>Cách đọc kết quả</th></tr>
+     <tr><td>Đặc điểm tâm lý (1–5)</td><td>&gt;3 khá tốt · gần 5 là thế mạnh · &lt;3 thấp, cần phát triển</td></tr>
+     <tr><td>Tố chất (Holland)</td><td>Điểm cao nhất = kiểu người trội nhất</td></tr>
+     <tr><td>Xu hướng trở thành nhà KN</td><td>Đồng ý <b>17–20</b> phát biểu → có xu hướng</td></tr>
+     <tr><td>Kinh nghiệm &amp; kỹ năng</td><td>"Đồng ý" = điểm mạnh; "không đồng ý" = điểm yếu cần cải thiện</td></tr>
+     <tr><td>Liêm chính</td><td>Tổng <b>12–60</b>, càng cao càng liêm chính</td></tr>
+     <tr><td>Stress</td><td>Thang <b>0–56</b>, TB 28; <b>≥ 28</b> là bắt đầu stress</td></tr></table></div>
+    <p><b>6 đặc điểm tâm lý chung:</b> nhu cầu thành đạt · chấp nhận điều chưa rõ ràng · tầm nhìn (định hướng tương lai) · kiên định · hiệu quả cá nhân · linh hoạt.</p>
+    <p><b>Cân bằng cuộc sống – công việc:</b> quản lý thời gian, cân bằng mục tiêu, giao việc, làm việc tại nhà, kết bạn với cộng đồng KN/cố vấn/NCC, dành thời gian riêng, kết hợp công tác + giải trí + gia đình.</p>
+    <div class="trap"><b class="t">Bẫy:</b> Ma trận điểm mạnh/yếu cần nhận diện <b>bởi chính bạn VÀ bởi người biết rõ về bạn</b>. Nhà KN liêm chính: phù hợp chuẩn mực xã hội, pháp luật, trách nhiệm với xã hội và nhân viên.</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s16">
+  <h3>6. Xây dựng đội nhóm và chọn cố vấn (mentor) <span class="src">Slide 1.2 + NH 15–16</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 242" aria-label="Hai cách hình thành đội và quy trình cố vấn">
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7a8599"/></marker></defs>
+     <rect class="bxa" x="10" y="14" width="140" height="42" rx="8"/><text class="t-b" x="80" y="40" text-anchor="middle" font-size="13">Có ý tưởng trước</text>
+     <path class="ln" d="M150 35 H176" marker-end="url(#ar)"/>
+     <rect class="bx" x="180" y="14" width="410" height="42" rx="8"/><text x="192" y="40" font-size="12.5">Tuyển: hiểu nhu cầu → tìm ứng viên → phỏng vấn → chọn</text>
+     <rect class="bxv" x="10" y="70" width="140" height="42" rx="8"/><text class="t-b" x="80" y="96" text-anchor="middle" font-size="13">Có đội trước</text>
+     <path class="ln" d="M150 91 H176" marker-end="url(#ar)"/>
+     <rect class="bx" x="180" y="70" width="410" height="42" rx="8"/><text x="192" y="88" font-size="12.5">Cùng tìm ý tưởng (gia đình, bạn học, đồng nghiệp)</text><text x="192" y="104" font-size="12" class="t-sm">dễ thấy cơ hội ngay trong ngành đang làm</text>
+     <text class="t-b" x="300" y="146" text-anchor="middle" font-size="13">Quy trình cố vấn – quan hệ 2 chiều, chia sẻ tự nguyện</text>
+     <g font-size="11">
+      <rect class="bxw" x="10" y="160" width="136" height="58" rx="8"/><text x="78" y="184" text-anchor="middle">1. Xây quan hệ,</text><text x="78" y="202" text-anchor="middle">thống nhất cách làm</text>
+      <rect class="bxw" x="158" y="160" width="136" height="58" rx="8"/><text x="226" y="184" text-anchor="middle">2. Định hướng</text><text x="226" y="202" text-anchor="middle">vấn đề ưu tiên</text>
+      <rect class="bxw" x="306" y="160" width="136" height="58" rx="8"/><text x="374" y="184" text-anchor="middle">3. Triển khai</text><text x="374" y="202" text-anchor="middle">giải quyết vấn đề</text>
+      <rect class="bxw" x="454" y="160" width="136" height="58" rx="8"/><text x="522" y="184" text-anchor="middle">4. Kết thúc &amp; nâng</text><text x="522" y="202" text-anchor="middle">cấp mục tiêu</text>
+     </g>
+     <path class="ln" d="M146 189 H156 M294 189 H304 M442 189 H452"/>
+    </svg>
+   </figure>
+   <div class="notes">
+    <ul>
+     <li><b>Quá trình phối hợp</b>: truyền thông tốt · tin cậy lẫn nhau · phối hợp tri thức đa dạng.</li>
+     <li><b>Quá trình quan hệ chuyên môn</b>: tin vào tri thức của thành viên khác · tri thức sâu hơn cho toàn đội.</li>
+     <li>Đội có sẵn mà <b>cùng một chức năng</b> → phải mời thêm người chức năng khác; đủ chức năng → không cần.</li>
+     <li><b>Thay đổi trong đội</b> xảy ra khi: đạt mốc (chuẩn bị, thành lập, SP vào thị trường, lên sàn) · khủng hoảng/thất bại, quyết định khó · nhu cầu thay đổi được đội hoặc bên ngoài nhận ra.</li>
+     <li>Mentor thường là doanh nhân nhiều kinh nghiệm nhưng <b>rất bận</b> → tìm mentor chất lượng là vấn đề nan giải.</li>
+    </ul>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>Khó nhất khi tìm đội → người <b>có cùng triết lý kinh doanh</b> (không phải người nhiều tiền/kinh nghiệm) – NH 15.</li>
+     <li>Đi pitching kêu gọi rót tiền → <b>ý tưởng đi tìm đội nhóm</b> – NH 16.</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s17">
+  <h3>7. Tìm ý tưởng: "thị trường kéo" và "công nghệ đẩy" <span class="src">Slide 1.3 + NH 22–24</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 236" aria-label="Thị trường kéo và công nghệ đẩy">
+     <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7a8599"/></marker></defs>
+     <g font-size="12.5">
+      <rect class="bxo" x="10" y="14" width="180" height="46" rx="8"/><text class="t-b" x="100" y="42" text-anchor="middle">Nhu cầu KH (nỗi đau)</text>
+      <path class="ln" d="M190 37 H216" marker-end="url(#ar2)"/>
+      <rect class="bx" x="220" y="14" width="150" height="46" rx="8"/><text x="295" y="42" text-anchor="middle">Ý tưởng sản phẩm</text>
+      <path class="ln" d="M370 37 H396" marker-end="url(#ar2)"/>
+      <rect class="bx" x="400" y="14" width="190" height="46" rx="8"/><text x="495" y="42" text-anchor="middle">Cải tiến, đổi mới công nghệ</text>
+      <text class="t-b" x="300" y="86" text-anchor="middle" fill="var(--ok)">THỊ TRƯỜNG KÉO · rủi ro thấp · hợp người nhiều kinh nghiệm ngành</text>
+      <rect class="bxr" x="10" y="124" width="180" height="46" rx="8"/><text class="t-b" x="100" y="152" text-anchor="middle">Công nghệ mới</text>
+      <path class="ln" d="M190 147 H216" marker-end="url(#ar2)"/>
+      <rect class="bx" x="220" y="124" width="150" height="46" rx="8"/><text x="295" y="152" text-anchor="middle">Sản phẩm mới</text>
+      <path class="ln" d="M370 147 H396" marker-end="url(#ar2)"/>
+      <rect class="bx" x="400" y="124" width="190" height="46" rx="8"/><text x="495" y="144" text-anchor="middle">Đi tìm thị trường,</text><text x="495" y="161" text-anchor="middle">KH chưa chắc chắn</text>
+      <text class="t-b" x="300" y="196" text-anchor="middle" fill="var(--bad)">CÔNG NGHỆ ĐẨY · vốn lớn · rủi ro cao · hợp người mạnh công nghệ</text>
+      <text class="t-sm" x="300" y="224" text-anchor="middle">FacePass (DataBrain) = cả kéo + đẩy · GCalls = ví dụ ở mục công nghệ đẩy</text>
+     </g>
+    </svg>
+   </figure>
+   <div class="notes">
+    <div class="tbl"><table><tr><th></th><th>Thị trường kéo</th><th>Công nghệ đẩy</th></tr>
+     <tr><td>Xuất phát</td><td>Đã xác định nhu cầu KH → SP qua cải tiến, đổi mới công nghệ</td><td>Khái niệm/công nghệ mới → tạo thị trường mới</td></tr>
+     <tr><td>Phù hợp</td><td>Người nhiều kinh nghiệm trong lĩnh vực</td><td>Người có kiến thức, kỹ năng, đam mê công nghệ</td></tr>
+     <tr><td>Rủi ro, vốn</td><td>Thấp (KH sẵn sàng chi tiền cho nỗi đau)</td><td>Cao, vốn ban đầu lớn</td></tr>
+     <tr><td>Lợi thế</td><td>SP dễ được thị trường chấp nhận</td><td>Khả năng cạnh tranh tốt hơn</td></tr></table></div>
+    <p>Dù kéo hay đẩy cũng phải hỏi: vấn đề cấp bách? KH trả bao nhiêu? bao nhiêu người gặp? cạnh tranh gay gắt? lợi thế cạnh tranh? giải bài toán lợi nhuận? Và tự xét <b>điểm tựa bản thân</b>: tri thức, năng lực, mối quan hệ, tài sản tài chính, tiếng tăm, kinh nghiệm làm việc, đam mê thị trường, cam kết.</p>
+    <div class="trap"><b class="t">Bẫy:</b> "Thị trường kéo" = căn cứ nhu cầu thị trường rồi <b>cải tiến, đổi mới công nghệ của mình</b> (không phải "cầu lớn hơn cung" hay "ít cạnh tranh"). Câu so sánh kéo/đẩy (NH 24) → <b>cả a, b, c đều đúng</b>. Khách hàng chịu trả tiền <b>quan trọng hơn</b> công nghệ ưu việt.</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s18">
+  <h3>8. Cơ hội khởi nghiệp: nhận thức, tiếp cận, quy trình hiệu quả <span class="src">Slide 1.3 + NH 21, 25, 32, 38–40</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 640 252" aria-label="Quy trình hiệu quả của Sarasvathy">
+     <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7a8599"/></marker></defs>
+     <g font-size="12">
+      <rect class="bxa" x="10" y="92" width="118" height="64" rx="8"/><text x="69" y="113" text-anchor="middle">Tôi là ai</text><text x="69" y="129" text-anchor="middle">Tôi biết gì</text><text x="69" y="145" text-anchor="middle">Tôi biết ai</text>
+      <path class="ln" d="M128 124 H144" marker-end="url(#ar3)"/>
+      <rect class="bxa" x="148" y="92" width="112" height="64" rx="8"/><text x="204" y="121" text-anchor="middle">Tôi có thể</text><text x="204" y="137" text-anchor="middle">làm gì</text>
+      <path class="ln" d="M260 124 H276" marker-end="url(#ar3)"/>
+      <rect class="bxt" x="280" y="92" width="120" height="64" rx="8"/><text x="340" y="113" text-anchor="middle">Giao tiếp với</text><text x="340" y="129" text-anchor="middle">người tôi biết</text><text x="340" y="145" text-anchor="middle">hoặc gặp</text>
+      <path class="ln" d="M400 124 H416" marker-end="url(#ar3)"/>
+      <rect class="bxo" x="420" y="92" width="118" height="64" rx="8"/><text x="479" y="113" text-anchor="middle">Đạt cam kết</text><text x="479" y="129" text-anchor="middle">của các bên</text><text x="479" y="145" text-anchor="middle">liên quan</text>
+      <path class="ln" d="M538 115 L566 76 M538 133 L566 172"/>
+      <polygon class="bxw" points="590,30 630,64 590,98 550,64"/><text x="590" y="60" text-anchor="middle" font-size="11">Phương</text><text x="590" y="76" text-anchor="middle" font-size="11">tiện mới</text>
+      <polygon class="bxw" points="590,150 630,184 590,218 550,184"/><text x="590" y="180" text-anchor="middle" font-size="11">Mục tiêu</text><text x="590" y="196" text-anchor="middle" font-size="11">mới</text>
+      <path class="ln dash" d="M590 30 V14 H69 V88" marker-end="url(#ar3)"/><text x="330" y="28" text-anchor="middle" class="t-sm">Mở rộng nguồn lực</text>
+      <path class="ln dash" d="M590 218 V238 H204 V160" marker-end="url(#ar3)"/><text x="400" y="232" text-anchor="middle" class="t-sm">Quy tụ các ràng buộc của mục tiêu</text>
+     </g>
+    </svg>
+    <figcaption>Quy trình hiệu quả (effectuation) – Sarasvathy (2001). Kết quả: doanh nghiệp, thị trường mới.</figcaption>
+   </figure>
+   <div class="notes">
+    <div class="tbl sm"><table><tr><th>Ý tưởng (Barringer 2016)</th><th>Cơ hội (Sarasvathy 2003)</th></tr>
+     <tr><td>Ý nghĩ, ấn tượng, ý niệm; phải kết hợp <b>niềm tin</b> đạt kết quả + <b>suy xét cẩn trọng</b> + <b>hành động</b> mới thành cơ hội</td><td>Tình huống SP/DV, nguyên vật liệu, cách tổ chức mới được giới thiệu và <b>bán với giá cao hơn chi phí sản xuất</b></td></tr></table></div>
+    <p><b>Nhận thức cơ hội (Ardichvili 2003):</b> ① cảm nhận nhu cầu / tài nguyên chưa khai thác tối ưu → ② nhận diện kết nối có thể → ③ tạo kết nối mới phù hợp nhất. Cơ hội phải xuất phát từ <b>thị trường – nỗi đau KH</b>.</p>
+    <p><b>3 cách tiếp cận cơ hội:</b> quan sát xu hướng môi trường (4 tác lực: <i>kinh tế, xã hội, tiến bộ công nghệ, chính sách–chính trị</i>) · phỏng vấn KH · quan sát KH. Kết hợp: <b>quan sát trước, phỏng vấn sau</b>.</p>
+    <div class="tbl sm"><table><tr><th></th><th>Phỏng vấn KH</th><th>Quan sát KH</th></tr>
+     <tr><td>Ưu</td><td>Hiểu cách KH suy nghĩ, vấn đề quan tâm</td><td>Tin cậy, hành vi tự nhiên, thời gian thực, không can thiệp</td></tr>
+     <tr><td>Nhược</td><td>Khó tiếp cận, KH miễn cưỡng, dữ liệu ít/kém tin cậy</td><td>Khó tổng quát hóa, không thấy thái độ, chủ quan người quan sát</td></tr></table></div>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>"Ý tưởng tốt sẽ mang đến cơ hội kinh doanh tuyệt vời" → <b>Sai</b> (NH 21).</li>
+     <li>Ý tưởng thành cơ hội khi: đáp ứng thị trường + phù hợp tài chính + phù hợp năng lực → <b>cả 3</b> (NH 25). Cơ hội tốt phải khả thi thực tế &amp; tài chính → <b>Đúng</b> (NH 38).</li>
+     <li>Đánh giá cơ hội thị trường KHÔNG cần hỏi → "<b>Có bao nhiêu đối thủ?</b>" (NH 32).</li>
+     <li>"Không cần nghiên cứu thị trường, cứ làm rồi chỉnh" → <b>Sai</b>; "SP bắt buộc phải đột phá" → <b>Sai</b> (NH 39, 40).</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+</section>
+
+<!-- ================= CHẶNG 2 ================= -->
+<section class="stage" id="c2" style="--c:#0f8b8d">
+ <div class="stage-head"><h2>Chặng 2 · Phân tích khả thi thị trường &amp; sản phẩm</h2><span class="when" data-when="2"></span><button class="donebtn" data-done="c2">Đánh dấu đã ôn</button></div>
+
+ <article class="topic" id="s21">
+  <h3>1. Phân khúc thị trường và 7 tiêu chí thu hẹp <span class="src">Slide 2.1.1</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 690 248" aria-label="Phễu phân khúc thị trường">
+     <polygon class="bxa" points="20,12 380,12 340,68 60,68"/><text class="t-b" x="200" y="45" text-anchor="middle" font-size="13">1. Phát ý tưởng (brainstorm)</text>
+     <polygon class="bxw" points="62,76 338,76 298,132 102,132"/><text class="t-b" x="200" y="109" text-anchor="middle" font-size="13">2. Thu hẹp (7 tiêu chí)</text>
+     <polygon class="bxt" points="104,140 296,140 256,196 144,196"/><text class="t-b" x="200" y="172" text-anchor="middle" font-size="12.5">3. Nghiên cứu cơ bản</text>
+     <path class="ln" d="M200 196 V204"/>
+     <rect class="bxo" x="110" y="206" width="180" height="32" rx="8"/><text class="t-b" x="200" y="227" text-anchor="middle" font-size="13">→ Thị trường tiền tiêu</text>
+     <path class="ln dash" d="M322 104 H392"/>
+     <g font-size="11.8"><text x="400" y="30">① Khách hàng có tiền không?</text><text x="400" y="58">② Đội bán hàng dễ tiếp cận KH?</text><text x="400" y="86">③ KH có lý do thích đáng để mua?</text><text x="400" y="114">④ Có SP hoàn chỉnh ngay (nhờ đối tác)?</text><text x="400" y="142">⑤ Có đối thủ đủ mạnh ngăn cản?</text><text x="400" y="170">⑥ Tạo đà chiếm phân khúc khác?</text><text x="400" y="198">⑦ Hợp giá trị, đam mê nhóm sáng lập?</text></g>
+    </svg>
+    <figcaption>Ví dụ trong slide: bút cảm ứng 3D PHANToM của SensAble Technologies.</figcaption>
+   </figure>
+   <div class="notes">
+    <p><b>Phân khúc thị trường</b>: chia thị trường thành các đoạn; mỗi đoạn là nhóm KH <b>đồng nhất về nhu cầu</b> và <b>phản ứng như nhau</b> với hoạt động tiếp thị; dựa trên khác biệt về nhu cầu SP, đặc tính KH, hành vi tiêu dùng.</p>
+    <p><b>Nghiên cứu cơ bản</b>: trực tiếp tiếp xúc, lắng nghe KH tiềm năng → hoàn thiện ý tưởng SP. Bảng thông tin gồm: người dùng cuối, ứng dụng, lợi ích, KH tiềm năng, đặc tính thị trường, đối tác, quy mô, đối thủ, giá trị bổ sung.</p>
+    <p><b>Bảng chọn tiền tiêu</b>: chấm 7 tiêu chí (Rất tốt → Rất kém), xếp <b>mức hạng 1 = hấp dẫn nhất … 4 = ít nhất</b>, ghi yếu tố quyết định chính. (SensAble chọn: thiết kế công nghiệp – đồ chơi &amp; giày dép.)</p>
+    <div class="trap"><b class="t">Bẫy:</b> Thứ tự đúng là <b>Brainstorm → Thu hẹp → Nghiên cứu cơ bản</b>. "Khách hàng không có tiền" ⇒ thị trường <b>không hấp dẫn</b> dù nhu cầu lớn.</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s22">
+  <h3>2. Thị trường tiền tiêu, chân dung người dùng cuối, khách hàng điển hình <span class="src">Slide 2.1.1 + NH 26, 28, 33–34</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 560 270" aria-label="Thị trường tiền tiêu lan sang thị trường lân cận">
+     <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7a8599"/></marker></defs>
+     <circle class="bxo" cx="280" cy="118" r="64"/><text class="t-b" x="280" y="110" text-anchor="middle">Thị trường</text><text class="t-b" x="280" y="128" text-anchor="middle">tiền tiêu</text><text class="t-sm" x="280" y="146" text-anchor="middle">(beachhead)</text>
+     <g font-size="12">
+      <circle class="bx" cx="80" cy="56" r="42"/><text x="80" y="52" text-anchor="middle">Thị trường</text><text x="80" y="68" text-anchor="middle">lân cận A</text>
+      <circle class="bx" cx="480" cy="56" r="42"/><text x="480" y="52" text-anchor="middle">Thị trường</text><text x="480" y="68" text-anchor="middle">lân cận B</text>
+      <circle class="bx" cx="80" cy="184" r="42"/><text x="80" y="180" text-anchor="middle">Thị trường</text><text x="80" y="196" text-anchor="middle">lân cận C</text>
+      <circle class="bx" cx="480" cy="184" r="42"/><text x="480" y="180" text-anchor="middle">Thị trường</text><text x="480" y="196" text-anchor="middle">lân cận D</text>
+     </g>
+     <path class="lnA" d="M222 92 L126 66" marker-end="url(#ar4)"/><path class="lnA" d="M338 92 L434 66" marker-end="url(#ar4)"/>
+     <path class="lnA" d="M222 146 L126 174" marker-end="url(#ar4)"/><path class="lnA" d="M338 146 L434 174" marker-end="url(#ar4)"/>
+     <text x="280" y="246" text-anchor="middle" font-size="12.5">Chiếm ưu thế → lan sang lân cận bằng cách <tspan class="t-b">thay đổi ít chi tiết SP</tspan></text>
+     <text class="t-sm" x="280" y="264" text-anchor="middle">Thị trường tiếp theo: SP mới cho KH hiện tại · hoặc SP cơ bản (chỉnh) cho KH mới</text>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>3 câu hỏi phân đoạn trong tiền tiêu:</b> KH mua SP tương tự &amp; kỳ vọng giá trị tương tự? · đội bán hàng chuyển từ KH này sang KH khác vẫn hiệu quả? · có "quảng cáo truyền miệng"?</p>
+    <div class="tbl"><table><tr><th>Chân dung người dùng cuối (end user profile)</th><th>Khách hàng điển hình (persona)</th></tr>
+     <tr><td><b>Tổng hợp nhiều cá nhân</b> đại diện KH mục tiêu, giống nhất KH cơ bản trong tiền tiêu</td><td><b>Một người tiêu biểu nhất</b> trong chân dung người dùng cuối, có tên, mô tả chi tiết</td></tr>
+     <tr><td>Nhân khẩu · tâm lý · SP mua cùng · nơi hay lui tới · thói quen hằng ngày · <b>ưu tiên (trọng số cộng = 100)</b></td><td>Chọn 1 người → mô tả chi tiết → mọi người trong DN đều hiểu và tham chiếu thường xuyên; xét thiên kiến (bias), điểm mạnh/yếu</td></tr></table></div>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>Thị trường tiền tiêu = <b>những KH đầu tiên sẽ mua SP</b>, không phải "KH có tiền để tiêu" (NH 34). Xác định tiền tiêu: ai là nhóm KH đầu tiên + tiêu chuẩn của họ + mình cần gì ở họ → <b>cả ba</b> (NH 33).</li>
+     <li>"Thấu hiểu KH" KHÔNG nhằm biết → <b>lợi nhuận bao nhiêu từ KH này</b> (NH 26).</li>
+     <li>Phân tích thị trường KHÔNG cần → <b>ai đang bán cho họ và DN ấy lời thế nào</b> (NH 28).</li>
+     <li>Tiền tiêu <b>không phải</b> thị trường lớn nhất.</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s23">
+  <h3>3. Ước lượng quy mô: TAM, top-down / bottom-up, TAM–SAM–SOM <span class="src">Slide 2.1.1 + 3.2</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 264" aria-label="Công thức TAM, kim tự tháp ngược và TAM SAM SOM">
+     <rect class="bxa" x="10" y="8" width="580" height="38" rx="8"/><text class="t-b" x="300" y="32" text-anchor="middle" font-size="13.5">TAM = Số người dùng cuối (tiền tiêu) × Doanh thu hằng năm / người dùng cuối</text>
+     <text class="t-b" x="150" y="66" text-anchor="middle" font-size="12.5">Top-down (dữ liệu thứ cấp)</text>
+     <g font-size="12.5">
+      <polygon class="bx" points="20,74 280,74 255,112 45,112"/><text x="150" y="98" text-anchor="middle">Tổng dân số TP.HCM</text>
+      <polygon class="bx" points="45,114 255,114 230,152 70,152"/><text x="150" y="138" text-anchor="middle">× % nữ</text>
+      <polygon class="bx" points="70,154 230,154 205,192 95,192"/><text x="150" y="178" text-anchor="middle">× % tuổi 28–40</text>
+      <polygon class="bxo" points="95,194 205,194 180,232 120,232"/><text x="150" y="218" text-anchor="middle">× % VP</text>
+     </g>
+     <text x="196" y="252" font-size="12" class="t-sm">= số người dùng cuối</text>
+     <circle class="bxa" cx="455" cy="160" r="86"/><circle class="bxw" cx="455" cy="182" r="58"/><circle class="bxo" cx="455" cy="207" r="30"/>
+     <text class="t-b" x="455" y="96" text-anchor="middle">TAM</text><text class="t-sm" x="455" y="112" text-anchor="middle">tổng thị trường</text>
+     <text class="t-b" x="455" y="146" text-anchor="middle">SAM</text><text class="t-sm" x="455" y="162" text-anchor="middle">phục vụ được</text>
+     <text class="t-b" x="455" y="212" text-anchor="middle">SOM</text>
+     <text x="455" y="260" text-anchor="middle" font-size="12">SOM = nhân tố quyết định hiện tại</text>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>TAM</b> (Total Addressable Market): tổng doanh thu nếu chiếm <b>100% thị phần</b>. Hai bước: ① ước tính số người dùng cuối (kết hợp top-down + bottom-up) → ② doanh thu/năm mỗi người (KH đang chi gì · ngân sách sẵn có · so sánh SP tương tự ở thị trường khác).</p>
+    <div class="tbl sm"><table><tr><th>Top-down</th><th>Bottom-up</th></tr>
+     <tr><td>Nghiên cứu <b>thứ cấp</b>, báo cáo thị trường; <b>kim tự tháp ngược</b> lọc dần đặc điểm</td><td>Danh sách KH, hiệp hội thương mại; khảo sát 1 khu vực tiêu biểu rồi suy ra toàn thị trường (vd: tổng trẻ em × 25% × 80%)</td></tr></table></div>
+    <p><b>Checklist sau TAM:</b> đủ lớn? · hợp lý, <b>không quá lớn</b>, hợp truyền miệng? · dòng tiền dương trong khoảng <b>3 năm</b>? · vẫn thấy tốt như ban đầu? Xét thêm: chia nhỏ TAM, khả năng sinh lời, thời gian chinh phục, <b>CAGR</b> (tăng trưởng kép hằng năm), thị phần dự kiến.</p>
+    <div class="trap"><b class="t">Bẫy:</b> TAM là của <b>thị trường tiền tiêu</b>; TAM thị trường tiếp theo = bán cùng SP cơ bản cho thị trường khác + bán SP bổ sung cho cùng KH. Trong pitch: TAM–SAM–SOM, <b>SOM</b> mới phản ánh năng lực chiếm lĩnh.</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s24">
+  <h3>4. Kiểm tra ý tưởng sản phẩm &amp; tình huống sử dụng vòng đời sản phẩm <span class="src">Slide 2.1.2 + NH 81–85</span></h3>
+  <figure class="fig" style="margin:0 0 10px">
+   <svg class="sv" viewBox="0 0 700 226" aria-label="10 bước vòng đời sử dụng sản phẩm">
+    <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7a8599"/></marker></defs>
+    <g font-size="12">
+     <rect class="bxa" x="10" y="16" width="124" height="60" rx="8"/><text x="72" y="46" text-anchor="middle" font-size="10.5">Nhận diện nhu cầu,</text><text x="72" y="63" text-anchor="middle" font-size="10.5">xúc tác hành động</text>
+     <rect class="bx" x="148" y="16" width="124" height="60" rx="8"/><text x="210" y="46" text-anchor="middle">Tìm ra</text><text x="210" y="63" text-anchor="middle">các lựa chọn</text>
+     <rect class="bxw" x="286" y="16" width="124" height="60" rx="8"/><text x="348" y="46" text-anchor="middle">Phân tích</text><text x="348" y="63" text-anchor="middle">các lựa chọn</text>
+     <rect class="bx" x="424" y="16" width="124" height="60" rx="8"/><text x="486" y="46" text-anchor="middle">Mua sản phẩm</text><text x="486" y="63" text-anchor="middle">của bạn</text>
+     <rect class="bx" x="562" y="16" width="124" height="60" rx="8"/><text x="624" y="55" text-anchor="middle">Trả tiền</text>
+     <rect class="bxw" x="562" y="146" width="124" height="60" rx="8"/><text x="624" y="185" text-anchor="middle">Lắp đặt</text>
+     <rect class="bx" x="424" y="146" width="124" height="60" rx="8"/><text x="486" y="176" text-anchor="middle">Sử dụng &amp; nhận</text><text x="486" y="193" text-anchor="middle">được giá trị</text>
+     <rect class="bx" x="286" y="146" width="124" height="60" rx="8"/><text x="348" y="176" text-anchor="middle">Xác nhận</text><text x="348" y="193" text-anchor="middle">giá trị</text>
+     <rect class="bx" x="148" y="146" width="124" height="60" rx="8"/><text x="210" y="185" text-anchor="middle">Mua nhiều hơn</text>
+     <rect class="bxo" x="10" y="146" width="124" height="60" rx="8"/><text x="72" y="176" text-anchor="middle">Nói cho nhiều</text><text x="72" y="193" text-anchor="middle">người khác</text>
+    </g>
+    <g class="t-b" font-size="11">
+     <text x="20" y="28" class="t-sm" font-size="10">1</text><text x="158" y="28" class="t-sm" font-size="10">2</text><text x="296" y="28" class="t-sm" font-size="10">3</text><text x="434" y="28" class="t-sm" font-size="10">4</text><text x="572" y="28" class="t-sm" font-size="10">5</text>
+     <text x="572" y="158" class="t-sm" font-size="10">6</text><text x="434" y="158" class="t-sm" font-size="10">7</text><text x="296" y="158" class="t-sm" font-size="10">8</text><text x="158" y="158" class="t-sm" font-size="10">9</text><text x="20" y="158" class="t-sm" font-size="10">10</text>
+    </g>
+    <path class="ln" d="M134 46 H144 M272 46 H282 M410 46 H420 M548 46 H558" marker-end="url(#ar5)"/>
+    <path class="ln" d="M624 76 V142" marker-end="url(#ar5)"/>
+    <path class="ln" d="M562 176 H552 M424 176 H414 M286 176 H276 M148 176 H138" marker-end="url(#ar5)"/>
+    <text class="t-sm" x="350" y="112" text-anchor="middle">Vạch quy trình từ đầu đến cuối cho KH điển hình, rồi kiểm tra với các KH tiềm năng khác</text>
+   </svg>
+  </figure>
+  <div class="tgrid">
+   <div class="notes">
+    <p><b>Kiểm tra ý tưởng SP</b>: đánh giá <b>tiềm năng giá trị</b> qua nhiều khía cạnh → có cơ hội xem xét, hiệu chỉnh, thay đổi ý tưởng từ phản hồi (khách hàng tiềm năng, chuyên gia ngành, xu hướng ngành).</p>
+    <ol><li>Chọn phương pháp (chủ yếu <b>phỏng vấn, quan sát/khảo sát</b>)</li><li>Thiết kế &amp; kiểm tra phản hồi – tối thiểu <b>300 KH mục tiêu</b> để có ý nghĩa thống kê</li><li>Xác định ý tưởng SP hứa hẹn nhất</li></ol>
+   </div>
+   <div class="notes">
+    <div class="trap"><b class="t">Bẫy (theo đáp án ngân hàng):</b><ul>
+     <li>Đánh giá vòng đời SP giúp → <b>nhà khởi nghiệp</b> xây dựng tình huống KH mua và sử dụng xuyên suốt vòng đời (không phải "nhà đầu tư biết…") – NH 82.</li>
+     <li>Sau "tìm ra các lựa chọn" (bước 2) → <b>phân tích các lựa chọn</b> – NH 83.</li>
+     <li>Sau "trả tiền" → <b>lắp đặt để sử dụng</b> – NH 84.</li>
+     <li>Sau "nhận diện – phân tích các lựa chọn" → ngân hàng chọn <b>"quyết định sử dụng thử"</b> – NH 85 (nhớ nguyên văn đáp án này).</li>
+     <li>Kiểm tra ý tưởng nhằm đánh giá <b>tiềm năng giá trị</b> – không phải "tiềm năng lợi nhuận/dòng tiền" – NH 81.</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s25">
+  <h3>5. Mô tả tổng quát sản phẩm &amp; lượng hóa đề xuất giá trị <span class="src">Slide 2.1.2 + NH 86</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 560 206" aria-label="Lượng hóa giá trị GCalls trước và sau">
+     <text class="t-b" x="10" y="44" font-size="13">Hiện tại</text><text class="t-sm" x="10" y="60">27 phút/cuộc</text>
+     <g font-size="12"><rect class="bxr" x="110" y="24" width="45" height="40"/><text x="132" y="49" text-anchor="middle">3'</text>
+      <rect class="bxr" x="155" y="24" width="60" height="40"/><text x="185" y="49" text-anchor="middle">4'</text>
+      <rect class="bxr" x="215" y="24" width="75" height="40"/><text x="252" y="49" text-anchor="middle">5'</text>
+      <rect class="bxr" x="290" y="24" width="150" height="40"/><text x="365" y="49" text-anchor="middle">10'</text>
+      <rect class="bxr" x="440" y="24" width="75" height="40"/><text x="477" y="49" text-anchor="middle">5'</text></g>
+     <text class="t-b" x="10" y="112" font-size="13">Khả dĩ</text><text class="t-sm" x="10" y="128">khoảng 6 phút</text>
+     <g font-size="11"><rect class="bxo" x="110" y="92" width="15" height="40"/><rect class="bxo" x="125" y="92" width="15" height="40"/><rect class="bxo" x="140" y="92" width="30" height="40"/><rect class="bxo" x="170" y="92" width="15" height="40"/><rect class="bxo" x="185" y="92" width="15" height="40"/></g>
+     <text x="212" y="117" font-size="12.5">tự động hóa cả 5 thao tác</text>
+     <text x="280" y="162" text-anchor="middle" font-size="12">① Nhận cuộc gọi ② Ghi thông tin KH ③ Ghi &amp; giải quyết vấn đề</text>
+     <text x="280" y="180" text-anchor="middle" font-size="12">④ Xác nhận qua tin nhắn ⑤ Ghi lại vào hệ thống</text>
+     <text class="t-sm" x="280" y="200" text-anchor="middle">Ví dụ GCalls (số phút đọc từ bảng slide, mang tính minh họa)</text>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>Mô tả tổng quát SP</b> bằng hình ảnh, sơ đồ, quy trình sử dụng → <b>loại bỏ hiểu lầm giữa các thành viên nhóm</b> và giúp <b>KH tiềm năng hiểu rõ SP</b> để góp ý xác đáng. Bảng lợi ích theo ưu tiên #1, #2, #3: giá trị mới → tính năng → chức năng → lợi ích.</p>
+    <p><b>Lượng hóa tuyên bố giá trị</b>: tập trung vào <b>điều KH muốn</b>, không sa vào công nghệ/tính năng; mô tả <b>trạng thái hiện tại ↔ trạng thái khả dĩ</b> bằng ngôn ngữ của KH (dựa trên persona + vòng đời SP).</p>
+    <div class="trap"><b class="t">Bẫy:</b> Bảng ma trận mô tả tổng quát SP giúp → <b>khách hàng tiềm năng</b> hiểu rõ SP để đóng góp (NH 86) – không phải "nhà đầu tư/cấp quản lý vĩ mô hiểu rõ khách hàng".</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s26">
+  <h3>6. Sản phẩm mẫu (prototype): khái niệm, phân loại, quá trình thiết kế <span class="src">Slide 2.1.2 + NH 87–88</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 590 244" aria-label="Phân loại sản phẩm mẫu và quá trình thiết kế Risitano">
+     <text class="t-b" x="211" y="18" text-anchor="middle" font-size="12.5">Mức độ HỮU HÌNH</text>
+     <text x="153" y="38" text-anchor="middle" font-size="12.5">Vật lý</text><text x="268" y="38" text-anchor="middle" font-size="12.5">Phân tích</text>
+     <text class="t-b" font-size="11.5" transform="translate(14 162) rotate(-90)" text-anchor="middle">Mức HOÀN THIỆN</text>
+     <text x="90" y="90" text-anchor="end" font-size="12">Tập trung</text><text x="90" y="166" text-anchor="end" font-size="12">Toàn diện</text>
+     <rect class="bxa" x="96" y="48" width="115" height="76"/><rect class="bxt" x="211" y="48" width="115" height="76"/>
+     <rect class="bxt" x="96" y="124" width="115" height="76"/><rect class="bxa" x="211" y="124" width="115" height="76"/>
+     <g font-size="11.5"><text x="153" y="82" text-anchor="middle" class="t-sm">vật lý</text><text x="153" y="98" text-anchor="middle" class="t-sm">tập trung</text><text x="268" y="82" text-anchor="middle" class="t-sm">phân tích</text><text x="268" y="98" text-anchor="middle" class="t-sm">tập trung</text><text x="153" y="158" text-anchor="middle" class="t-sm">vật lý</text><text x="153" y="174" text-anchor="middle" class="t-sm">toàn diện</text><text x="268" y="158" text-anchor="middle" class="t-sm">phân tích</text><text x="268" y="174" text-anchor="middle" class="t-sm">toàn diện</text></g>
+     <text x="211" y="226" text-anchor="middle" font-size="12">Mẫu có thể chỉ là giấy, video, bản vẽ giao diện</text>
+     <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7a8599"/></marker></defs>
+     <text class="t-b" x="478" y="18" text-anchor="middle" font-size="12.5">Risitano (2011)</text>
+     <g font-size="12.5">
+      <rect class="bxw" x="370" y="28" width="210" height="44" rx="7"/><text class="t-b" x="380" y="46">1. Đặc tả vấn đề</text><text class="t-sm" x="380" y="63" font-size="11">yêu cầu KH, thị trường, chiến lược</text>
+      <rect class="bxw" x="370" y="82" width="210" height="44" rx="7"/><text class="t-b" x="380" y="100">2. Thiết kế khái niệm</text><text class="t-sm" x="380" y="117" font-size="11">trừu tượng, tính năng chủ đạo</text>
+      <rect class="bxw" x="370" y="136" width="210" height="44" rx="7"/><text class="t-b" x="380" y="154">3. Thiết kế hiện thân</text><text class="t-sm" x="380" y="171" font-size="11">vật lý, hình học trực quan cụ thể</text>
+      <rect class="bxw" x="370" y="190" width="210" height="44" rx="7"/><text class="t-b" x="380" y="208">4. Thiết kế chi tiết</text><text class="t-sm" x="380" y="225" font-size="11">đầy đủ các thông số</text>
+     </g>
+     <path class="ln" d="M362 50 V212" marker-end="url(#ar6)"/>
+    </svg>
+   </figure>
+   <div class="notes">
+    <ul>
+     <li><b>Sản phẩm mẫu</b> = <b>minh họa trực quan bước đầu</b> cho SP hoàn thiện; phiên bản gần đúng theo một hay nhiều góc độ. Bất kỳ thực thể (hữu hình/vô hình) thể hiện <b>ít nhất một đặc tính</b> SP đều có thể là SP mẫu.</li>
+     <li>Là <b>công cụ để học và giao tiếp</b>; mục tiêu cuối cùng: <b>nhận diện khái niệm SP nhanh hơn, rõ ràng và chính xác hơn</b>; cho các bên (nhóm, KH, NCC) cùng phân tích, chia sẻ, phát triển SP.</li>
+     <li>Phân loại: theo <b>mức hữu hình</b> (vật lý – phân tích) và theo <b>mức hoàn thiện</b> (tập trung – toàn diện).</li>
+    </ul>
+    <div class="trap"><b class="t">Bẫy:</b> SP mẫu <b>không phải</b> SP hoàn thiện cuối cùng để bán/tặng/cho mượn (NH 87). Mục tiêu chính <b>không phải</b> "giúp KH quyết định mua" (NH 88). Đừng nhầm thứ tự <i>khái niệm → hiện thân → chi tiết</i>.</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s27">
+  <h3>7. Tư duy thiết kế 5 bước &amp; biểu đồ thấu cảm <span class="src">Slide 2.1.2 + NH 90</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 640 296" aria-label="Tư duy thiết kế 5 bước và biểu đồ thấu cảm">
+     <defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7a8599"/></marker></defs>
+     <g font-size="11.5">
+      <circle class="bxv" cx="66" cy="58" r="48"/><text class="t-b" x="66" y="55" text-anchor="middle">1. Đồng cảm</text><text class="t-sm" x="66" y="71" text-anchor="middle">Empathize</text>
+      <circle class="bxv" cx="193" cy="58" r="48"/><text class="t-b" x="193" y="55" text-anchor="middle">2. Xác định</text><text class="t-sm" x="193" y="71" text-anchor="middle">vấn đề (POV)</text>
+      <circle class="bxv" cx="320" cy="58" r="48"/><text class="t-b" x="320" y="55" text-anchor="middle">3. Ý tưởng</text><text class="t-sm" x="320" y="71" text-anchor="middle">Ideate</text>
+      <circle class="bxv" cx="447" cy="58" r="48"/><text class="t-b" x="447" y="55" text-anchor="middle">4. Tạo mẫu</text><text class="t-sm" x="447" y="71" text-anchor="middle">Prototype</text>
+      <circle class="bxv" cx="574" cy="58" r="48"/><text class="t-b" x="574" y="55" text-anchor="middle">5. Kiểm tra</text><text class="t-sm" x="574" y="71" text-anchor="middle">Test</text>
+     </g>
+     <path class="ln" d="M114 58 H141 M241 58 H268 M368 58 H395 M495 58 H522" marker-end="url(#ar7)"/>
+     <text class="t-sm" x="320" y="122" text-anchor="middle">d.school Stanford (2016) · biểu đồ thấu cảm dùng ở bước 1</text>
+     <rect class="bx" x="120" y="132" width="400" height="116"/>
+     <path class="ln" d="M120 132 L292 181 M520 132 L348 181 M120 248 L292 199 M520 248 L348 199"/>
+     <circle class="bxw" cx="320" cy="190" r="30"/><text x="320" y="187" text-anchor="middle" font-size="9.5">Dữ liệu</text><text x="320" y="201" text-anchor="middle" font-size="9.5">chung</text>
+     <g class="t-b" font-size="12"><text x="320" y="152" text-anchor="middle">NGHĨ &amp; CẢM NHẬN</text><text x="170" y="195" text-anchor="middle">NGHE</text><text x="470" y="195" text-anchor="middle">NHÌN</text><text x="320" y="238" text-anchor="middle">NÓI &amp; LÀM</text></g>
+     <rect class="bxo" x="120" y="248" width="200" height="40"/><rect class="bxr" x="320" y="248" width="200" height="40"/>
+     <text class="t-b" x="220" y="273" text-anchor="middle" font-size="12">MONG MUỐN</text><text class="t-b" x="420" y="273" text-anchor="middle" font-size="12">NỖI ĐAU</text>
+    </svg>
+   </figure>
+   <div class="notes">
+    <ol>
+     <li><b>Đồng cảm</b>: thấu hiểu vấn đề cần giải quyết (biểu đồ thấu cảm).</li>
+     <li><b>Xác định vấn đề</b>: tuyên bố <b>POV</b> gồm 3 nội dung: <i>ai là người dùng · nhu cầu tiềm ẩn chưa thỏa mãn · tại sao điều này sâu sắc</i>. Mẫu: "KH ___ cần giải pháp để ___ bởi vì ___".</li>
+     <li><b>Tìm ý tưởng</b>: <b>không phê phán</b>, mọi ý tưởng đều đáng xét; "Làm thế nào chúng ta có thể…?"</li>
+     <li><b>Tạo mẫu</b>: chuyển ý tưởng thành SP trực quan; 4 mục đích: <b>đồng cảm · khám phá · kiểm tra · cảm hứng</b>.</li>
+     <li><b>Kiểm tra</b>: đưa SP cho KH trải nghiệm, <b>không giải thích nhiều</b>, tạo trải nghiệm, đề nghị KH so sánh.</li>
+    </ol>
+    <div class="trap"><b class="t">Bẫy:</b> NH 90 hỏi "empathy map gồm 4 bước" → đáp án ngân hàng: <b>Thinks – Says – Feels – Does</b> (nghĩ – nói – cảm nhận – hành động). Các phương án có "Write" là sai. Slide vẽ: nghĩ &amp; cảm nhận / nghe / nhìn / nói &amp; làm + mong muốn / nỗi đau.</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s28">
+  <h3>8. Khởi nghiệp tinh gọn: Build – Measure – Learn, MVP, ma trận nhu cầu <span class="src">Slide 2.1.2 + NH 89</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 250" aria-label="Vòng lặp xây dựng đo lường học tập và ma trận nhu cầu">
+     <defs><marker id="ar8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#2f5bd3"/></marker></defs>
+     <g font-size="12">
+      <circle class="bxa" cx="150" cy="54" r="46"/><text class="t-b" x="150" y="51" text-anchor="middle">1. Xây dựng</text><text class="t-sm" x="150" y="67" text-anchor="middle">Build</text>
+      <circle class="bxa" cx="248" cy="192" r="46"/><text class="t-b" x="248" y="189" text-anchor="middle">2. Đo lường</text><text class="t-sm" x="248" y="205" text-anchor="middle">Measure</text>
+      <circle class="bxa" cx="56" cy="192" r="48"/><text class="t-b" x="56" y="183" text-anchor="middle" font-size="11.5">3. Học tập</text><text class="t-b" x="56" y="199" text-anchor="middle" font-size="10">có kiểm chứng</text><text class="t-sm" x="56" y="214" text-anchor="middle">Learn</text>
+     </g>
+     <path class="lnA" d="M192 74 Q238 102 244 142" marker-end="url(#ar8)"/>
+     <path class="lnA" d="M200 196 H108" marker-end="url(#ar8)"/>
+     <path class="lnA" d="M62 142 Q70 96 106 72" marker-end="url(#ar8)"/>
+     <text class="t-sm" x="152" y="146" text-anchor="middle">Blank (2015)</text>
+     <text class="t-b" x="460" y="16" text-anchor="middle" font-size="12">Olsen: Tầm quan trọng × Hài lòng</text>
+     <rect class="bxo" x="340" y="26" width="120" height="80"/><rect class="bxw" x="460" y="26" width="120" height="80"/>
+     <rect class="bx" x="340" y="106" width="240" height="80"/>
+     <g class="t-b" font-size="12.5"><text x="400" y="70" text-anchor="middle">CƠ HỘI</text><text x="520" y="70" text-anchor="middle">CẠNH TRANH</text></g>
+     <text x="460" y="144" text-anchor="middle" font-size="12">Tầm quan trọng thấp:</text><text x="460" y="162" text-anchor="middle" font-size="12">không đáng / theo sau</text>
+     <text class="t-sm" x="334" y="70" text-anchor="end">cao</text><text class="t-sm" x="334" y="150" text-anchor="end">thấp</text>
+     <text class="t-sm" x="400" y="204" text-anchor="middle">hài lòng thấp</text><text class="t-sm" x="520" y="204" text-anchor="middle">hài lòng cao</text>
+     <text x="460" y="226" text-anchor="middle" font-size="12">ngang: hài lòng với giải pháp hiện tại</text>
+     <text x="460" y="244" text-anchor="middle" font-size="12">dọc: tầm quan trọng của nhu cầu</text>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>Quy trình thiết kế SP tinh gọn (Olsen 2015), 6 bước:</b> ① KH mục tiêu → ② nhu cầu/lợi ích chưa được phục vụ → ③ đề xuất giá trị → ④ tính năng <b>MVP</b> (sản phẩm khả thi tối thiểu) → ⑤ tạo mẫu → ⑥ kiểm tra với KH.</p>
+    <ul>
+     <li>Bước 1 xác định KH theo phân khúc (nhân khẩu, hành vi, tâm lý) hoặc <b>vòng đời chấp nhận công nghệ</b> (đổi mới → thích nghi nhanh → chấp nhận sớm → chấp nhận muộn → lạc hậu).</li>
+     <li>Bước 2: nhu cầu chưa phục vụ ban đầu chỉ là <b>giả thuyết</b>: "Tôi nghĩ KH mục tiêu X sẽ thấy lợi ích Y là đáng giá" → kiểm định qua phỏng vấn.</li>
+     <li>Tamboryn (2017): kết hợp tư duy thiết kế + khởi nghiệp tinh gọn trong phát triển SP.</li>
+    </ul>
+    <div class="trap"><b class="t">Bẫy:</b> Thứ tự đúng: <b>Build → Measure → Learn</b> (xây dựng → đo lường → học tập có kiểm chứng) – NH 89. Vùng <b>cơ hội</b> = nhu cầu <b>quan trọng</b> nhưng KH <b>chưa hài lòng</b>.</div>
+   </div>
+  </div>
+ </article>
+</section>
+
+<!-- ================= CHẶNG 3 ================= -->
+<section class="stage" id="c3" style="--c:#7a45c9">
+ <div class="stage-head"><h2>Chặng 3 · Ngành, cạnh tranh &amp; mô hình kinh doanh</h2><span class="when" data-when="3"></span><button class="donebtn" data-done="c3">Đánh dấu đã ôn</button></div>
+
+ <article class="topic" id="s31">
+  <h3>1. Mô hình Năm áp lực cạnh tranh (Porter) <span class="src">Slide 2.2 + NH 29–30</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 300" aria-label="Năm áp lực cạnh tranh">
+     <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#c0392b"/></marker></defs>
+     <g font-size="13">
+      <rect class="bxr" x="205" y="118" width="190" height="64" rx="10"/><text class="t-b" x="300" y="145" text-anchor="middle">Cạnh tranh giữa</text><text class="t-b" x="300" y="163" text-anchor="middle">các DN hiện tại</text>
+      <rect class="bxa" x="190" y="12" width="220" height="56" rx="10"/><text x="300" y="36" text-anchor="middle">Đe dọa từ người mới</text><text x="300" y="54" text-anchor="middle">vào ngành</text>
+      <rect class="bxa" x="190" y="232" width="220" height="56" rx="10"/><text x="300" y="256" text-anchor="middle">Đe dọa từ sản phẩm,</text><text x="300" y="274" text-anchor="middle">dịch vụ thay thế</text>
+      <rect class="bxw" x="10" y="118" width="165" height="64" rx="10"/><text x="92" y="145" text-anchor="middle">Quyền thương lượng</text><text class="t-b" x="92" y="163" text-anchor="middle">nhà cung cấp</text>
+      <rect class="bxw" x="425" y="118" width="165" height="64" rx="10"/><text x="507" y="145" text-anchor="middle">Quyền thương lượng</text><text class="t-b" x="507" y="163" text-anchor="middle">người mua</text>
+     </g>
+     <path class="lnR" d="M300 68 V112 M300 232 V188 M175 150 H199 M425 150 H401" marker-end="url(#ar9)"/>
+     <text class="t-sm" x="300" y="98" text-anchor="middle" dx="62">rào cản gia nhập</text>
+     <text class="t-sm" x="300" y="212" text-anchor="middle" dx="62">chi phí chuyển đổi</text>
+    </svg>
+    <figcaption>Mục đích: hiểu cấu trúc ngành → mức độ hấp dẫn → <b>có nên gia nhập không</b>.</figcaption>
+   </figure>
+   <div class="notes">
+    <div class="tbl"><table><tr><th>Áp lực</th><th>Yếu tố quyết định</th></tr>
+     <tr><td>Người mới vào ngành</td><td>Tính kinh tế nhờ quy mô · khác biệt hóa SP · yêu cầu vốn · lợi thế chi phí không phụ thuộc quy mô · tiếp cận kênh phân phối · rào cản pháp lý</td></tr>
+     <tr><td>Nhà cung cấp</td><td>Số lượng NCC · chi phí chuyển đổi · sự hấp dẫn của SP thay thế · <b>hội nhập về phía TRƯỚC</b></td></tr>
+     <tr><td>Người mua</td><td>Người mua ít hơn NCC · chi phí của người mua · mức tiêu chuẩn hóa SP của NCC · <b>hội nhập về phía SAU</b></td></tr>
+     <tr><td>SP thay thế</td><td>Người mua có nhiều lựa chọn? · giá SP thay thế · chi phí chuyển đổi của KH</td></tr>
+     <tr><td>Cạnh tranh nội ngành</td><td>Số đối thủ · mức khác biệt SP · tốc độ tăng trưởng ngành · mức chi phí cố định</td></tr></table></div>
+    <p><b>3 bước phân tích:</b> ① định nghĩa ngành → ② mô tả cạnh tranh hiện tại theo thứ tự <i>người mua → NCC → người mới → SP thay thế → cạnh tranh nội ngành</i> → ③ dự đoán thay đổi các áp lực và ảnh hưởng tới lợi nhuận biên.</p>
+    <p><b>Cạnh tranh</b> – góc nhìn quản lý: sản xuất &amp; bán SP chất lượng cao, giá thấp so với đối thủ; góc nhìn kinh tế học: sức mạnh kinh tế chống đối thủ trên thị trường quốc tế không biên giới.</p>
+    <div class="trap"><b class="t">Bẫy:</b> 5 áp lực KHÔNG phân tích "<b>năng lực tài chính của nhà khởi nghiệp</b>" (NH 29). Kết quả giúp → <b>cân nhắc có nên tham gia ngành</b>, không phải ước lượng lợi nhuận hay nhân sự (NH 30). Áp lực càng cao → ngành càng kém hấp dẫn về lợi nhuận.</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s32">
+  <h3>2. Giá trị cốt lõi và định vị cạnh tranh <span class="src">Slide 2.2 + NH 27, 31</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 560 250" aria-label="Giá trị cốt lõi và biểu đồ vị thế cạnh tranh">
+     <polygon class="bxv" points="140,42 40,198 240,198"/>
+     <text class="t-b" x="140" y="32" text-anchor="middle" font-size="13">Duy nhất</text>
+     <text class="t-b" x="40" y="220" text-anchor="middle" font-size="13">Quan trọng</text>
+     <text class="t-b" x="240" y="220" text-anchor="middle" font-size="13">Phát triển theo</text><text class="t-b" x="240" y="237" text-anchor="middle" font-size="13">thời gian</text>
+     <text x="140" y="148" text-anchor="middle" font-size="12.5">Giá trị cốt lõi</text><text class="t-sm" x="140" y="166" text-anchor="middle">khó sao chép</text>
+     <text class="t-b" x="430" y="16" text-anchor="middle" font-size="12.5">Biểu đồ vị thế cạnh tranh</text>
+     <path class="ax" d="M312 30 V210 H552"/>
+     <text class="t-sm" x="318" y="40">tiêu chí B ↑</text><text class="t-sm" x="552" y="228" text-anchor="end">tiêu chí A →</text>
+     <circle cx="478" cy="66" r="11" fill="var(--ok)"/><text class="t-b" x="478" y="92" text-anchor="middle" font-size="12">Bạn</text>
+     <circle cx="404" cy="112" r="8" fill="var(--bad)"/><text x="404" y="134" text-anchor="middle" font-size="11.5">Trực tiếp</text>
+     <circle cx="350" cy="168" r="8" fill="var(--warn)"/><text x="364" y="172" font-size="11.5">Gián tiếp</text>
+     <circle class="ln dash" cx="500" cy="164" r="11"/><text x="500" y="190" text-anchor="middle" font-size="11.5">Tương lai</text>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>Giá trị cốt lõi</b> = tri thức, kỹ năng giúp tạo SP tốt hơn đối thủ và <b>rất khó sao chép</b>. 3 yếu tố: <b>duy nhất · quan trọng · phát triển theo thời gian</b>. 5 bài thực hành: đặt câu hỏi khám phá → biến giá trị cá nhân thành giá trị chung → xây dựng đồng thuận → gắn hành động → kiểm tra cam kết (không đạt thì <b>sửa hành vi nhân viên</b>, không cắt giá trị khỏi danh sách).</p>
+    <p><b>3 loại đối thủ:</b> trực tiếp · gián tiếp · trong tương lai. <b>6 nguồn thông tin cạnh tranh:</b> hội nghị/triển lãm · mua SP đối thủ · website/MXH đối thủ · cảnh báo e-mail Google · sách, tạp chí, blog · trò chuyện với KH.</p>
+    <div class="trap"><b class="t">Bẫy:</b> Đối thủ KHÔNG gồm "<b>đối thủ trong quá khứ</b>" (NH 31). Phân tích cạnh tranh KHÔNG cần trả lời "<b>ý tưởng cần bao nhiêu vốn</b>" (NH 27).</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s33">
+  <h3>3. Phân tích SWOT và ma trận chiến lược <span class="src">Slide 2.2 + NH 35–37, 66</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 560 246" aria-label="Ma trận SWOT">
+     <rect class="bxo" x="150" y="10" width="200" height="40"/><text class="t-b" x="250" y="35" text-anchor="middle" font-size="12.5">S – Điểm mạnh (bên trong)</text>
+     <rect class="bxr" x="350" y="10" width="200" height="40"/><text class="t-b" x="450" y="35" text-anchor="middle" font-size="12.5">W – Điểm yếu (bên trong)</text>
+     <rect class="bxa" x="10" y="50" width="140" height="94"/><text class="t-b" x="80" y="92" text-anchor="middle" font-size="12.5">O – Cơ hội</text><text class="t-sm" x="80" y="110" text-anchor="middle">(bên ngoài)</text>
+     <rect class="bxw" x="10" y="144" width="140" height="94"/><text class="t-b" x="80" y="186" text-anchor="middle" font-size="12.5">T – Đe dọa</text><text class="t-sm" x="80" y="204" text-anchor="middle">(bên ngoài)</text>
+     <g font-size="12.5">
+      <rect class="bx" x="150" y="50" width="200" height="94"/><text class="t-b" x="250" y="84" text-anchor="middle">Chiến lược SO</text><text x="250" y="104" text-anchor="middle">Dùng S để nắm bắt O</text>
+      <rect class="bx" x="350" y="50" width="200" height="94"/><text class="t-b" x="450" y="84" text-anchor="middle">Chiến lược WO</text><text x="450" y="104" text-anchor="middle">Tận dụng O khắc phục W</text>
+      <rect class="bx" x="150" y="144" width="200" height="94"/><text class="t-b" x="250" y="178" text-anchor="middle">Chiến lược ST</text><text x="250" y="198" text-anchor="middle">Dùng S ngăn chặn T</text>
+      <rect class="bx" x="350" y="144" width="200" height="94"/><text class="t-b" x="450" y="178" text-anchor="middle">Chiến lược WT</text><text x="450" y="198" text-anchor="middle">Phòng thủ: giảm W, tránh T</text>
+     </g>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>Mục đích:</b> dùng điểm mạnh bên trong để tận dụng cơ hội bên ngoài, tránh đe dọa, khắc phục điểm yếu.</p>
+    <ul>
+     <li><b>S</b>: lợi thế, mảng làm tốt, nguồn lực, tài sản (bí quyết, công nghệ, tài chính, liên kết).</li>
+     <li><b>W</b>: điểm cần khắc phục, quy trình cần cải thiện, tài sản cần bổ sung, khoảng trống nhân sự, địa điểm.</li>
+     <li><b>O</b>: thị trường nở rộ · đối thủ chậm chạp/yếu kém/tiếng xấu · xu hướng công nghệ, toàn cầu · hợp đồng, đối tác, chủ đầu tư · mùa, thời tiết · chính sách, luật.</li>
+     <li><b>T</b>: đối thủ tiềm tàng · giá NCC · công nghệ ảnh hưởng xấu · thay đổi hành vi KH · xu thế thị trường.</li>
+    </ul>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>SWOT dùng để → <b>xây dựng chiến lược</b> dựa trên S, W, O, T (không phải "phân tích tình hình cạnh tranh trong ngành" – đó là 5 áp lực) – NH 35.</li>
+     <li>Nguy cơ = <b>yếu tố bên ngoài gây bất lợi</b>; "yếu kém nhân sự/công nghệ" là W – NH 36. Xác định cơ hội → <b>cả ba</b> – NH 37.</li>
+     <li>Theo ngân hàng, SWOT hỗ trợ giai đoạn <b>Phân tích cạnh tranh</b> – NH 66.</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s34">
+  <h3>4. Mô hình kinh doanh: khái niệm và phân loại <span class="src">Slide 2.3 + NH 41–42, 47–54</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 248" aria-label="Phân loại mô hình kinh doanh">
+     <rect class="solid" x="215" y="6" width="170" height="36" rx="8"/><text class="t-w t-b" x="300" y="29" text-anchor="middle">Mô hình kinh doanh</text>
+     <path class="ln" d="M300 42 V48 H150 V54 M300 48 H450 V54"/>
+     <rect class="bxa" x="60" y="54" width="180" height="30" rx="7"/><text class="t-b" x="150" y="74" text-anchor="middle" font-size="13">Chuẩn (standard)</text>
+     <rect class="bxr" x="360" y="54" width="180" height="30" rx="7"/><text class="t-b" x="450" y="74" text-anchor="middle" font-size="13">Phá vỡ (disruptive)</text>
+     <path class="ln" d="M18 84 V218 M18 118 H24 M18 168 H24 M18 218 H24"/>
+     <path class="ln" d="M318 84 V218 M318 118 H324 M318 168 H324 M318 218 H324"/>
+     <g font-size="12.5">
+      <rect class="bx" x="24" y="96" width="270" height="44" rx="7"/><text class="t-b" x="34" y="114">Bán lẻ truyền thống</text><text class="t-sm" x="34" y="131">Walmart, Amazon, Zappos, Tiki, Shopee</text>
+      <rect class="bx" x="24" y="146" width="270" height="44" rx="7"/><text class="t-b" x="34" y="164">Nhà sản xuất / bán lẻ</text><text class="t-sm" x="34" y="181">Tesla Motors, Apple, Vinamilk</text>
+      <rect class="bx" x="24" y="196" width="270" height="44" rx="7"/><text class="t-b" x="34" y="214">Nhượng quyền (franchise)</text><text class="t-sm" x="34" y="231">KFC, Highlands Coffee, Urban Station</text>
+      <rect class="bx" x="324" y="96" width="270" height="44" rx="7"/><text class="t-b" x="334" y="114">Đột phá thị trường mới</text><text class="t-sm" x="334" y="131">thị trường chưa tồn tại · Xerox, Google Ads</text>
+      <rect class="bx" x="324" y="146" width="270" height="44" rx="7"/><text class="t-b" x="334" y="164">Đột phá bình dân: giá rẻ, vừa đủ</text><text class="t-sm" x="334" y="181">Southwest Airlines, Ryanair</text>
+      <rect class="bx" x="324" y="196" width="270" height="44" rx="7"/><text class="t-b" x="334" y="214">Đột phá bình dân: đơn giản, tiện</text><text class="t-sm" x="334" y="231">Grab, Xanh SM, Bee</text>
+     </g>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>Mô hình KD</b> = cách DN <b>tạo ra, chuyển giao và nắm bắt giá trị</b> từ các bên liên quan. <b>Mọi tổ chức đều có</b> mô hình KD. <b>Nghĩa hẹp</b>: cách "kiếm cơm" = <b>mô hình doanh thu</b> (lợi nhuận).</p>
+    <div class="tbl sm"><table><tr><th>Mô hình (từ ngân hàng câu hỏi)</th><th>Dấu hiệu</th></tr>
+     <tr><td>Thuê bao</td><td>Trả phí tháng/quý/năm để được truy cập SP</td></tr>
+     <tr><td>Bán lẻ truyền thống</td><td>Bán SP của công ty khác, giá cao hơn giá ban đầu</td></tr>
+     <tr><td>Nhượng quyền</td><td>KFC – cấp phép phương thức KD</td></tr>
+     <tr><td>Nền tảng đa phương</td><td>Tác hợp ≥2 nhóm KH <b>và</b> phụ thuộc qua lại</td></tr>
+     <tr><td>Xerox 1958</td><td>Đổi từ <b>bán sang cho thuê</b></td></tr>
+     <tr><td>Thị trường ngách</td><td>Phục vụ một phân khúc riêng nhất định</td></tr></table></div>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>"Không phải tổ chức nào cũng cần MHKD" → <b>SAI</b> (NH 43). Phân loại chính là <b>chuẩn – phá vỡ</b>, không phải "đột phá thị trường mới – chuẩn" (NH 53a sai).</li>
+     <li>Mô hình "tốt nhất": mô tả hiệu quả giá trị tạo ra cho các bên và các hành động cần thiết (NH 53c).</li>
+     <li>Thời điểm xác định MHKD: <b>sau khi đánh giá sơ bộ ý tưởng</b> (NH 54d – phát biểu đúng).</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s35">
+  <h3>5. Khung mô hình kinh doanh (Business Model Canvas – 9 khối) <span class="src">Slide 2.3 + NH 44–46</span></h3>
+  <figure class="fig" style="margin:0 0 10px">
+   <svg class="sv" viewBox="0 0 660 300" aria-label="Khung mô hình kinh doanh 9 khối">
+    <g font-size="13">
+     <rect class="bxt" x="10" y="26" width="128" height="190"/><text class="t-b" x="74" y="54" text-anchor="middle">Đối tác chính</text><text class="t-sm" x="74" y="72" text-anchor="middle" font-size="11">Key Partners</text><text x="74" y="110" text-anchor="middle" font-size="11">nguồn lực &amp;</text><text x="74" y="126" text-anchor="middle" font-size="11">năng lực ngoài</text><text x="74" y="142" text-anchor="middle" font-size="11">cốt lõi (thuê)</text>
+     <rect class="bxt" x="138" y="26" width="128" height="95"/><text class="t-b" x="202" y="54" text-anchor="middle">Hoạt động chính</text><text class="t-sm" x="202" y="72" text-anchor="middle" font-size="11">Key Activities</text><text x="202" y="100" text-anchor="middle" font-size="11">không thuê ngoài</text>
+     <rect class="bxt" x="138" y="121" width="128" height="95"/><text class="t-b" x="202" y="149" text-anchor="middle">Nguồn lực chính</text><text class="t-sm" x="202" y="167" text-anchor="middle" font-size="11">Key Resources</text><text x="202" y="190" text-anchor="middle" font-size="11">tài sản quan</text><text x="202" y="205" text-anchor="middle" font-size="11">trọng nhất</text>
+     <rect class="bxw" x="266" y="26" width="128" height="190"/><text class="t-b" x="330" y="54" text-anchor="middle">Tuyên bố</text><text class="t-b" x="330" y="72" text-anchor="middle">giá trị</text><text class="t-sm" x="330" y="90" text-anchor="middle" font-size="11">Value Propositions</text><text x="330" y="122" text-anchor="middle" font-size="11">giải quyết vấn đề,</text><text x="330" y="138" text-anchor="middle" font-size="11">giảm nỗi đau,</text><text x="330" y="154" text-anchor="middle" font-size="11">tạo lợi ích</text>
+     <rect class="bxa" x="394" y="26" width="128" height="95"/><text class="t-b" x="458" y="54" text-anchor="middle">Quan hệ KH</text><text class="t-sm" x="458" y="72" text-anchor="middle" font-size="11">Relationships</text><text x="458" y="98" text-anchor="middle" font-size="11">duy trì, phát triển</text>
+     <rect class="bxa" x="394" y="121" width="128" height="95"/><text class="t-b" x="458" y="149" text-anchor="middle">Kênh</text><text class="t-sm" x="458" y="167" text-anchor="middle" font-size="11">Channels</text><text x="458" y="193" text-anchor="middle" font-size="11">tiếp cận KH</text>
+     <rect class="bxa" x="522" y="26" width="128" height="190"/><text class="t-b" x="586" y="54" text-anchor="middle">Phân khúc</text><text class="t-b" x="586" y="72" text-anchor="middle">khách hàng</text><text class="t-sm" x="586" y="90" text-anchor="middle" font-size="11">Customer Segments</text><text x="586" y="126" text-anchor="middle" font-size="11">tạo giá trị cho ai?</text><text x="586" y="142" text-anchor="middle" font-size="11">cụ thể càng tốt</text>
+     <rect class="bxv" x="10" y="216" width="320" height="64"/><text class="t-b" x="170" y="242" text-anchor="middle">Cơ cấu chi phí</text><text x="170" y="262" text-anchor="middle" font-size="11">chỉ ghi TÊN chi phí, không ghi số tiền</text>
+     <rect class="bxv" x="330" y="216" width="320" height="64"/><text class="t-b" x="490" y="242" text-anchor="middle">Dòng doanh thu</text><text x="490" y="262" text-anchor="middle" font-size="11">KH sẵn sàng trả cho giá trị gì, trả thế nào</text>
+    </g>
+    <g class="t-b" font-size="12"><text x="138" y="18" text-anchor="middle" fill="var(--teal)">HOW – vận hành</text><text x="330" y="18" text-anchor="middle" fill="var(--warn)">WHAT</text><text x="522" y="18" text-anchor="middle" fill="var(--accent)">WHO – tiếp thị</text><text x="330" y="296" text-anchor="middle" fill="var(--vio)">$ – tài chính</text></g>
+   </svg>
+  </figure>
+  <div class="tgrid">
+   <div class="notes">
+    <ul>
+     <li><b>BMC</b>: bản "tốc ký bằng hình ảnh" giúp đơn giản hóa cách vận hành phức tạp; <b>9 thành phần</b> liên kết; chia 3 nhóm <b>tiếp thị – vận hành – tài chính</b>.</li>
+     <li><b>Kênh</b>: từ cung cấp thông tin về giá trị đến cách mang giá trị tới KH; kênh nào hiệu quả kinh tế nhất, gắn với thói quen KH.</li>
+     <li><b>Quan hệ KH</b>: mục đích duy trì và phát triển – KH biết và nhớ đến bạn, dùng lặp lại, tăng doanh số.</li>
+     <li><b>Nguồn lực chính</b>: nguồn lực đối thủ phải bắt chước nếu muốn cạnh tranh.</li>
+    </ul>
+   </div>
+   <div class="notes"><div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>Người/DN đóng vai trò chính hoặc <b>cung cấp nguồn lực chính</b> → <b>Đối tác chính</b> (NH 44). Tài sản quan trọng nhất → <b>Nguồn lực chính</b> (NH 45).</li>
+     <li>BMC KHÔNG có khối "<b>chi phí đầu tư ban đầu</b>" (NH 46) – chỉ có "cơ cấu chi phí".</li>
+     <li>Tuyên bố giá trị không chỉ là danh sách đặc tính SP – phải chỉ ra cách <b>mang lại lợi ích và giảm đau</b>.</li>
+   </ul></div></div>
+  </div>
+ </article>
+
+ <article class="topic" id="s36">
+  <h3>6. Khung tuyên bố giá trị (Value Proposition Canvas) <span class="src">Slide 2.3 + NH 58–60</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 258" aria-label="Khung tuyên bố giá trị">
+     <rect class="bxw" x="20" y="20" width="230" height="210"/>
+     <path class="ln" d="M135 20 V230 M135 125 H250"/>
+     <g font-size="12.5"><text class="t-b" x="77" y="118" text-anchor="middle">Sản phẩm &amp;</text><text class="t-b" x="77" y="135" text-anchor="middle">dịch vụ</text>
+      <text class="t-b" x="192" y="66" text-anchor="middle">Tạo lợi ích</text><text class="t-sm" x="192" y="84" text-anchor="middle">Gain creators</text>
+      <text class="t-b" x="192" y="172" text-anchor="middle">Giảm nỗi đau</text><text class="t-sm" x="192" y="190" text-anchor="middle">Pain relievers</text></g>
+     <circle class="bxa" cx="465" cy="125" r="105"/>
+     <path class="ln" d="M465 20 V230 M360 125 H465"/>
+     <g font-size="12.5"><text class="t-b" x="518" y="118" text-anchor="middle">Công việc</text><text class="t-b" x="518" y="135" text-anchor="middle">KH (Jobs)</text>
+      <text class="t-b" x="414" y="82" text-anchor="middle">Lợi ích</text><text class="t-sm" x="414" y="99" text-anchor="middle">Gains</text>
+      <text class="t-b" x="414" y="164" text-anchor="middle">Nỗi đau</text><text class="t-sm" x="414" y="181" text-anchor="middle">Pains</text></g>
+     <text class="t-b" x="305" y="120" text-anchor="middle" font-size="16">⇄</text><text class="t-sm" x="305" y="140" text-anchor="middle">Fit</text>
+     <text class="t-b" x="135" y="250" text-anchor="middle" font-size="12.5">Bản đồ giá trị (doanh nghiệp)</text>
+     <text class="t-b" x="465" y="250" text-anchor="middle" font-size="12.5">Hồ sơ khách hàng</text>
+    </svg>
+    <figcaption>VPC = bản phóng to (zoom in) của 2 khối BMC: Tuyên bố giá trị + Phân khúc KH.</figcaption>
+   </figure>
+   <div class="notes">
+    <div class="tbl sm"><table><tr><th>Hồ sơ KH</th><th>Bản đồ giá trị</th></tr>
+     <tr><td><b>Jobs</b>: việc KH cần làm (mục đích mua SP)</td><td><b>Sản phẩm</b>: bạn cung cấp gì</td></tr>
+     <tr><td><b>Pains</b>: đau đớn phải chịu để hoàn thành jobs</td><td><b>Pain relievers</b>: xoa dịu cơn đau thế nào</td></tr>
+     <tr><td><b>Gains</b>: lợi ích KH mong muốn, kỳ vọng, đòi hỏi</td><td><b>Gain creators</b>: tạo lợi ích thế nào</td></tr></table></div>
+    <p>Ví dụ trong slide: VPC của <b>Uber</b> cho nhóm người đi xe.</p>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>Hồ sơ KH = <b>công việc + lợi ích mong muốn + trở ngại</b> (không chứa "sản phẩm", "giải pháp") – NH 58.</li>
+     <li>VPC phóng to 2 khối <b>Tuyên bố giá trị + Phân khúc KH</b> – NH 59.</li>
+     <li>"Lợi ích" trong hồ sơ KH = lợi ích <b>KH mong muốn đạt được</b>, không phải giá trị SP tạo ra – NH 60.</li>
+     <li>"Khung tuyên bố giá trị gồm Hồ sơ KH và <i>Sản phẩm</i>" → sai, phải là Hồ sơ KH và <b>Bản đồ giá trị</b> (NH 53b).</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s37">
+  <h3>7. Bản đồ môi trường &amp; quá trình phát triển mô hình kinh doanh <span class="src">Slide 2.3 + NH 54–57</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 700 322" aria-label="Bản đồ môi trường 4 nhóm lực lượng">
+     <rect class="bxw" x="266" y="128" width="168" height="68" rx="6"/><text class="t-b" x="350" y="157" text-anchor="middle" font-size="13">BMC</text><text class="t-sm" x="350" y="175" text-anchor="middle">mô hình KD</text>
+     <rect class="bxa" x="200" y="6" width="300" height="100" rx="14"/><text class="t-b" x="350" y="28" text-anchor="middle" font-size="13">Các xu hướng chính (dự báo)</text>
+     <g font-size="11"><text x="350" y="50" text-anchor="middle">xu hướng công nghệ</text><text x="350" y="68" text-anchor="middle">xu hướng luật định · văn hóa – xã hội</text><text x="350" y="86" text-anchor="middle">kinh tế – xã hội</text></g>
+     <rect class="bxt" x="450" y="112" width="244" height="100" rx="14"/><text class="t-b" x="572" y="132" text-anchor="middle" font-size="13">Lực lượng thị trường</text>
+     <g font-size="11"><text x="572" y="152" text-anchor="middle">phân khúc thị trường · nhu cầu</text><text x="572" y="170" text-anchor="middle">các vấn đề thị trường</text><text x="572" y="188" text-anchor="middle" class="t-b">chi phí chuyển đổi · hấp dẫn DT</text></g>
+     <rect class="bxv" x="6" y="112" width="244" height="100" rx="14"/><text class="t-b" x="128" y="132" text-anchor="middle" font-size="13">Lực lượng trong ngành</text>
+     <g font-size="11"><text x="128" y="152" text-anchor="middle" class="t-b">NCC &amp; thành phần chuỗi giá trị</text><text x="128" y="170" text-anchor="middle">các bên liên quan · SP/DV thay thế</text><text x="128" y="188" text-anchor="middle">đối thủ hiện tại · đối thủ mới</text></g>
+     <rect class="bxo" x="200" y="218" width="300" height="100" rx="14"/><text class="t-b" x="350" y="240" text-anchor="middle" font-size="13">Lực lượng kinh tế vĩ mô</text>
+     <g font-size="11"><text x="350" y="262" text-anchor="middle">điều kiện TT toàn cầu · thị trường vốn</text><text x="350" y="280" text-anchor="middle">hàng hóa &amp; nguồn lực khác</text><text x="350" y="298" text-anchor="middle">hạ tầng kinh tế</text></g>
+     <path class="ln" d="M350 106 V128 M434 162 H450 M266 162 H250 M350 196 V218"/>
+    </svg>
+    <figcaption>Zoom out = Bản đồ môi trường · BMC · Zoom in = VPC.</figcaption>
+   </figure>
+   <div class="notes">
+    <p><b>Bản đồ môi trường</b> phân tích môi trường <b>bên ngoài</b> của MHKD theo 4 nhóm (trái: phân tích cạnh tranh, phải: phân tích thị trường, trên: dự báo, dưới: phân tích kinh tế vĩ mô).</p>
+    <p><b>Quá trình phát triển MHKD (vòng lặp 4 bước):</b> ① phát triển BMC ban đầu → ② kiểm định tuyên bố giá trị với KH → ③ kiểm định SP với prototype hay MVP → ④ xoay chuyển (pivot) MHKD đến khi sẵn sàng mở rộng.</p>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>"Bản đồ môi trường tập trung vào yếu tố <b>bên trong</b>" → <b>SAI</b> (NH 54c).</li>
+     <li>Chuyển đổi sang đối thủ → <b>Chi phí chuyển đổi</b> (thuộc lực lượng thị trường) – NH 55.</li>
+     <li>KHÔNG thuộc bản đồ môi trường → "<b>Các lực lượng xã hội</b>" – NH 56 (xã hội chỉ là một xu hướng).</li>
+     <li>Nhà cung cấp &amp; chuỗi giá trị → <b>Lực lượng trong ngành</b> – NH 57.</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+</section>
+
+<!-- ================= CHẶNG 4 ================= -->
+<section class="stage" id="c4" style="--c:#a86a12">
+ <div class="stage-head"><h2>Chặng 4 · Tài chính, nguồn vốn, pitching &amp; kế hoạch kinh doanh</h2><span class="when" data-when="4"></span><button class="donebtn" data-done="c4">Đánh dấu đã ôn</button></div>
+
+ <article class="topic" id="s41">
+  <h3>1. Mô hình doanh thu &amp; thiết lập khung giá ban đầu <span class="src">Slide 3.1</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 226" aria-label="Năm nhóm khách hàng công nghệ">
+     <defs><marker id="ar10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7a8599"/></marker></defs>
+     <path class="ln" d="M60 18 H540" marker-end="url(#ar10)"/><text class="t-sm" x="300" y="34" text-anchor="middle">thời gian tham gia → (định giá cao trước, giảm sau)</text>
+     <path class="bxa" d="M20 180 C150 178 200 44 300 44 S450 178 580 180 Z"/>
+     <path class="ln dash" d="M130 180 V150 M200 180 V92 M300 180 V44 M400 180 V92"/>
+     <text class="t-b" x="250" y="130" text-anchor="middle" font-size="11.5">điểm giá</text><text class="t-b" x="250" y="146" text-anchor="middle" font-size="11.5">chính</text>
+     <g font-size="11.5"><text x="75" y="198" text-anchor="middle">Tín đồ</text><text x="75" y="213" text-anchor="middle">công nghệ</text>
+      <text x="165" y="198" text-anchor="middle">Tiếp nhận</text><text x="165" y="213" text-anchor="middle">sớm</text>
+      <text x="250" y="198" text-anchor="middle">Số đông</text><text x="250" y="213" text-anchor="middle">sớm</text>
+      <text x="350" y="198" text-anchor="middle">Số đông</text><text x="350" y="213" text-anchor="middle">trễ</text>
+      <text x="490" y="198" text-anchor="middle">Bảo thủ</text><text x="490" y="213" text-anchor="middle">(laggards)</text></g>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>Mô hình doanh thu</b> quản lý các <b>dòng doanh thu</b> trong MHKD: bán/cho thuê SP · phí dịch vụ, thuê bao · cấp phép tài sản trí tuệ, nhượng quyền · môi giới, quảng cáo… Chọn mô hình theo 4 góc: <i>khách hàng · tuyên bố giá trị · cạnh tranh · vận hành</i>.</p>
+    <p><b>Cơ chế giá:</b> <b>cố định</b> (niêm yết; theo tính năng, phân khúc, khối lượng) · <b>linh hoạt</b> (thương lượng, đấu giá, giá thị trường, theo tồn kho &amp; thời gian).</p>
+    <ul>
+     <li>Định giá theo <b>giá trị mang lại cho KH</b>, không dựa vào chi phí.</li>
+     <li>Nên <b>định giá cao rồi giảm</b>, không định thấp rồi phải tăng.</li>
+     <li>Chiến lược giá đa dạng theo nhóm KH; linh hoạt với người thử nghiệm sớm và KH "dẫn đường".</li>
+    </ul>
+    <div class="tbl sm"><table><tr><th>Nhóm KH công nghệ</th><th>Đặc điểm</th></tr>
+     <tr><td>Tín đồ công nghệ (innovators)</td><td>Mua đầu tiên, yêu công nghệ, mua bất kỳ thứ gì</td></tr>
+     <tr><td>Tiếp nhận sớm (early adopters)</td><td><b>Không nhạy cảm giá</b>, muốn món hàng đặc biệt, được quan tâm, dịch vụ bổ sung</td></tr>
+     <tr><td>Số đông sớm (pragmatist)</td><td>Giúp DN <b>có quy mô</b>; điểm giá mọi người nghĩ tới</td></tr>
+     <tr><td>Số đông trễ (conservatives)</td><td>Thích kế hoạch <b>rõ ràng, chắc chắn</b></td></tr>
+     <tr><td>Bảo thủ (laggards/skeptics)</td><td>Tính đến sau cùng</td></tr></table></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s42">
+  <h3>2. LTV (giá trị trọn đời KH) và COCA (chi phí có một KH) <span class="src">Slide 3.1</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 560 240" aria-label="LTV và COCA theo thời gian">
+     <path class="ax" d="M50 18 V200 H545"/>
+     <path d="M60 30 C120 50 180 90 230 108 L60 120 Z" fill="var(--bad-soft)" stroke="none"/>
+     <path class="lnO" d="M60 120 L530 88"/>
+     <path class="lnR" d="M60 30 C120 50 180 90 230 108 C300 132 420 146 530 150"/>
+     <text class="t-b" x="532" y="80" text-anchor="end" fill="var(--ok)">LTV</text>
+     <text class="t-b" x="532" y="172" text-anchor="end" fill="var(--bad)">COCA</text>
+     <text x="96" y="92" font-size="12" fill="var(--bad)">đốt tiền</text>
+     <text x="380" y="122" text-anchor="middle" font-size="12">bền vững: COCA &lt; LTV</text>
+     <text class="t-sm" x="545" y="218" text-anchor="end">Thời gian</text><text class="t-sm" x="56" y="16">Giá trị $</text>
+     <text x="290" y="234" text-anchor="middle" font-size="12.5" class="t-b">David Skok: LTV : COCA ≥ 3 : 1</text>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>LTV / CLV</b> = <b>lợi nhuận gộp</b> mỗi KH mang lại suốt vòng đời KH, quy về giá trị hiện tại; với startup tính trong <b>5 năm đầu</b>: <code>LTV = Σ PV(lợi nhuận gộp(t))</code>.</p>
+    <p><b>COCA / CAC</b> = chi phí để có một KH (nghiên cứu, tiếp thị, quảng cáo): <code>COCA(t) = [TMSE(t) − IBSE(t)] / NC(t)</code> – tổng chi phí tiếp thị &amp; bán hàng trừ chi phí hỗ trợ KH đã có, chia số KH mới.</p>
+    <ul><li>COCA <b>càng nhỏ càng tốt</b>; luôn biến đổi; <b>không phải chỉ số duy nhất</b> đo hiệu quả tiếp thị.</li>
+     <li>DN bền vững: COCA giảm dần xuống dưới LTV; LTV thường tăng theo thời gian (bán thêm).</li>
+     <li>Ví dụ slide: Associated Gas Energy – COCA năm 1 rất cao (khoảng 394.000 USD) rồi giảm dần.</li></ul>
+    <div class="trap"><b class="t">Bẫy:</b> LTV dùng <b>lợi nhuận gộp</b>, không phải doanh thu. Tỷ lệ khuyến cáo là <b>LTV gấp ít nhất 3 lần COCA</b> (không phải COCA gấp 3 LTV).</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s43">
+  <h3>3. Khả thi tài chính: NPV, IRR, PP <span class="src">Slide 3.1 (thi lý thuyết – nắm ý nghĩa &amp; tiêu chí)</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 262" aria-label="Dòng tiền và thời gian hoàn vốn">
+     <path class="ax" d="M40 130 H580"/>
+     <g>
+      <rect x="65" y="130" width="30" height="60" fill="var(--bad)"/><rect x="155" y="130" width="30" height="19" fill="var(--bad)"/>
+      <rect x="245" y="127" width="30" height="3" fill="var(--ok)"/><rect x="335" y="98" width="30" height="32" fill="var(--ok)"/>
+      <rect x="425" y="78" width="30" height="52" fill="var(--ok)"/><rect x="515" y="72" width="30" height="58" fill="var(--ok)"/>
+     </g>
+     <g class="t-sm" font-size="11"><text x="80" y="204" text-anchor="middle">−500</text><text x="170" y="164" text-anchor="middle">−160</text><text x="260" y="121" text-anchor="middle">24</text><text x="350" y="92" text-anchor="middle">266</text><text x="440" y="72" text-anchor="middle">437</text><text x="530" y="66" text-anchor="middle">481</text></g>
+     <path class="lnA" d="M80 190 L170 209 L260 206 L350 174 L440 122 L530 64"/>
+     <g fill="var(--accent)"><circle cx="80" cy="190" r="3.5"/><circle cx="170" cy="209" r="3.5"/><circle cx="260" cy="206" r="3.5"/><circle cx="350" cy="174" r="3.5"/><circle cx="440" cy="122" r="3.5"/><circle cx="530" cy="64" r="3.5"/></g>
+     <circle cx="426" cy="130" r="6" fill="var(--warn)"/>
+     <path class="ln dash" d="M426 130 V30"/><text class="t-b" x="426" y="24" text-anchor="middle" font-size="12.5">PP ≈ 3,85 năm</text>
+     <g font-size="12"><text x="80" y="246" text-anchor="middle">Năm 0</text><text x="170" y="246" text-anchor="middle">1</text><text x="260" y="246" text-anchor="middle">2</text><text x="350" y="246" text-anchor="middle">3</text><text x="440" y="246" text-anchor="middle">4</text><text x="530" y="246" text-anchor="middle">5</text></g>
+     <rect x="44" y="14" width="12" height="12" fill="var(--ok)"/><text x="62" y="25" font-size="12">cột: dòng tiền năm (triệu đ)</text>
+     <path class="lnA" d="M44 44 H58"/><text x="62" y="48" font-size="12">đường: dòng tiền tích lũy</text>
+    </svg>
+    <figcaption>Ví dụ khởi nghiệp phần mềm trong slide (r = 12%): NPV ≈ 4.208 triệu, IRR ≈ 73,8%, PP = 3 + 369,6/437 ≈ 3,85 năm.</figcaption>
+   </figure>
+   <div class="notes">
+    <div class="tbl sm"><table><tr><th>Chỉ số</th><th>Ý nghĩa</th><th>Khả thi khi</th></tr>
+     <tr><td><b>NPV</b> – giá trị hiện tại ròng</td><td>Tổng PV toàn bộ dòng tiền (t = 0 → N) chiết khấu theo r (suất sinh lợi yêu cầu)</td><td><b>NPV ≥ 0</b></td></tr>
+     <tr><td><b>IRR</b> – suất sinh lợi nội tại</td><td>Khả năng sinh lời theo %, là r làm NPV = 0; vd IRR 12% ≈ lời 12%/năm</td><td><b>IRR ≥ r</b></td></tr>
+     <tr><td><b>PP</b> – thời gian hoàn vốn</td><td>Thời gian thu hồi đủ vốn đầu tư ban đầu</td><td><b>PP ≤ thời gian yêu cầu</b> → phù hợp</td></tr></table></div>
+    <p><b>5 bước:</b> ① nhận diện chi phí &amp; lợi ích → ② gán giá trị → ③ xác định dòng tiền → ④ tính NPV, IRR, PP → ⑤ phân tích kết quả.</p>
+    <ul><li><b>Chi phí chìm</b>: đã chi, <b>không thu hồi được</b> (không đưa vào quyết định). <b>Chi phí cơ hội</b>: lợi ích <b>bỏ lỡ</b> khi chọn phương án này.</li>
+     <li>Giá trị sau cuối (terminal value) <code>CF_T = CF_(t+1)/(r − g)</code>, giả định tăng trưởng đều g mãi mãi.</li>
+     <li>Excel có hàm <b>NPV, IRR</b>; <b>không có hàm PP</b>.</li>
+     <li>Vấn đề quan trọng nhất: <b>tổng vốn đầu tư và sức hấp dẫn tổng thể về tài chính</b>.</li></ul>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s44">
+  <h3>4. Các loại nguồn vốn <span class="src">Slide 3.2</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 560 252" aria-label="Bốn loại nguồn vốn">
+     <g font-size="11.5">
+      <rect class="bxa" x="10" y="10" width="265" height="112" rx="10"/><text class="t-b" x="24" y="36" font-size="14">Vốn cá nhân</text><text x="24" y="60">quỹ cá nhân</text><text x="24" y="78">gia đình &amp; bạn bè</text><text x="24" y="96">tự thân vận động (bootstrapping)</text>
+      <rect class="bxo" x="285" y="10" width="265" height="112" rx="10"/><text class="t-b" x="299" y="36" font-size="14">Vốn chủ sở hữu</text><text x="299" y="60">nhà đầu tư thiên thần (angels)</text><text x="299" y="78">vốn đầu tư mạo hiểm (VC)</text><text x="299" y="96">phát hành lần đầu (IPO)</text>
+      <rect class="bxw" x="10" y="132" width="265" height="112" rx="10"/><text class="t-b" x="24" y="156" font-size="14">Vốn vay nợ</text><text x="24" y="178">ngân hàng · cho vay trực tuyến</text><text x="24" y="196">cho vay ngang hàng · tín dụng NCC</text><text x="24" y="214">bao thanh toán (factoring)</text>
+      <rect class="bxv" x="285" y="132" width="265" height="112" rx="10"/><text class="t-b" x="299" y="156" font-size="14">Vốn khác</text><text x="299" y="178">cộng đồng (crowdfunding)</text><text x="299" y="196">hợp đồng thuê (leasing)</text><text x="299" y="214">tài trợ không hoàn lại · đối tác</text><text x="299" y="232">chiến lược</text>
+     </g>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>Tầm quan trọng của nguồn vốn (3 lý do):</b></p>
+    <ol><li><b>Thách thức về dòng tiền</b> – phải trả hàng tồn kho, lương, quảng cáo… <b>trước khi có doanh thu</b>.</li>
+     <li><b>Đầu tư vốn</b> – bất động sản, cơ sở hạ tầng, thiết bị.</li>
+     <li><b>Chu kỳ phát triển SP dài</b> – R&amp;D khoảng 3–5 năm trước khi có lợi nhuận.</li></ol>
+    <div class="trap"><b class="t">Bẫy:</b> Thiên thần, VC, IPO = <b>vốn chủ sở hữu</b> (không phải vay). Vendor credit, factoring = <b>vay nợ</b>. Crowdfunding, leasing, grant = <b>vốn khác</b>. Bootstrapping = <b>vốn cá nhân</b>.</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s45">
+  <h3>5. Pitching: Elevator vs On-Stage, Hatton (2007), cấu trúc 12 slide <span class="src">Slide 3.2 + NH 77–80</span></h3>
+  <figure class="fig" style="margin:0 0 10px">
+   <svg class="sv" viewBox="0 0 720 150" aria-label="Cấu trúc 12 slide bài pitch">
+    <g font-size="11.5">
+     <rect class="bx" x="2" y="8" width="114" height="52" rx="7"/><text class="t-b" x="59" y="30" text-anchor="middle">#1 Tiêu đề</text><text class="t-sm" x="59" y="48" text-anchor="middle" font-size="10.5">tên, logo, slogan</text>
+     <rect class="bx" x="122" y="8" width="114" height="52" rx="7"/><text class="t-b" x="179" y="30" text-anchor="middle">#2 Công ty</text><text class="t-sm" x="179" y="48" text-anchor="middle" font-size="10.5">mục tiêu, tầm nhìn</text>
+     <rect class="bx" x="242" y="8" width="114" height="52" rx="7"/><text class="t-b" x="299" y="30" text-anchor="middle">#3 Vấn đề</text><text class="t-sm" x="299" y="48" text-anchor="middle" font-size="10.5">có số liệu, nguồn</text>
+     <rect class="bx" x="362" y="8" width="114" height="52" rx="7"/><text class="t-b" x="419" y="30" text-anchor="middle">#4 Giải pháp</text><text class="t-sm" x="419" y="48" text-anchor="middle" font-size="10.5">demo, use case</text>
+     <rect class="bxw" x="482" y="8" width="114" height="52" rx="7"/><text class="t-b" x="539" y="30" text-anchor="middle">#5 Cơ hội TT</text><text class="t-sm" x="539" y="48" text-anchor="middle" font-size="10.5">TAM-SAM-SOM</text>
+     <rect class="bx" x="602" y="8" width="114" height="52" rx="7"/><text class="t-b" x="659" y="30" text-anchor="middle">#6 Thu hút KH</text><text class="t-sm" x="659" y="48" text-anchor="middle" font-size="10.5">marketing</text>
+     <rect class="bx" x="2" y="68" width="114" height="52" rx="7"/><text class="t-b" x="59" y="90" text-anchor="middle">#7 Cạnh tranh</text><text class="t-sm" x="59" y="108" text-anchor="middle" font-size="10.5">khác biệt, CPM</text>
+     <rect class="bx" x="122" y="68" width="114" height="52" rx="7"/><text class="t-b" x="179" y="90" text-anchor="middle">#8 Mô hình KD</text><text class="t-sm" x="179" y="108" text-anchor="middle" font-size="10.5">dòng doanh thu</text>
+     <rect class="bx" x="242" y="68" width="114" height="52" rx="7"/><text class="t-b" x="299" y="90" text-anchor="middle">#9 Cột mốc</text><text class="t-sm" x="299" y="108" text-anchor="middle" font-size="10.5">traction, 3–5 năm</text>
+     <rect class="bx" x="362" y="68" width="114" height="52" rx="7"/><text class="t-b" x="419" y="90" text-anchor="middle">#10 Tài chính</text><text class="t-sm" x="419" y="108" text-anchor="middle" font-size="10.5">3–5 năm, NPV, IRR</text>
+     <rect class="bx" x="482" y="68" width="114" height="52" rx="7"/><text class="t-b" x="539" y="90" text-anchor="middle">#11 Đội ngũ</text><text class="t-sm" x="539" y="108" text-anchor="middle" font-size="10.5">năng lực, cố vấn</text>
+     <rect class="bxo" x="602" y="68" width="114" height="52" rx="7"/><text class="t-b" x="659" y="90" text-anchor="middle">#12 Kêu gọi</text><text class="t-sm" x="659" y="108" text-anchor="middle" font-size="10.5">số tiền, % cổ phần</text>
+    </g>
+    <text x="360" y="142" text-anchor="middle" font-size="12">+ Phụ lục: slide dự phòng cho phần hỏi đáp (Q&amp;A)</text>
+   </svg>
+  </figure>
+  <div class="tgrid">
+   <div class="notes">
+    <div class="tbl sm"><table><tr><th>Elevator Pitch</th><th>On-Stage Pitch</th></tr>
+     <tr><td>Gọi vốn từ bất kỳ NĐT nào, ở bất kỳ đâu, <b>rất ngắn</b>: <b>≤ 2 phút, ≤ 300 từ</b>, dạng khái niệm, tập trung <b>WHAT</b> không phải HOW</td><td><b>Có điều kiện</b> về thời gian, không gian, chuẩn bị → thuyết trình đầy đủ với <b>demo tại chỗ</b> (bài tập: ≤ 15 phút, 5 NĐT)</td></tr></table></div>
+    <p><b>9 câu hỏi bài pitch phải trả lời:</b> vấn đề · giải pháp riêng · KH là ai &amp; đủ lớn? · quy mô hiện tại/tương lai · tiếp cận, giữ KH · cạnh tranh &amp; khác biệt · mô hình doanh thu/chi phí · năng lực đội · lời kêu gọi hành động.</p>
+    <p><b>Kêu gọi hành động</b> tùy người nghe: NĐT → số vốn ứng % cổ phần + kế hoạch dùng vốn · cuộc thi → xin phản hồi, hỗ trợ của BTC · bạn bè → phản hồi ý tưởng · chuyên gia → tìm cố vấn.</p>
+   </div>
+   <div class="notes">
+    <p><b>Khung Hatton (2007)</b> – phân tích <b>điểm mạnh, yếu của đội trong pitching</b>: trục ngang điểm mạnh (+10) ↔ điểm yếu (−10); trục dọc mức hiệu quả trình bày (cao / trung bình / thấp).</p>
+    <ul><li>Mạnh: sự đáng tin, minh bạch · kỹ năng thuyết trình (cao) · quản lý thời gian (TB) · tài liệu để lại chất lượng (thấp).</li>
+     <li>Yếu: không chuẩn bị câu hỏi tài chính · chưa nhấn mạnh lợi ích · không hiểu NĐT (cao) · chưa chuẩn bị thông tin cơ bản · thực hành chưa đủ (TB).</li></ul>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>"Gọi vốn từ bất kỳ NĐT nào, ở đâu, rất ngắn" → <b>Elevator Pitch</b> (NH 77). On-Stage → phương án "có điều kiện… demo tại chỗ" (NH 78); "≤ 2 phút, ≤ 300 từ, what" là của Elevator.</li>
+     <li>Hatton → <b>phân tích điểm mạnh, yếu của đội khi pitching</b>, không phải định giá/đánh giá MHKD (NH 79).</li>
+     <li>"Số tiền cần gọi, % giá trị công ty, kế hoạch dùng vốn" → slide <b>Kêu gọi hành động</b>, không phải slide Tài chính (NH 80).</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="topic" id="s46">
+  <h3>6. Kế hoạch kinh doanh: loại, cấu trúc, 8 bước phát triển <span class="src">Slide 3.3 + NH 61–76</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 620 262" aria-label="Ba loại kế hoạch kinh doanh và 8 bước">
+     <defs><marker id="ar11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7a8599"/></marker></defs>
+     <g font-size="12.5">
+      <text class="t-b" x="10" y="31">Tóm tắt</text><rect class="bxa" x="110" y="14" width="60" height="24" rx="4"/><text x="178" y="31">10–15 trang · DN mới bắt đầu</text>
+      <text class="t-b" x="10" y="63">Đầy đủ</text><rect class="bxo" x="110" y="46" width="140" height="24" rx="4"/><text x="258" y="63">25–35 trang · dùng cho nhà đầu tư</text>
+      <text class="t-b" x="10" y="95">Vận hành</text><rect class="bxv" x="110" y="78" width="400" height="24" rx="4"/><text x="120" y="95">40–100 trang · độc giả nội bộ, hướng dẫn vận hành</text>
+     </g>
+     <g font-size="12">
+      <rect class="bx" x="10" y="128" width="140" height="48" rx="7"/><text x="80" y="149" text-anchor="middle">1. Chuẩn bị</text><text class="t-sm" x="80" y="166" text-anchor="middle" font-size="10.5">mục tiêu, ai làm</text>
+      <rect class="bx" x="162" y="128" width="140" height="48" rx="7"/><text x="232" y="149" text-anchor="middle">2. Thu thập</text><text x="232" y="166" text-anchor="middle">thông tin</text>
+      <rect class="bx" x="314" y="128" width="140" height="48" rx="7"/><text x="384" y="149" text-anchor="middle">3. Tổng hợp &amp;</text><text x="384" y="166" text-anchor="middle">phân tích thông tin</text>
+      <rect class="bx" x="466" y="128" width="144" height="48" rx="7"/><text x="538" y="149" text-anchor="middle">4. Chiến lược &amp;</text><text x="538" y="166" text-anchor="middle">kế hoạch hoạt động</text>
+      <rect class="bx" x="10" y="206" width="140" height="48" rx="7"/><text x="80" y="227" text-anchor="middle">5. Tổng hợp</text><text x="80" y="244" text-anchor="middle">số liệu</text>
+      <rect class="bxw" x="162" y="206" width="140" height="48" rx="7"/><text x="232" y="227" text-anchor="middle">6. Phân tích &amp;</text><text x="232" y="244" text-anchor="middle">đánh giá kết quả</text>
+      <rect class="bxr" x="314" y="206" width="140" height="48" rx="7"/><text class="t-b" x="384" y="227" text-anchor="middle">7. Phân tích</text><text class="t-b" x="384" y="244" text-anchor="middle">rủi ro</text>
+      <rect class="bxo" x="466" y="206" width="144" height="48" rx="7"/><text x="538" y="227" text-anchor="middle">8. Hoàn thành</text><text x="538" y="244" text-anchor="middle">KHKD đầy đủ</text>
+     </g>
+     <path class="ln" d="M150 152 H158 M302 152 H310 M454 152 H462 M150 230 H158 M302 230 H310 M454 230 H462" marker-end="url(#ar11)"/>
+     <path class="ln" d="M538 176 V190 H80 V202" marker-end="url(#ar11)"/>
+    </svg>
+   </figure>
+   <div class="notes">
+    <p><b>KHKD</b>: tài liệu giải thích cơ hội KD, nhận diện thị trường sẽ phục vụ và chi tiết cách DN theo đuổi. Lý do: <b>bên trong</b> – buộc nhóm suy nghĩ có hệ thống; <b>bên ngoài</b> – truyền đạt giá trị cho NĐT, ngân hàng. Vai trò: kiểm tra thực tế toàn bộ · nhận lời khuyên/phản biện · mời gọi đầu tư · giới thiệu công ty. Chất lượng phụ thuộc <b>thời gian dành cho suy nghĩ và viết</b>.</p>
+    <p><b>Cấu trúc (Barringer &amp; Ireland):</b> bìa &amp; mục lục · tóm tắt · phân tích ngành · mô tả công ty · phân tích thị trường · khía cạnh kinh tế · kế hoạch tiếp thị · thiết kế &amp; phát triển SP · vận hành · đội ngũ quản lý &amp; cấu trúc · lịch trình tổng thể · dự báo tài chính · phụ lục.</p>
+    <p><b>Dấu hiệu chuẩn bị chưa tốt:</b> sáng lập không bỏ tiền · thiếu khách quan, trích dẫn · thị trường quá rộng · quá lạc quan tài chính · lỗi chính tả.</p>
+    <div class="trap"><b class="t">Bẫy:</b><ul>
+     <li>Phân tích rủi ro nằm <b>sau "phân tích và đánh giá kết quả"</b> (NH 63) – nội dung: <b>nhận diện, đo lường, phân tích rủi ro và dự kiến phương án xử lý, quản lý</b> (NH 74).</li>
+     <li>Phân tích đối thủ thuộc <b>phân tích thị trường</b>, không phải phân tích ngành (NH 64). KHKD KHÔNG có mục "phân tích sản phẩm thay thế" (NH 65).</li>
+     <li>Dùng nội bộ → <b>vận hành</b> (NH 67); 10–15 trang → <b>tóm tắt</b> (NH 71); đầy đủ → <b>25–35 trang</b> (NH 72).</li>
+     <li>"Thường phát triển MHKD rồi mới lập KHKD để tránh lập nhiều lần" → đây là phát biểu <b>SAI</b> theo ngân hàng (NH 62).</li>
+     <li>Thiết kế &amp; phát triển SP = <b>tình hình hiện tại, rủi ro &amp; thách thức, chi phí phát triển ước tính, sở hữu trí tuệ</b> (NH 73). Dự báo tài chính = <b>nguồn &amp; sử dụng vốn, giả định, BCTC dự kiến, phân tích rủi ro</b> (NH 76).</li>
+     <li>Cơ cấu chi phí và dòng doanh thu của MHKD là cơ sở cho dự báo trong KHKD → <b>cả a và b</b> (NH 75).</li>
+    </ul></div>
+   </div>
+  </div>
+ </article>
+</section>
+
+<!-- ================= CHẶNG 5 ================= -->
+<section class="stage" id="c5" style="--c:#c0392b">
+ <div class="stage-head"><h2>Chặng 5 · Mang vào phòng thi</h2><span class="when" data-when="5"></span><button class="donebtn" data-done="c5">Đánh dấu đã ôn</button></div>
+
+ <article class="topic" id="s51">
+  <h3>1. Bản nháp 2 tờ A4 viết tay (chép lại theo bố cục này) <span class="src">Bấm "🖨 In 2 tờ A4" để in thử đúng khổ</span></h3>
+  <div class="key noprint">Gợi ý chép tay: mỗi tờ chia 2 cột; chữ nhỏ, dùng viết tắt (KH = khách hàng, SP = sản phẩm, DN = doanh nghiệp, NĐT = nhà đầu tư, NCC = nhà cung cấp, TT = thị trường). Ưu tiên <b>danh sách có thứ tự</b> và <b>con số</b> vì đề hay hỏi "bước nào", "bao nhiêu", "NGOẠI TRỪ".</div>
+  <div class="cheat"><div class="page">
+   <div class="pg-title">TỜ 1 – Tổng quan · Ý tưởng · Khả thi · Ngành (slide 1.1 → 2.2)</div>
+   <div class="blk"><h4>1.1 Khái niệm – quy trình</h4>
+    <p>ĐMST = sáng tạo + đổi mới trên nền sáng tạo, gắn thực tiễn thương mại. OECD 2005: SP · quy trình · tiếp thị · tổ chức. Cấp độ: gia tăng (cải tiến nhỏ liên tục) · duy trì · <b>phá vỡ (Grab)</b> · đột phá.</p>
+    <p>KN: gia tăng của cải + năng động tầm nhìn/thay đổi/sáng tạo + gắn SP. SME: 1 người, địa phương, tuyến tính. IDE: nhóm đa chuyên môn, toàn cầu, đường J (lỗ đầu).</p>
+    <p>Vai trò: động lực ĐMST · disruptor · vườn ươm nhân tài · cầu nối công nghệ. Quan trọng: việc làm, GDP, cạnh tranh QG, vốn (VC), ngành mới, lan tỏa.</p>
+    <p><b>6 bước:</b> ý tưởng&amp;cơ hội → khả thi TT&amp;SP (tiền tiêu, SP mẫu) → ngành&amp;cạnh tranh → MHKD (BMC) → vốn&amp;tài chính → KHKD.</p></div>
+   <div class="blk"><h4>1.2 Nhà KN – đội nhóm</h4>
+    <p>✓ đam mê · tập trung SP&amp;KH · kiên trì · am hiểu thực thi. ✗ sai lầm: bẩm sinh · thích mạo hiểm · vì tiền · phải trẻ · thích hào quang.</p>
+    <p>Tư duy: logic truyền thống = thói quen, kinh nghiệm (hạn chế vấn đề mới); phát triển = thận trọng, thích thử thách; sáng tạo = nhạy bén thay đổi. NKN ĐMST cần cả PT + ST. Không ngại <b>dấn thân</b>; khó <b>cân bằng gia đình</b>; không cần làm được mọi việc.</p>
+    <p>Tâm lý (6): thành đạt, chấp nhận chưa rõ, tầm nhìn, kiên định, hiệu quả cá nhân, linh hoạt; &gt;3 tốt, &lt;3 thấp. Holland RIASEC → NKN = <b>E+A+I</b>. Xu hướng: đồng ý 17–20. Liêm chính 12–60. Stress 0–56, ≥28 là stress.</p>
+    <p>Đội: có ý tưởng → tuyển (nhu cầu→ứng viên→phỏng vấn→chọn); có đội → tìm ý tưởng. Khó nhất: <b>cùng triết lý KD</b>. Pitch gọi vốn = ý tưởng tìm đội. Phối hợp (truyền thông, tin cậy, tri thức đa dạng) vs quan hệ chuyên môn (tin tri thức người khác, tri thức sâu). Mentor 4 GĐ: quan hệ&amp;nguyên tắc → định hướng ưu tiên → triển khai → kết thúc&amp;nâng cấp.</p></div>
+   <div class="blk"><h4>1.3 Ý tưởng – cơ hội</h4>
+    <p><b>Kéo</b>: nhu cầu KH → cải tiến công nghệ; rủi ro thấp; người nhiều KN ngành; dễ được chấp nhận. <b>Đẩy</b>: công nghệ mới → tìm TT; vốn lớn, rủi ro cao; mạnh công nghệ; cạnh tranh tốt hơn. KH chịu trả tiền &gt; công nghệ ưu việt. FacePass = cả 2.</p>
+    <p>Ý tưởng (Barringer) + niềm tin + suy xét + hành động → cơ hội. Cơ hội (Sarasvathy 2003): bán &gt; chi phí SX. Ardichvili: cảm nhận → nhận diện kết nối → tạo kết nối mới. Effectuation: tôi là ai/biết gì/biết ai → làm được gì → giao tiếp → cam kết bên liên quan → phương tiện/mục tiêu mới.</p>
+    <p>Tiếp cận: xu hướng MT (kinh tế · xã hội · công nghệ · chính sách–chính trị) · phỏng vấn · quan sát. <b>Quan sát trước, phỏng vấn sau.</b> Ý tưởng tốt ≠ cơ hội tốt (Sai). Cơ hội = thị trường + tài chính + năng lực (cả 3).</p></div>
+   <div class="blk"><h4>2.1.1 Khả thi thị trường</h4>
+    <p>Phân khúc: brainstorm → thu hẹp (7: có tiền, dễ tiếp cận, lý do mua, SP hoàn chỉnh nhờ đối tác, đối thủ mạnh, tạo đà, hợp nhóm) → nghiên cứu cơ bản. Hạng 1 = hấp dẫn nhất.</p>
+    <p>Tiền tiêu = KH đầu tiên mua; chiếm được → lan lân cận, đổi ít chi tiết. End user profile = tổng hợp nhiều người (ưu tiên cộng 100); persona = 1 người tiêu biểu nhất.</p>
+    <p>TAM = số người dùng cuối × DT/năm/người (100% thị phần). Top-down: thứ cấp, kim tự tháp ngược. Bottom-up: danh sách KH, khảo sát 1 khu → suy rộng. Checklist: đủ lớn, không quá lớn (truyền miệng), dòng tiền dương ~3 năm. CAGR. TT tiếp theo: SP mới–KH cũ / SP cũ–KH mới.</p></div>
+   <div class="blk"><h4>2.1.2 Khả thi sản phẩm</h4>
+    <p>Kiểm tra ý tưởng = đánh giá <b>tiềm năng giá trị</b>; 3 bước: chọn PP (phỏng vấn, quan sát) → khảo sát ≥ <b>300 KH</b> → chọn ý tưởng hứa hẹn nhất.</p>
+    <p>Vòng đời SP: nhu cầu&amp;xúc tác → tìm lựa chọn → phân tích lựa chọn → mua SP của bạn → trả tiền → <b>lắp đặt</b> → dùng&amp;nhận giá trị → xác nhận giá trị → mua thêm → nói cho người khác. (NH85: sau phân tích → "quyết định sử dụng thử".) Đánh giá vòng đời giúp <b>nhà KN</b> xây tình huống.</p>
+    <p>Mô tả tổng quát SP → nhóm hết hiểu lầm + <b>KH tiềm năng</b> hiểu để góp ý. Lượng hóa giá trị: hiện tại ↔ khả dĩ, ngôn ngữ KH.</p>
+    <p>SP mẫu = minh họa trực quan bước đầu; mục tiêu: nhận diện khái niệm SP nhanh, rõ, chính xác. Loại: vật lý–phân tích (hữu hình); tập trung–toàn diện (hoàn thiện). Risitano: đặc tả vấn đề → khái niệm → hiện thân (vật lý, hình học) → chi tiết (thông số).</p>
+    <p>Tư duy thiết kế (d.school): đồng cảm → xác định (POV: ai, nhu cầu tiềm ẩn, vì sao sâu sắc) → ý tưởng (không phê phán) → mẫu (đồng cảm, khám phá, kiểm tra, cảm hứng) → kiểm tra (không giải thích nhiều). Empathy map (NH90): <b>Thinks–Says–Feels–Does</b>.</p>
+    <p>Tinh gọn: <b>Build → Measure → Learn</b>. Olsen 6: KH mục tiêu → nhu cầu chưa phục vụ (giả thuyết) → đề xuất giá trị → MVP → mẫu → kiểm tra. Cơ hội = quan trọng cao + hài lòng thấp.</p></div>
+   <div class="blk"><h4>2.2 Ngành – cạnh tranh</h4>
+    <p>5 áp lực → hấp dẫn ngành → <b>có nên gia nhập</b>. Người mới: quy mô, khác biệt, vốn, chi phí, kênh, pháp lý. NCC: số NCC, chuyển đổi, SP thay thế, hội nhập <b>trước</b>. Người mua: ít hơn NCC, chi phí, tiêu chuẩn hóa, hội nhập <b>sau</b>. Thay thế: lựa chọn, giá, chi phí chuyển đổi. Nội ngành: số đối thủ, khác biệt, tăng trưởng, chi phí cố định. KHÔNG có năng lực tài chính NKN. Thứ tự: mua → NCC → mới → thay thế → nội ngành.</p>
+    <p>Giá trị cốt lõi: duy nhất · quan trọng · phát triển theo thời gian. Đối thủ: trực tiếp · gián tiếp · tương lai (không có quá khứ). 6 nguồn tin: hội chợ, mua SP đối thủ, web/MXH, Google alert, sách báo blog, hỏi KH.</p>
+    <p>SWOT: S,W trong; O,T ngoài. SO dùng S nắm O · WO dùng O khắc phục W · ST dùng S chặn T · WT phòng thủ. Mục đích: xây chiến lược. Nguy cơ = yếu tố ngoài bất lợi.</p></div>
+   </div><div class="page sheet2">
+   <div class="pg-title">TỜ 2 – MHKD · Tài chính · Vốn &amp; Pitch · KHKD · Mẹo (slide 2.3 → 3.3)</div>
+   <div class="blk"><h4>2.3 Mô hình kinh doanh</h4>
+    <p>MHKD = tạo, chuyển giao, nắm bắt giá trị. Mọi tổ chức đều có. Nghĩa hẹp = <b>mô hình doanh thu</b>. Xác định sau đánh giá sơ bộ ý tưởng.</p>
+    <p>Chuẩn: bán lẻ truyền thống (Walmart, Amazon, Tiki, Shopee) · NSX/bán lẻ (Tesla, Apple, Vinamilk) · nhượng quyền (KFC, Highlands, Urban Station). Phá vỡ: TT mới (Xerox, Google Ads) · bình dân giá rẻ vừa đủ (Southwest, Ryanair) · bình dân đơn giản tiện (Grab, Xanh SM, Bee). Xerox 1958: bán → cho thuê. Thuê bao: phí định kỳ. Đa phương: ≥2 nhóm KH + phụ thuộc. Ngách: 1 phân khúc riêng.</p>
+    <p>Công cụ: bản đồ MT (zoom out) · BMC · VPC (zoom in).</p>
+    <p><b>BMC 9 khối</b>: HOW (đối tác chính – cung cấp nguồn lực; hoạt động chính – không thuê ngoài; nguồn lực chính – tài sản quan trọng nhất, đối thủ phải bắt chước) · WHAT (tuyên bố giá trị) · WHO (quan hệ KH, kênh, phân khúc KH) · chi phí (chỉ ghi tên) · doanh thu. 3 nhóm: tiếp thị – vận hành – tài chính. Không có "chi phí đầu tư ban đầu".</p>
+    <p><b>VPC</b> = phóng to VP + CS. Hồ sơ KH: jobs · pains · gains (KH mong muốn). Bản đồ giá trị: SP&amp;DV · pain relievers · gain creators.</p>
+    <p><b>Bản đồ MT</b> (bên ngoài): xu hướng chính (công nghệ, luật định, văn hóa–XH, kinh tế–XH) · lực lượng TT (phân khúc, nhu cầu, vấn đề TT, <b>chi phí chuyển đổi</b>, hấp dẫn DT) · lực lượng ngành (<b>NCC &amp; chuỗi giá trị</b>, bên liên quan, đối thủ, đối thủ mới, thay thế) · kinh tế vĩ mô (TT toàn cầu, TT vốn, hàng hóa&amp;nguồn lực, hạ tầng). KHÔNG có "lực lượng xã hội".</p>
+    <p>Phát triển MHKD: BMC ban đầu → kiểm định giá trị với KH → kiểm định SP (prototype/MVP) → xoay chuyển đến khi mở rộng.</p></div>
+   <div class="blk"><h4>3.1 Tài chính</h4>
+    <p>Doanh thu: bán/thuê, phí DV/thuê bao, cấp phép/nhượng quyền, môi giới/quảng cáo. Giá cố định (niêm yết, tính năng, phân khúc, khối lượng) vs linh hoạt (thương lượng, đấu giá, thị trường, tồn kho–thời gian). Định giá theo <b>giá trị</b>, <b>cao rồi giảm</b>.</p>
+    <p>5 nhóm: tín đồ CN (mua đầu tiên) → tiếp nhận sớm (không nhạy giá, muốn đặc biệt) → số đông sớm (quy mô, điểm giá chính) → số đông trễ (rõ ràng, chắc chắn) → bảo thủ.</p>
+    <p>LTV = Σ PV lợi nhuận gộp, 5 năm đầu. COCA = (TMSE − IBSE)/KH mới; nhỏ càng tốt. <b>LTV : COCA ≥ 3 : 1</b> (David Skok).</p>
+    <p>NPV ≥ 0 · IRR ≥ r · PP ≤ yêu cầu ⇒ khả thi. PP = năm trước khi hoàn vốn + phần còn thiếu / CF năm sau (vd 3 + 369,6/437 ≈ 3,85). Excel có NPV, IRR; không có PP. 5 bước: nhận diện → gán giá trị → dòng tiền → tính chỉ số → phân tích. Chìm = đã chi, không thu hồi; cơ hội = lợi ích bỏ lỡ. TV = CF(t+1)/(r − g).</p></div>
+   <div class="blk"><h4>3.2 Nguồn vốn – pitching</h4>
+    <p>Vì: dòng tiền (chi trước có DT) · đầu tư lớn · R&amp;D 3–5 năm. Cá nhân (quỹ riêng, gia đình, bootstrapping) · chủ sở hữu (thiên thần, VC, IPO) · vay (NH, online, P2P, tín dụng NCC, factoring) · khác (crowdfunding, leasing, grant, đối tác chiến lược).</p>
+    <p>Elevator: ≤2 phút, ≤300 từ, khái niệm, WHAT; bất kỳ NĐT, bất kỳ đâu. On-stage: có điều kiện, đầy đủ, demo (bài tập ≤15 phút). Hatton 2007: điểm mạnh/yếu của đội khi pitch.</p>
+    <p>12 slide: tiêu đề · mô tả công ty · vấn đề · giải pháp · cơ hội TT (TAM–SAM–<b>SOM</b> quyết định) · thu hút KH · cạnh tranh (CPM) · MHKD · cột mốc · tài chính (3–5 năm, NPV, IRR, PP) · đội · <b>kêu gọi</b> (tiền, % cổ phần, dùng vốn) + phụ lục Q&amp;A.</p></div>
+   <div class="blk"><h4>3.3 Kế hoạch kinh doanh</h4>
+    <p>Lý do: trong (suy nghĩ hệ thống) – ngoài (NĐT, ngân hàng). Vai trò: kiểm tra thực tế · lời khuyên · mời đầu tư · giới thiệu công ty. Tóm tắt 10–15 (mới bắt đầu) · đầy đủ 25–35 (NĐT) · vận hành 40–100 (nội bộ). Dấu hiệu kém: sáng lập không góp tiền, thiếu khách quan, TT quá rộng, quá lạc quan, lỗi chính tả.</p>
+    <p>Cấu trúc: bìa · tóm tắt · ngành · công ty · TT (có đối thủ) · kinh tế DN (hòa vốn) · tiếp thị · thiết kế&amp;phát triển SP (tình hình, rủi ro, chi phí, SHTT) · vận hành · đội ngũ · lịch trình (mốc) · dự báo TC (nguồn&amp;dùng vốn, giả định, BCTC, rủi ro) · phụ lục.</p>
+    <p>8 bước: chuẩn bị → thu thập → tổng hợp&amp;phân tích → chiến lược&amp;KH hoạt động → tổng hợp số liệu → phân tích&amp;đánh giá KQ → <b>phân tích rủi ro</b> → hoàn thành.</p></div>
+   <div class="blk"><h4>Mẹo chọn đáp án</h4>
+    <p>Đọc kỹ KHÔNG / NGOẠI TRỪ / SAI. Câu Đúng/Sai có từ tuyệt đối ("chắc chắn", "bắt buộc", "không cần", "tất cả") thường <b>Sai</b>. Khi các ý đều đúng → "cả ba câu trên". Đáp án ngân hàng hay chọn phương án <b>dài, đầy đủ nhất</b>.</p></div>
+  </div></div>
+ </article>
+
+ <article class="topic" id="s52">
+  <h3>2. Bảng "tình huống → đáp án" <span class="src">tra nhanh khi gặp từ khóa</span></h3>
+  <div class="tbl"><table id="sitTable"><tr><th style="width:52%">Đề nói / hỏi…</th><th>Chọn</th></tr></table></div>
+ </article>
+
+ <article class="topic" id="s53">
+  <h3>3. Đáp án 90 câu ngân hàng câu hỏi <span class="src">trích tự động từ "Ngan hang cau hoi.pdf"</span></h3>
+  <p class="noprint" style="font-size:14px;color:var(--muted);margin-top:0">Mỗi dòng: số câu – chữ cái đáp án – nội dung đáp án. Rê chuột (hoặc chạm) để xem câu hỏi.</p>
+  <div class="akey" id="akey"></div>
+ </article>
+
+ <article class="topic" id="s54">
+  <h3>4. 30 thẻ tự kiểm tra <span class="src">bấm vào thẻ để lật</span></h3>
+  <div class="row noprint" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><button class="ibtn" id="fcShuffle">Trộn thẻ</button><button class="ibtn" id="fcFlipAll">Lật tất cả</button></div>
+  <div class="cards" id="cards"></div>
+ </article>
+
+ <article class="topic" id="s55">
+  <h3>5. Chiến lược phân bổ thời gian (70 phút, 60–80 câu) <span class="src">khoảng 50–70 giây mỗi câu</span></h3>
+  <div class="tgrid">
+   <figure class="fig" style="margin:0">
+    <svg class="sv" viewBox="0 0 600 150" aria-label="Phân bổ thời gian 70 phút">
+     <rect class="bxo" x="10" y="30" width="386" height="50"/><text class="t-b" x="203" y="52" text-anchor="middle" font-size="13">Vòng 1 · khoảng 45 phút</text><text x="203" y="70" text-anchor="middle" font-size="12">làm hết câu chắc chắn, đánh dấu câu phân vân</text>
+     <rect class="bxw" x="396" y="30" width="120" height="50"/><text class="t-b" x="456" y="52" text-anchor="middle" font-size="13">Vòng 2 · 15'</text><text x="456" y="70" text-anchor="middle" font-size="12">tra 2 tờ A4</text>
+     <rect class="bxr" x="516" y="30" width="74" height="50"/><text class="t-b" x="553" y="52" text-anchor="middle" font-size="13">10'</text><text x="553" y="70" text-anchor="middle" font-size="12">soát</text>
+     <g class="t-sm" font-size="11.5"><text x="10" y="100">0'</text><text x="396" y="100" text-anchor="middle">45'</text><text x="516" y="100" text-anchor="middle">60'</text><text x="590" y="100" text-anchor="end">70'</text></g>
+     <text x="300" y="132" text-anchor="middle" font-size="12.5">Không bỏ trống câu nào: hết giờ thì chọn phương án đầy đủ/dài nhất.</text>
+    </svg>
+   </figure>
+   <div class="notes"><ol>
+    <li><b>Vòng 1</b>: đọc câu, gạch chân từ khóa (KHÔNG, NGOẠI TRỪ, SAI, thứ tự, con số). Câu nhận biết làm ngay, câu phân vân &gt; 1 phút thì đánh dấu và đi tiếp.</li>
+    <li><b>Vòng 2</b>: chỉ tra 2 tờ A4 cho câu đã đánh dấu – tờ 1 cho slide 1.1–2.2, tờ 2 cho 2.3–3.3. Câu có đáp án trong ngân hàng thì nhớ nguyên văn.</li>
+    <li><b>Vòng 3</b>: soát phiếu, kiểm tra không lệch dòng, không bỏ trống.</li>
+   </ol>
+   <div class="key">Trước ngày thi: làm ít nhất 2 đề thi thử 70 câu/70 phút trong file luyện trắc nghiệm, ôn hết danh sách "câu sai".</div></div>
+  </div>
+ </article>
+</section>
+<p class="footer">Tài liệu ôn tập soạn từ slide môn Khởi nghiệp (IM1021) và Ngân hàng câu hỏi của môn. Các con số "khoảng" là ước lượng hoặc minh họa từ ví dụ trong slide.</p>
+</main>
+
+<script id="bankdata" type="application/json">[{"n": 1, "q": "Khởi nghiệp được hiểu là quá trình:", "o": ["Là gắn liền với sản phẩm và dịch vụ", "Là có sự thay đổi và sáng tạo", "Là sự năng động của tầm nhìn", "Cả 3 câu trên"], "a": 3}, {"n": 2, "q": "Nhà khởi nghiệp là người:", "o": ["Có ý tưởng tiềm năng có giá trị", "Muốn biến ý tưởng thành tiềm năng có giá trị thành cơ hội khởi nghiệp", "Năng động và có tầm nhìn", "Cả ba câu trên đều đúng"], "a": 3}, {"n": 3, "q": "Nhà khởi nghiệp là người KHÔNG ngại:", "o": ["Dấn thân", "Chi tiền", "Đầu tư vào những ngành rủi ro cao", "Cạnh tranh"], "a": 0}, {"n": 4, "q": "Nhà khởi nghiệp có những đặc điểm sau, NGOẠI TRỪ:", "o": ["Nhạy bén", "Tiêu tiền thoải mái", "Kiên nhẫn", "Chấp nhận thử thách"], "a": 1}, {"n": 5, "q": "Nhà khởi nghiệp đổi mới sáng tạo cần có:", "o": ["Hệ thống tư duy phát triển", "Hệ thống tư duy sáng tạo", "Cả a và b đều cần", "Cả a và b đều không cần"], "a": 2}, {"n": 6, "q": "Điều KHÔNG quan trọng đối với nhà khởi nghiệp là:", "o": ["Có mô hình kinh doanh tốt", "Có năng lực thực hiện được tất cả các công việc của doanh nghiệp", "Có tư duy tốt", "Chấp nhận rủi ro"], "a": 1}, {"n": 7, "q": "Chọn phát biểu đúng về người có tư duy phát triển:", "o": ["Không liên tục học hỏi và xây dựng các phương pháp tư duy thành một hệ thống phát triển tổng thể", "Suy nghĩ thận trọng", "Luôn chạy theo cái mới bất chấp rủi ro", "Thường không kiểm soát được cảm xúc"], "a": 1}, {"n": 8, "q": "Chọn phát biểu đúng về người có tư duy sáng tạo:", "o": ["Nhạy bén với sự thay đổi của môi trường xung quanh", "Không có thói quen tìm kiếm lời giải cho các hiện tượng xung quanh", "Mang đến cho cuộc sống những sản phẩm đầy rủi ro khi sử dụng", "Giải quyết vấn đề theo suy nghĩ chủ quan"], "a": 0}, {"n": 9, "q": "“Ngày nay, môi trường quản trị doanh nghiệp được sự hỗ trợ bởi nhiều công cụ hiện đại, giúp nhà quản trị có thể dự báo được nhiều vấn đề. Do đó, nhà khởi nghiệp không cần trang bị cho mình kỹ năng tổ chức công việc trong điều kiện bất định, chỉ cần chuẩn bị tài chính”. Phát biểu này:", "o": ["Đúng", "Sai"], "a": 1}, {"n": 10, "q": "“Doanh nghiệp khởi nghiệp đổi mới sáng tạo sẽ chắc chắn có lợi nhuận ngay trong năm đầu tiên, do họ có lợi thế sáng tạo”. Nhận định này:", "o": ["Đúng", "Sai"], "a": 1}, {"n": 11, "q": "“Tư duy logic truyền thống hạn chế khi giải quyết vấn đề mới”. Nhận định này:", "o": ["Đúng", "Sai"], "a": 0}, {"n": 12, "q": "“Tất cả sự đổi mới trong doanh nghiệp đều là kết quả của sự sáng tạo”. Phát biểu này:", "o": ["Đúng", "Sai"], "a": 1}, {"n": 13, "q": "Doanh nghiệp có những cải tiến nhỏ, liên tục cho sản phẩm trong quá trình hoạt động, đó là đổi mới:", "o": ["Gia tăng", "Duy trì", "Phá vỡ", "Đột phá"], "a": 0}, {"n": 14, "q": "Mô hình kinh doanh của Grab là một dạng đổi mới ______ trong lĩnh vực dịch vụ giao thông công cộng.", "o": ["Gia tăng", "Duy trì", "Phá vỡ", "Đột phá"], "a": 2}, {"n": 15, "q": "Điều khó khăn nhất khi đi tìm đội nhóm cho ý tưởng khởi nghiệp là khó tìm được người:", "o": ["Có nhiều tiền", "Có kinh nghiệm", "Có cùng triết lý kinh doanh", "Có năng lực chuyên môn phù hợp"], "a": 2}, {"n": 16, "q": "Các nhà khởi nghiệp tham dự pitching để kêu gọi người khác rót tiền đầu tư vào dự án của mình. Đó là trường hợp:", "o": ["Ý tưởng khởi nghiệp đi tìm đội nhóm khởi nghiệp", "Đội nhóm khởi nghiệp đi tìm ý tưởng khởi nghiệp", "Cả hai câu a và b đều đúng", "Cả hai câu a và b đều sai"], "a": 0}, {"n": 17, "q": "Trong nền kinh tế hiện nay, rất cần các doanh nghiệp đổi mới sáng tạo vì những điều dưới đây, NGOẠI TRỪ:", "o": ["Sự cạnh tranh giữa các doanh nghiệp ngày càng khốc liệt", "Thế giới ngày càng có nhiều vấn đề phải giải quyết", "Đòi hỏi của thị trường gia tăng", "Thị trường lao động đã được đào tạo tốt hơn"], "a": 3}, {"n": 18, "q": "Một người thích làm theo thói quen, kinh nghiệm của mình. Đây là kiểu tư duy:", "o": ["Sáng tạo", "Logic truyền thống", "Phát triển", "Cả ba câu trên đều sai"], "a": 1}, {"n": 19, "q": "Người có tư duy phát triển luôn:", "o": ["Muốn làm những công việc thử thách", "Không thích những công việc thử thách", "Lo lắng khi thấy người khác thành công", "Khi bực bội sẽ dễ dàng từ bỏ công việc"], "a": 0}, {"n": 20, "q": "Điều nào sau đây khó xảy ra với nhà khởi nghiệp?", "o": ["Làm việc có kế hoạch", "Toàn tâm, toàn ý cho công việc", "Kiên nhẫn", "Cân bằng được thời gian cho gia đình và công việc"], "a": 3}, {"n": 21, "q": "“Một ý tưởng khởi nghiệp tốt sẽ mang đến cho bạn cơ hội kinh doanh tuyệt vời”. Phát biểu này:", "o": ["Đúng", "Sai"], "a": 1}, {"n": 22, "q": "Nhà khởi nghiệp tìm kiếm ý tưởng khởi nghiệp bằng “thị trường kéo” có nghĩa là họ:", "o": ["Căn cứ vào nhu cầu của thị trường để tạo sản phẩm đáp ứng nhu cầu đó bằng cách cải tiến, đổi mới công nghệ của mình.", "Tập trung vào nghiên cứu công nghệ mới, để từ đó tạo ra sản phẩm mới đáp ứng nhu cầu thị trường.", "Căn cứ vào quan hệ cung cầu trên thị trường, lĩnh vực nào cầu lớn hơn cung thì họ sẽ tập trung vào đó.", "Căn cứ vào sự cạnh tranh trên thị trường, lĩnh vực nào ít sự cạnh tranh thì nơi đó có nhiều ý tưởng để khởi nghiệp."], "a": 0}, {"n": 23, "q": "Nhà khởi nghiệp tìm kiếm ý tưởng khởi nghiệp bằng “công nghệ đẩy” có nghĩa là họ:", "o": ["Căn cứ vào nhu cầu của thị trường để tạo sản phẩm đáp ứng nhu cầu đó bằng cách cải tiến, đổi mới công nghệ của mình.", "Tập trung vào nghiên cứu công nghệ mới, để từ đó tạo ra sản phẩm mới đáp ứng nhu cầu thị trường.", "Căn cứ vào quan hệ cung cầu trên thị trường, lĩnh vực nào cầu lớn hơn cung thì họ sẽ tập trung vào đó.", "Căn cứ vào sự cạnh tranh trên thị trường, lĩnh vực nào ít sự cạnh tranh thì nơi đó có nhiều ý tưởng để khởi nghiệp."], "a": 1}, {"n": 24, "q": "Chọn phát biểu đúng về việc tìm kiếm ý tưởng khởi nghiệp:", "o": ["Đối với tìm kiếm ý tưởng khởi nghiệp từ “thị trường kéo”, khi triển khai kinh doanh từ ý tưởng đó, sản phẩm dễ dàng được chấp nhận từ thị trường hơn.", "Đối với tìm kiếm ý tưởng khởi nghiệp từ “công nghệ đẩy”, khi triển khai kinh doanh từ ý tưởng đó, khả năng cạnh tranh của doanh nghiệp sẽ tốt hơn.", "Tìm ý tưởng từ “công nghệ đẩy” phù hợp với những người/doanh nghiệp có thế mạnh về công nghệ, năng lực nghiên cứu.", "Cả ba câu a, b, c đều đúng", "Cả ba câu a, b, c đều sai"], "a": 3}, {"n": 25, "q": "Một ý tưởng khởi nghiệp trở thành cơ hội khởi nghiệp khi mà sản phẩm từ ý tưởng đó:", "o": ["Đáp ứng được nhu cầu thị trường, có tiềm năng phát triển, có khả năng cạnh tranh.", "Phù hợp với năng lực tài chính để đầu tư và khả thi về mặt tài chính khi đầu tư.", "Phù hợp với năng lực sẵn có của nhà khởi nghiệp để có thể triển khai và quản trị việc kinh doanh.", "Cả ba câu a, b, c đều đúng", "Chỉ câu a và b đúng"], "a": 3}, {"n": 26, "q": "Nhà khởi nghiệp phải “thấu hiểu khách hàng” để biết được những điều dưới đây, NGOẠI TRỪ:", "o": ["Đâu là phân khúc khách hàng phù hợp với năng lực kinh doanh của mình nhất?", "Hành vi mua của khách hàng là gì?", "Đặc điểm cụ thể của khách hàng ảnh hưởng lên quá trình mua là gì?", "Sẽ có được lợi nhuận là bao nhiêu từ khách hàng này?"], "a": 3}, {"n": 27, "q": "Khi phân tích cạnh tranh, nhà khởi nghiệp KHÔNG cần chỉ ra:", "o": ["Ai sẽ là đối thủ cạnh tranh của mình?", "Đối thủ sẽ cạnh tranh với mình bằng sản phẩm/giá trị gì?", "Mình sẽ dùng giá trị gì để cạnh tranh lại với đối thủ?", "Ý tưởng của mình cần bao nhiêu vốn để đầu tư triển khai?"], "a": 3}, {"n": 28, "q": "Khi phân tích thị trường cho ý tưởng khởi nghiệp, nhà khởi nghiệp KHÔNG cần:", "o": ["Phác họa được chân dung người dùng cuối.", "Chỉ ra được phân khúc thị trường mục tiêu.", "Ai đang bán sản phẩm cho họ và những doanh nghiệp ấy đang có lợi nhuận thế nào.", "Ước lượng được nhu cầu thị trường tiền tiêu."], "a": 2}, {"n": 29, "q": "Mô hình năm tác lực cạnh tranh của Michael Porter giúp nhà khởi nghiệp phân tích được các yếu tố dưới đây, NGOẠI TRỪ:", "o": ["Tiềm năng phát triển của sản phẩm thay thế", "Năng lực tài chính của nhà khởi nghiệp", "Sự cạnh tranh giữa các công ty trong ngành", "Sự gia nhập của các đối thủ tiềm năng", "Quyền thương lượng của nhà cung cấp và khách hàng"], "a": 1}, {"n": 30, "q": "Kết quả phân tích mô hình năm tác lực cạnh tranh của Michael Porter sẽ giúp nhà khởi nghiệp:", "o": ["Cân nhắc có nên tham gia vào ngành không.", "Ước lượng lợi nhuận thu được là bao nhiêu nếu đầu tư kinh doanh.", "Xác định mối quan hệ cung - cầu.", "Ước lượng số lượng nhân sự để triển khai kinh doanh."], "a": 0}, {"n": 31, "q": "Trong quá trình phân tích cạnh tranh, nhà khởi nghiệp cần phải xác định đối thủ cạnh tranh của mình là ai. Đối thủ đó không bao gồm nhóm nào sau đây?", "o": ["Đối thủ cạnh tranh trực tiếp", "Đối thủ cạnh tranh gián tiếp", "Đối thủ cạnh tranh trong quá khứ", "Đối thủ cạnh tranh trong tương lai"], "a": 2}, {"n": 32, "q": "Khi đánh giá cơ hội thị trường, nhà khởi nghiệp KHÔNG cần phải đi tìm câu trả lởi cho câu hỏi:", "o": ["Có bao nhiêu đối thủ cạnh tranh?", "Cơ hội thị trường đến từ đâu?", "Nắm bắt cơ hội thị trường bằng cách nào?", "Làm sao để nhận diện thời điểm khai thác cơ hội?"], "a": 0}, {"n": 33, "q": "Để xác định thị trường tiền tiêu, nhà khởi nghiệp cần phải trả lời được câu hỏi:", "o": ["Ai sẽ là nhóm khách hàng đầu tiên của mình?", "Họ có những tiêu chuẩn gì?", "Mình cần gì ở họ?", "Cả ba câu trên đều đúng"], "a": 3}, {"n": 34, "q": "Thị trường tiền tiêu là:", "o": ["Những khách hàng đầu tiên sẽ mua sản phẩm", "Khách hàng có tiền để tiêu dùng", "Khách hàng ưu tiên việc tiêu dùng lên trước những việc khác", "Cả ba câu trên đều sai"], "a": 0}, {"n": 35, "q": "Mô hình SWOT dùng để:", "o": ["Xây dựng chiến lược cho doanh nghiệp dựa trên điểm mạnh, điểm yếu, cơ hội và nguy cơ.", "Phân tích tình hình cạnh tranh trong ngành mà doanh nghiệp đang kinh doanh.", "Xác định vị thế cạnh tranh của doanh nghiệp.", "Xác định sản phẩm của nhà khởi nghiệp có ưu và nhược điểm gì."], "a": 0}, {"n": 36, "q": "Nguy cơ của doanh nghiệp là:", "o": ["Sự yếu kém của đội ngũ nhân sự trong doanh nghiệp", "Sự yếu kém về công nghệ trong doanh nghiệp", "Những yếu tố bên ngoài gây bất lợi cho doanh nghiệp", "Những điểm mà doanh nghiệp kém hơn đối thủ cạnh tranh"], "a": 2}, {"n": 37, "q": "Việc xác định cơ hội giúp nhà khởi nghiệp thấy được:", "o": ["Các xu hướng mới trong tương lai là gì?", "Trong những năm tới, những thay đổi nào trên thị trường mà nhà khởi nghiệp mong đợi?", "Những tác động hay xu hướng tích cực bên ngoài nào có lợi cho doanh nghiệp của nhà khởi nghiệp?", "Cả ba câu trên đều đúng"], "a": 3}, {"n": 38, "q": "“Một cơ hội kinh doanh được gọi là tốt thì nó phải có khả thi về tính thực tế và tài chính cho nhà khởi nghiệp”. Phát biểu này:", "o": ["Đúng", "Sai"], "a": 0}, {"n": 39, "q": "“Để tiết kiệm thời gian và tiền của, nhà khởi nghiệp không cần phải nghiên cứu thị trường trước khi lập doanh nghiệp, mà hãy làm rồi hiệu chỉnh. Như vậy sẽ dễ thành công hơn”. Phát biểu này:", "o": ["Đúng", "Sai"], "a": 1}, {"n": 40, "q": "“Để khởi nghiệp thành công, sản phẩm mà nhà khởi nghiệp muốn kinh doanh bắt buộc phải có tính đột phá, khác biệt với những sản phẩm đang có”. Phát biểu này:", "o": ["Đúng", "Sai"], "a": 1}, {"n": 41, "q": "Theo nghĩa hẹp, mô hình kinh doanh được hiểu là:", "o": ["Mô hình doanh thu", "Mô hình cạnh tranh", "Mô hình tuyên bố giá trị", "Mô hình vận hành"], "a": 0}, {"n": 42, "q": "Vào năm 1958, công ty Xerox đã thay đổi mô hình kinh doanh như thế nào để vươn thành công ty công nghệ hàng đầu?", "o": ["Thay đổi từ có phí sang miễn phí.", "Thay đổi cách thức từ bán sang cho thuê.", "Thay đổi từ bán qua đại lý trung gian thành bán trực tiếp đến người tiêu dùng.", "Áp dụng mô hình kinh tế chia sẻ."], "a": 1}, {"n": 43, "q": "Chọn phát biểu SAI về Khung mô hình kinh doanh:", "o": ["Là bản tốc ký bằng hình ảnh giúp đơn giản hóa cách thức vận hành của tổ chức vốn phức tạp.", "Mô tả cách “kiếm cơm” của một tổ chức.", "Không phải tổ chức nào cũng cần mô hình kinh doanh.", "Bao gồm chín thành phần liên kết với nhau."], "a": 2}, {"n": 44, "q": "Trong Khung mô hình kinh doanh, những người hoặc doanh nghiệp đóng vai trò chính hoặc cung cấp các nguồn lực chính cho doanh nghiệp là:", "o": ["Phân khúc khách hàng", "Đối tác chính", "Tuyên bố giá trị", "Nguồn lực chính"], "a": 1}, {"n": 45, "q": "Trong Khung mô hình kinh doanh, những tài sản quan trọng nhất cần có để vận hành mô hình kinh doanh là:", "o": ["Phân khúc khách hàng", "Đối tác chính", "Tuyên bố giá trị", "Nguồn lực chính"], "a": 3}, {"n": 46, "q": "Khung mô hình kinh doanh KHÔNG bao gồm thành phần nào sau đây?", "o": ["Nguồn lực chính", "Phân khúc khách hàng", "Kênh", "Chi phí đầu tư ban đầu"], "a": 3}, {"n": 47, "q": "Đâu là ví dụ điển hình cho mô hình kinh doanh nhượng quyền thương mại?", "o": ["Shopee", "KFC", "Netflix", "YouTube"], "a": 1}, {"n": 48, "q": "Khách hàng sẽ phải trả phí hàng tháng, hàng quý hoặc hàng năm để có quyền truy cập vào một sản phẩm là đặc điểm của mô hình kinh doanh nào?", "o": ["Mô hình kinh doanh đấu giá", "Mô hình thuê bao", "Mô hình kinh doanh quảng cáo", "Mô hình kinh doanh nhượng quyền thương mại"], "a": 1}, {"n": 49, "q": "Bán trực tiếp các sản phẩm do công ty khác sản xuất đến khách hàng với một mức giá cao hơn giá ban đầu là đặc điểm của mô hình kinh doanh nào?", "o": ["Mô hình kinh doanh nhà sản xuất/bán lẻ", "Mô hình kinh doanh bán lẻ truyền thống", "Mô hình kinh doanh nhượng quyền thương mại", "Mô hình kinh doanh đấu giá"], "a": 1}, {"n": 50, "q": "Thị trường tập trung phục vụ một phân khúc khách hàng riêng nhất định là đặc điểm của loại thị trường nào?", "o": ["Thị trường đại chúng", "Thị trường được phân khúc", "Thị trường ngách", "Cả ba câu trên đều sai"], "a": 2}, {"n": 51, "q": "Nền tảng đa phương (multi-sided platform) là mô hình kinh doanh có đặc điểm:", "o": ["Tác hợp hai hay nhiều nhóm khách hàng khác biệt", "Các nhóm khách hàng có mối quan hệ phụ thuộc qua lại", "Cả hai câu a và b đều đúng", "Cả hai câu a và b đều sai"], "a": 2}, {"n": 52, "q": "Đặc điểm nào sau đây là đặc điểm của mô hình kinh doanh đột phá trị trường mới?", "o": ["Mô hình nhắm vào các thị trường chưa được các doanh nghiệp khai thác, cũng như chưa từng tồn tại trong nền công nghiệp.", "Mô hình nhắm vào việc tạo ra các sản phẩm mới đáp ứng cho phân khúc khách hàng hiện tại của doanh nghiệp.", "Mô hình cho phép các nhà quảng cáo tiếp cận đến các ngách khách hàng mục tiêu.", "Mô hình cung cấp hàng hóa/dịch vụ giá rẻ mà vẫn đáp ứng vừa đủ các nhu cầu cơ bản nhất của khách hàng."], "a": 0}, {"n": 53, "q": "Chọn phát biểu đúng về mô hình kinh doanh:", "o": ["Mô hình kinh doanh được phân thành hai loại chính: mô hình đột phá thị trường mới và mô hình kinh doanh chuẩn.", "Khung tuyên bố giá trị là một sơ đồ gồm hai thành phần: Hồ sơ khách hàng và Sản phẩm.", "Mô hình kinh doanh “tốt nhất” là mô hình cho phép công ty mô tả giá trị mà nó tạo ra cho các bên liên quan sao cho hiệu quả và trình bày các hành động cần thiết để tạo ra giá trị đó sao cho phù hợp.", "Cả ba câu trên đều đúng"], "a": 2}, {"n": 54, "q": "Chọn phát biểu sai SAI về mô hình kinh doanh:", "o": ["Mô hình đột phá thị trường bình dân cung cấp hàng hóa/dịch vụ giá rẻ mà vẫn đáp ứng vừa đủ các nhu cầu cơ bản nhất của khách hàng.", "Các thành phần của Khung mô hình kinh doanh có thể được chia làm ba nhóm chính: tiếp thị, vận hành, tài chính.", "Bản đồ môi trường tập trung vào các yếu tố bên trong doanh nghiệp có ảnh trường trực tiếp đến mô hình kinh doanh của doanh nghiệp.", "Thời điểm phù hợp để xác định mô hình kinh doanh là sau khi đánh giá sơ bộ ý tưởng khởi nghiệp"], "a": 2}, {"n": 55, "q": "Mô tả các yếu tố liên quan đến việc khách hàng chuyển đổi sang đối thủ cạnh tranh là mô tả cho thành phần nào của Bản đồ môi trường?", "o": ["Các vấn đề về thị trường", "Chi phí chuyển đổi", "Các bên liên quan", "Đối thủ cạnh tranh"], "a": 1}, {"n": 56, "q": "Thành phần nào sau đây không thuộc Bản đồ môi trường?", "o": ["Các lực lượng xã hội", "Các lực lượng kinh tế vĩ mô", "Các lực lượng thị trường", "Các lực lượng trong ngành"], "a": 0}, {"n": 57, "q": "Nhà cung cấp và các thành phần trong chuỗi giá trị thuộc thành phần nào trong Bản đồ môi trường?", "o": ["Các xu hướng chính", "Các lực lượng thị trường", "Các lực lượng trong ngành", "Các lực lượng xã hội"], "a": 2}, {"n": 58, "q": "Trong Khung tuyên bố giá trị, Hồ sơ khách hàng bao gồm:", "o": ["Công việc khách hàng cần làm, lợi ích mà khách hàng mong muốn và những trở ngại mà khách hàng gặp phải.", "Lợi ích mà khách hàng mong muốn, những sản phẩm mà doanh nghiệp cung cấp cho khách hàng và các giá trị mà sản phẩm mang đến cho khách hàng.", "Những sản phẩm mà doanh nghiệp cung cấp cho khách hàng, các giá trị mà sản phẩm mang đến cho khách hàng và các giải pháp giúp giải quyết các trở ngại mà khách hàng đang gặp phải.", "Công việc khách hàng cần làm, lợi ích mà khách hàng mong muốn và các giải pháp giúp giải quyết các trở ngại mà khách hàng đang gặp phải."], "a": 0}, {"n": 59, "q": "Khung tuyên bố giá trị có thể được xem là bản phóng to của Khung mô hình kinh doanh với hai thành phần chính là:", "o": ["Tuyên bố giá trị và Mối quan hệ khách hàng", "Tuyên bố giá trị và Phân khúc khách hàng", "Mối quan hệ khách hàng và Phân khúc khách hàng", "Mối quan hệ khách hàng và Nguồn lực chính"], "a": 1}, {"n": 60, "q": "Yếu tố Lợi ích trong Hồ sơ khách hàng (của Khung tuyên bố giá trị) có nghĩa là gì?", "o": ["Mô tả các giá trị/lợi ích mà sản phẩm tạo ra cho khách hàng.", "Các lợi ích mà khách hàng mong muốn đạt được trong quá trình thực hiện công việc của mình.", "Cả hai câu a và b đều đúng", "Cả hai câu a và b đều sai"], "a": 1}, {"n": 61, "q": "Chọn phát biểu đúng về bản kế hoạch kinh doanh:", "o": ["Bản kế hoạch kinh doanh là một tài liệu giải thích một cơ hội kinh doanh, nhận diện thị trường sẽ phục vụ và cung cấp chi tiết phương cách doanh nghiệp theo đuổi điều đó.", "Bản kế hoạch kinh doanh là một tài liệu dạng văn bản với rất nhiều mô tả, bảng dữ liệu, đồ thị… định nghĩa chính xác về doanh nghiệp, nhận diện các mục tiêu của doanh nghiệp và được dùng như một tài liệu tổng quan về doanh nghiệp.", "Đối với doanh nghiệp khởi nghiệp, một kế hoạch kinh doanh hiệu quả sẽ trình bày về đội khởi nghiệp, chất lượng đội khởi nghiệp, các nguồn tài nguyên cần dùng và các dự báo về kết quả tài chính hiện tại, tương lai, lợi nhuận, phân tích dòng tiền… trong một khoảng thời gian hợp lý.", "Cả ba câu trên đều đúng"], "a": 3}, {"n": 62, "q": "Chọn phát biểu SAI về bản kế hoạch kinh doanh:", "o": ["Chất lượng hay sự hữu dụng của bản kế hoạch kinh doanh phụ thuộc vào thời gian nhà khởi nghiệp dành cho việc suy nghĩ và viết ra bản kế hoạch kinh doanh.", "Việc lập kế hoạch kinh doanh ở dạng văn bản là một dịp để nhà khởi nghiệp cân nhắc lại mọi việc và đảm bảo tính logic, chặt chẽ và khả thi của khởi nghiệp.", "Các nhà khởi nghiệp thường phát triển mô hình kinh doanh rồi sau đó mới lập bản kế hoạch kinh doanh nhằm tránh việc lập kế hoạch kinh doanh nhiều lần.", "Khi sử dụng các phần mềm hỗ trợ lập kế hoạch kinh doanh, nhà khởi nghiệp cần điều chỉnh, chọn lọc thông tin sao cho phù hợp với doanh nghiệp của mình, tránh trường hợp sao chép/tổng hợp các bản kế hoạch mẫu."], "a": 2}, {"n": 63, "q": "Phân tích rủi ro nên được thực hiện sau bước nào trong quá trình phát triển bản kế hoạch kinh doanh?", "o": ["Tổng hợp và phân tích thông tin", "Xác định chiến lược và kế hoạch hoạt động", "Tổng hợp số liệu", "Phân tích và đánh giá kết quả"], "a": 3}, {"n": 64, "q": "Phân tích đối thủ cạnh tranh nằm trong phần nào của bản kế hoạch kinh doanh?", "o": ["Phân tích thị trường", "Phân tích ngành", "Kế hoạch tiếp thị", "Kế hoạch vận hành"], "a": 0}, {"n": 65, "q": "Cấu trúc của bản kế hoạch kinh doanh KHÔNG bao gồm phần nào dưới đây?", "o": ["Phân tích ngành", "Phân tích thị trường", "Phân tích sản phẩm thay thế", "Phân tích khía cạnh kinh tế của doanh nghiệp"], "a": 2}, {"n": 66, "q": "Bảng phân tích SWOT hỗ trợ quy trình khởi nghiệp trong giai đoạn nào sau đây?", "o": ["Nhận diện vấn đề/cơ hội", "Phân tích cạnh tranh", "Xây dựng quá trình bán hàng", "Phát triển mô hình kinh doanh"], "a": 1}, {"n": 67, "q": "Loại kế hoạch kinh doanh nào chủ yếu được sử dụng trong nội bộ doanh nghiệp?", "o": ["Kế hoạch kinh doanh tóm tắt", "Kế hoạch kinh doanh đầy đủ", "Kế hoạch kinh doanh vận hành", "Cả ba câu trên đều sai"], "a": 2}, {"n": 68, "q": "Chọn phát biểu đúng về nội dung của bản kế hoạch kinh doanh:", "o": ["Phần kế hoạch tiếp thị cần trình bày chiến lược tiếp thị, định vị và các điểm khác biệt.", "Phần kế hoạch vận hành cần trình bày cách thức điều hành doanh nghiệp và sản phẩm sẽ được sản xuất ra sao.", "Phần kế hoạch thiết kế và phát triển sản phẩm cần mô tả bằng sáng chế, nhãn hiệu, bản quyền hoặc bí mật thương mại liên quan đến các sản phẩm đang phát triển.", "Cả ba câu trên đều đúng"], "a": 3}, {"n": 69, "q": "Bản kế hoạch kinh doanh sẽ giúp nhà khởi nghiệp:", "o": ["Kiểm tra thực tế toàn bộ và sâu sắc về việc khởi nghiệp", "Nhận được lời khuyên hay phản biện", "Giới thiệu công ty và mời gọi đầu tư", "Cả ba câu trên đều đúng"], "a": 3}, {"n": 70, "q": "Dấu hiệu nào cho thấy bản kế hoạch kinh doanh chưa được chuẩn bị tốt?", "o": ["Những nhà sáng lập không bỏ tiền vào công ty", "Thiếu khách quan, thiếu trích dẫn", "Xác định thị trường quá rộng, quá lạc quan về mặt tài chính", "Cả ba câu trên đều đúng"], "a": 3}, {"n": 71, "q": "Một bản kế hoạch kinh doanh có độ dài từ 10 đến 15 trang, phù hợp với các doanh nghiệp đang mới bắt đầu phát triển là:", "o": ["Kế hoạch kinh doanh tóm tắt", "Kế hoạch kinh doanh đầy đủ", "Kế hoạch kinh doanh vận hành", "Cả ba câu trên đều sai"], "a": 0}, {"n": 72, "q": "Chọn phát biểu đúng về bản kế hoạch kinh doanh đầy đủ:", "o": ["Thường dài từ 25 đến 35 trang, trình bày rất nhiều hoạt động và kế hoạch của công ty với mức độ chi tiết.", "Thường dài từ 10 đến 15 trang, phù hợp với các doanh nghiệp đang mới bắt đầu phát triển.", "Thường dài từ 40 đến 100 trang, là bản kế hoạch chi tiết và đầy đủ cho hoạt động của công ty.", "Cả ba câu trên đều chưa chính xác"], "a": 0}, {"n": 73, "q": "Trong bản kế hoạch kinh doanh, kế hoạch thiết kế và phát triển sản phẩm bao gồm những nội dung gì?", "o": ["Mô tả hình ảnh, công dụng và chức năng của sản phẩm.", "Mô tả chi tiết sản phẩm, các thành phần cấu thành lên sản phẩm, giá trị sản phẩm mang lại cho khách hàng.", "Mô tả quá trình thiết kế và sản xuất ra sản phẩm, đặc biệt nhấn mạnh vào giá sản phẩm khi thiết kế và phát triển.", "Mô tả tình hình hiện tại của quá trình phát triển sản phẩm, rủi ro và thách thức, chi phí phát triển ước tính và các vấn đề sở hữu trí tuệ."], "a": 3}, {"n": 74, "q": "Phân tích rủi ro trong bản kế hoạch kinh doanh cần thực hiện điều gì?", "o": ["Đo lường, phân tích các rủi ro và dự kiến phương án phòng ngừa rủi ro.", "Đánh giá mức độ rủi ro sau khi doanh nghiệp tiến hành triển khai kế hoạch kinh doanh.", "Nhận diện, đo lường, phân tích các rủi ro và dự kiến phương án xử lý, quản lý rủi ro.", "Đánh giá mức độ rủi ro trước khi doanh nghiệp tiến hành triển khai kế hoạch kinh doanh."], "a": 2}, {"n": 75, "q": "Chọn phát biểu đúng nhất về mô hình kinh doanh và kế hoạch kinh doanh:", "o": ["Cơ cấu chi phí của mô hình kinh doanh là cơ sở để mô tả chi tiết hơn về chi phí mà doanh nghiệp sẽ đưa vào vào dự báo tài chính trong bản kế hoạch kinh doanh.", "Thông tin về dòng doanh thu của mô hình kinh doanh đóng vai trò là cơ sở cho các dự báo doanh thu chi tiết hơn khi phát triển bản kế hoạch kinh doanh.", "Cả hai câu a và b đều đúng", "Cả hai câu a và b đều sai"], "a": 2}, {"n": 76, "q": "Dự báo tài chính trong bản kế hoạch kinh doanh cần chứa đựng những nội dung gì?", "o": ["Báo cáo nguồn vốn và việc sử dụng vốn, các giả định tài chính, báo cáo tài chính dự kiến và phân tích rủi ro.", "Báo cáo nguồn vốn và báo cáo dòng tiền của doanh nghiệp.", "Các báo cáo tài chính như báo cáo thu nhập dự kiến, bảng cân đối kế toán dự kiến và báo cáo lưu chuyển tiền tệ dự kiến.", "Cả ba câu trên đều chưa chính xác"], "a": 0}, {"n": 77, "q": "“Tình huống gọi vốn từ bất kỳ nhà đầu tư nào và ở bất kỳ đâu trong khoảng thời gian rất ngắn” là loại hình pitching nào?", "o": ["On-Stage Pitch", "Shark Tank", "Elevator Pitch", "Cả ba câu trên đều sai"], "a": 2}, {"n": 78, "q": "Chọn phát biểu đúng về On-Stage Pitch:", "o": ["Không quá 2 phút.", "Không quá 300 từ (hình ảnh và/hoặc từ ngữ kết hợp).", "Có điều kiện về thời gian, không gian và sự chuẩn bị để đưa ra một bài thuyết trình đầy đủ với sản phẩm minh họa (demo) tại chỗ.", "Tập trung vào làm cái gì (what), không tập trung vào làm như thế nào (how)."], "a": 2}, {"n": 79, "q": "Khung đánh giá được đề xuất bởi Hatton (2007) nhằm mục đích gì?", "o": ["Lựa chọn mô hình pitching.", "Phân tích những điểm mạnh, điểm yếu của đội khởi nghiệp trong pitching.", "Đánh giá mô hình kinh doanh của nhóm khởi nghiệp.", "Định giá mô hình kinh doanh của nhóm khởi nghiệp."], "a": 1}, {"n": 80, "q": "“Số tiền cần gọi, tương ứng với bao nhiêu phần trăm giá trị công ty, và kế hoạch sử dụng nguồn vốn này” nên nằm trong slide nào của bài thuyết trình gọi vốn?", "o": ["Giải pháp", "Cơ hội thị trường", "Tài chính", "Kêu gọi hành động"], "a": 3}, {"n": 81, "q": "Kiểm tra ý tưởng sản phẩm nhằm:", "o": ["Đánh giá tiềm năng giá trị qua nhiều khía cạnh khác nhau, giúp nhà khởi nghiệp có cơ hội xem xét, hiệu chỉnh và thanh đổi ý tưởng kinh doanh", "Đánh giá tiềm năng kinh tế dòng tiền của sản phẩm qua nhiều khía cạnh khác nhau", "Đánh giá tiềm năng xã hội dòng tiền của sản phẩm qua nhiều khía cạnh khác nhau", "Đánh giá tiềm năng lợi nhuận của sản phẩm qua nhiều khía cạnh khác nhau"], "a": 0}, {"n": 82, "q": "Đánh giá vòng đời sản phẩm giúp", "o": ["Nhà đầu tư biết khách hàng chưa mua và không có nhu cầu sử dụng sản phẩm trước đó", "Nhà đầu tư biết khách hàng đã mua và sử dụng sản phẩm trước đó", "Nhà khởi nghiệp xây dựng tình huống khách hàng mua và sử dụng sản phẩm xuyên suốt vòng đời", "Nhà đầu tư đánh giá tiềm năng lợi nhuận của sản phẩm"], "a": 2}, {"n": 83, "q": "Khi phân tích vòng đời sản phẩm, khách hàng (người trả tiền) sau khi tìm ra các lựa chọn các sản phẩm tương tự (bước 2 trong tình huống sử dụng vòng đời sản phẩm) sẽ:", "o": ["Phân tích các lựa chọn", "Trả tiền để lấy hàng", "Mua sản phẩm của bạn", "Sử dụng và nhận được giá trị"], "a": 0}, {"n": 84, "q": "Khi phân tích vòng đời sản phẩm, khách hàng sau khi trả tiền sẽ:", "o": ["Lắp đặt để sử dụng", "Phân tích các lựa chọn", "Tìm ra các lựa chọn cho sản phẩm tương tự", "Nhận diện nhu cầu và xúc tác để hành động"], "a": 0}, {"n": 85, "q": "Trong tình huống sử dụng vòng đời của sản phẩm, khách hàng sau khi nhận diện-phân tích các lựa chọn sẽ:", "o": ["Quyết định mua và sử dụng ngay", "Quyết định hợp tác lâu dài và giới thiệu cho khách hàng kế tiếp", "Quyết định sử dụng thử", "Quyết định hợp tác lâu dài và KHÔNG giới thiệu cho khách hàng kế tiếp"], "a": 2}, {"n": 86, "q": "Bảng ma trận mô tả tổng quát sản phẩm giúp:", "o": ["Khách hàng tiềm năng hiểu biết rõ ràng về sản phẩm dịch vụ để đóng góp cho nhà khởi nghiệp", "Thành viên nhóm khởi nghiệp hiểu biết rõ ràng về khách hàng", "Nhà đầu tư hiểu biết rõ ràng về khách hàng", "Cấp quản lý vĩ mô hiểu biết rõ ràng về khách hàng"], "a": 0}, {"n": 87, "q": "Thiết kế sản phẩm mẫu là:", "o": ["Minh hoạ trực quan bước đầu cho sản phẩm hoàn thiện", "Sản phẩm hoàn thiện cuối cùng bán đến khách hàng", "Sản phẩm hoàn thiện cuối cùng tặng khách hàng dùng thử", "Sản phẩm hoàn thiện cuối cùng cho khách hàng mượn dùng thử"], "a": 0}, {"n": 88, "q": "Mục tiêu chính của sản phẩm mẫu:", "o": ["Giúp khách hàng quyết định mua sản phẩm", "Giúp khách hàng quyết định mượn sản phẩm dùng thử và đánh giá", "Nhận diện khái niệm sản phẩm nhanh hơn, rõ ràng và chính xác hơn", "Giúp khách hàng quyết định mua các sản phẩm tương tự"], "a": 2}, {"n": 89, "q": "Khởi nghiệp tinh gọn (lean start up) gồm các giai đoạn:", "o": ["Xây dựng (build) – Học tập có kiểm chứng (learn) - Đo lường (measure)", "Xây dựng (build) – Đo lường (measure) – Học tập có kiểm chứng (learn)", "Học tập có kiểm chứng (learn) - Đo lường (measure) - Xây dựng (build)", "Học tập có kiểm chứng (learn) - Xây dựng (build) - Đo lường (measure)"], "a": 1}, {"n": 90, "q": "Tư duy thiết kế đồng cảm (empathy map) gồm 4 bước:", "o": ["Thinks (nghĩ) – Says (nói) – Feels (cảm nhận) – Does (hành động)", "Does (hành động) – Write (Viết cảm nhận) – Says (nói) – Feels (cảm nhận)", "Does (hành động) - Says (nói) - Write (Viết cảm nhận) – Feels (cảm nhận)", "Feels (cảm nhận) - Does (hành động) - Says (nói) - Write (Viết cảm nhận)"], "a": 0}]</script>
+<script>
+(function(){
+"use strict";
+var LS = 'im1021_mm_v1_';
+function load(k,d){ try{ var v = localStorage.getItem(LS+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(LS+k, JSON.stringify(v)); }catch(e){} }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var NS = 'http://www.w3.org/2000/svg';
+
+// ---------- Dữ liệu chặng ----------
+var STAGES = [
+ {id:'c1', name:'Chặng 1 · Tổng quan khởi nghiệp', short:'Tổng quan', color:'#2f5bd3', from:8, to:7, x:20, y:20, subs:[
+  ['s11','Đổi mới sáng tạo & phân loại'],['s12','Khởi nghiệp, nhà KN, DN KN'],['s13','Vai trò & quy trình 6 giai đoạn'],['s14','Nhà KN thành công, tư duy'],
+  ['s15','Chuẩn bị cá nhân, Holland'],['s16','Đội nhóm & cố vấn'],['s17','Thị trường kéo / công nghệ đẩy'],['s18','Cơ hội KN, effectuation']]},
+ {id:'c2', name:'Chặng 2 · Khả thi thị trường & SP', short:'Khả thi', color:'#0f8b8d', from:6, to:5, x:20, y:300, subs:[
+  ['s21','Phân khúc & 7 tiêu chí'],['s22','Tiền tiêu, chân dung, persona'],['s23','TAM, top-down / bottom-up'],['s24','Kiểm tra ý tưởng, vòng đời SP'],
+  ['s25','Mô tả SP, lượng hóa giá trị'],['s26','Sản phẩm mẫu, Risitano'],['s27','Tư duy thiết kế, empathy map'],['s28','Tinh gọn: Build–Measure–Learn']]},
+ {id:'c3', name:'Chặng 3 · Ngành, cạnh tranh & MHKD', short:'Ngành & MHKD', color:'#7a45c9', from:4, to:3, x:820, y:20, subs:[
+  ['s31','Năm áp lực cạnh tranh'],['s32','Giá trị cốt lõi, định vị'],['s33','SWOT & ma trận chiến lược'],['s34','Mô hình KD: khái niệm, phân loại'],
+  ['s35','Business Model Canvas'],['s36','Value Proposition Canvas'],['s37','Bản đồ môi trường']]},
+ {id:'c4', name:'Chặng 4 · Tài chính, vốn, pitch, KHKD', short:'Tài chính & KHKD', color:'#a86a12', from:2, to:2, x:820, y:300, subs:[
+  ['s41','Mô hình doanh thu, khung giá'],['s42','LTV & COCA'],['s43','NPV, IRR, PP'],['s44','Các loại nguồn vốn'],['s45','Pitching, Hatton, 12 slide'],['s46','Kế hoạch kinh doanh']]},
+ {id:'c5', name:'Chặng 5 · Mang vào phòng thi', short:'Phòng thi', color:'#c0392b', from:1, to:0, x:420, y:560, subs:[
+  ['s51','Bản nháp 2 tờ A4'],['s52','Tình huống → đáp án'],['s53','Đáp án 90 câu ngân hàng'],['s54','30 thẻ tự kiểm tra'],['s55','Chiến lược 70 phút']]}
+];
+var done = load('done', {});
+
+// ---------- Ngày thi ----------
+function parseDate(s){ if(!s) return null; var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+function fmt(d){ return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2); }
+function today0(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
+var examStr = load('exam', '');
+$('examDate').value = examStr;
+function stageDates(st){
+  var ex = parseDate(examStr); if(!ex) return null;
+  var a = new Date(ex), b = new Date(ex); a.setDate(a.getDate()-st.from); b.setDate(b.getDate()-st.to);
+  return [a,b];
+}
+function todayStage(){
+  var t = today0().getTime(), hit = null;
+  STAGES.forEach(function(st){ var r = stageDates(st); if(r && t>=r[0].getTime() && t<=r[1].getTime()) hit = st.id; });
+  var ex = parseDate(examStr);
+  if(!hit && ex && t < ex.getTime()-8*864e5) hit = 'c1';
+  return hit;
+}
+function daysLeft(){ var ex = parseDate(examStr); if(!ex) return null; return Math.round((ex - today0())/864e5); }
+function whenText(st){
+  var r = stageDates(st);
+  if(!r) return 'D−'+st.from+(st.to!==st.from?' → D'+(st.to?'−'+st.to:''):'')+' · chưa chọn ngày thi';
+  return (fmt(r[0])===fmt(r[1]) ? 'Ngày '+fmt(r[0]) : fmt(r[0])+' → '+fmt(r[1]));
+}
+
+// ---------- Sơ đồ tư duy (SVG) ----------
+function el(tag, attrs, parent, text){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(text!=null) e.textContent = text; if(parent) parent.appendChild(e); return e; }
+function drawMap(){
+  var svg = $('mindmap'); while(svg.firstChild) svg.removeChild(svg.firstChild);
+  var tdy = todayStage(), dl = daysLeft();
+  var cx = 600, cy = 350;
+  STAGES.forEach(function(st){
+    var h = 72 + st.subs.length*24 - 6, w = 360;
+    st._h = h;
+    var bx = st.x + (st.x < cx ? w : 0), by = st.y + h/2;
+    if(st.id==='c5'){ bx = st.x + w/2; by = st.y; }
+    var sx = st.id==='c5' ? cx : (st.x<cx ? cx-120 : cx+120), sy = st.id==='c5' ? cy+50 : cy;
+    var mx = (sx+bx)/2;
+    var d = st.id==='c5' ? 'M'+sx+' '+sy+' C'+sx+' '+(sy+60)+' '+bx+' '+(by-60)+' '+bx+' '+by
+                         : 'M'+sx+' '+sy+' C'+mx+' '+sy+' '+mx+' '+by+' '+bx+' '+by;
+    el('path', {d:d, fill:'none', stroke:st.color, 'stroke-width':3, opacity:.75}, svg);
+  });
+  // tâm
+  el('rect', {x:cx-120, y:cy-50, width:240, height:100, rx:18, fill:'#2f5bd3'}, svg);
+  el('text', {x:cx, y:cy-14, 'text-anchor':'middle', 'font-size':19, 'font-weight':700, style:'fill:#fff'}, svg, 'Khởi nghiệp · IM1021');
+  el('text', {x:cx, y:cy+12, 'text-anchor':'middle', 'font-size':14, style:'fill:#fff'}, svg, '60–80 câu · 70 phút · 2 tờ A4');
+  el('text', {x:cx, y:cy+36, 'text-anchor':'middle', 'font-size':15, 'font-weight':700, style:'fill:#ffe58a'}, svg,
+     dl===null ? 'Chọn ngày thi ở trên ↗' : (dl>0 ? 'Còn '+dl+' ngày tới ngày thi' : (dl===0 ? 'HÔM NAY THI – bình tĩnh!' : 'Đã qua ngày thi')));
+  STAGES.forEach(function(st){
+    var g = el('g', {}, svg), isT = st.id===tdy;
+    el('rect', {x:st.x, y:st.y, width:360, height:st._h, rx:14, fill:'var(--card)', stroke: isT ? 'var(--warn)' : st.color, 'stroke-width': isT ? 4 : 2}, g);
+    el('rect', {x:st.x, y:st.y, width:360, height:54, rx:14, fill:st.color, opacity:.14}, g);
+    var a = el('a', {href:'#'+st.id}, g);
+    el('text', {x:st.x+14, y:st.y+26, 'font-size':16, 'font-weight':700, style:'fill:'+st.color}, a, st.name);
+    el('text', {x:st.x+14, y:st.y+46, 'font-size':12.5, style:'fill:var(--muted)'}, g, whenText(st) + (isT ? '  · HÔM NAY' : ''));
+    if(done[st.id]){
+      el('circle', {cx:st.x+336, cy:st.y+26, r:14, fill:'var(--ok)'}, g);
+      el('text', {x:st.x+336, y:st.y+31, 'text-anchor':'middle', 'font-size':15, 'font-weight':700, style:'fill:#fff'}, g, '✓');
+    }
+    st.subs.forEach(function(s, i){
+      var aa = el('a', {href:'#'+s[0]}, g);
+      el('text', {x:st.x+18, y:st.y+76+i*24, 'font-size':14}, aa, '• '+s[1]);
+    });
+  });
+  // cây cho điện thoại
+  var h = '<div class="center">Khởi nghiệp · IM1021<br><span style="font-weight:500;font-size:14px">'+(dl===null?'Chọn ngày thi ở trên':(dl>0?'Còn '+dl+' ngày tới ngày thi':(dl===0?'HÔM NAY THI':'Đã qua ngày thi')))+'</span></div>';
+  STAGES.forEach(function(st){
+    h += '<div class="br'+(st.id===tdy?' today':'')+'" style="--c:'+st.color+'"><h3><a href="#'+st.id+'" style="color:'+st.color+';text-decoration:none">'+esc(st.name)+'</a><span style="font-size:12px;color:var(--muted);font-weight:500">'+esc(whenText(st))+(done[st.id]?' ✓':'')+'</span></h3><ul>';
+    st.subs.forEach(function(s){ h += '<li><a href="#'+s[0]+'">'+esc(s[1])+'</a></li>'; });
+    h += '</ul></div>';
+  });
+  $('mindtree').innerHTML = h;
+  // mục lục, nhãn ngày, nút đã ôn
+  var toc = '';
+  STAGES.forEach(function(st){ toc += '<a href="#'+st.id+'"'+(st.id===tdy?' class="today"':'')+'>'+(done[st.id]?'✓ ':'')+esc(st.name.replace(/ · .*/, ''))+': '+esc(st.short)+'</a>'; });
+  toc += '<a href="#s51">2 tờ A4</a><a href="#s53">Đáp án 90 câu</a><a href="#s54">Thẻ lật</a>';
+  $('toc').innerHTML = toc;
+  STAGES.forEach(function(st, i){
+    var w = document.querySelector('[data-when="'+(i+1)+'"]');
+    if(w) w.innerHTML = esc(whenText(st)) + (st.id===tdy ? '<span class="badge-today">HÔM NAY</span>' : '');
+    var b = document.querySelector('[data-done="'+st.id+'"]');
+    if(b){ b.classList.toggle('on', !!done[st.id]); b.textContent = done[st.id] ? '✓ Đã ôn' : 'Đánh dấu đã ôn'; }
+  });
+  $('countdown').textContent = dl===null ? '' : (dl>0 ? 'còn '+dl+' ngày' : (dl===0 ? 'hôm nay thi!' : 'đã thi'));
+}
+$('examDate').addEventListener('change', function(){ examStr = this.value; save('exam', examStr); drawMap(); });
+document.querySelectorAll('[data-done]').forEach(function(b){
+  b.addEventListener('click', function(){ var id = b.getAttribute('data-done'); if(done[id]) delete done[id]; else done[id] = 1; save('done', done); drawMap(); });
+});
+
+// ---------- Theme ----------
+var theme = load('theme', (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+function applyTheme(){ document.documentElement.setAttribute('data-theme', theme); }
+applyTheme();
+$('themeBtn').addEventListener('click', function(){ theme = theme==='dark' ? 'light' : 'dark'; save('theme', theme); applyTheme(); });
+
+// ---------- In 2 tờ A4 ----------
+$('printCheat').addEventListener('click', function(){
+  document.body.classList.add('print-cheat');
+  setTimeout(function(){ window.print(); }, 50);
+});
+window.addEventListener('afterprint', function(){ document.body.classList.remove('print-cheat'); });
+
+// ---------- Tình huống → đáp án ----------
+var SIT = [
+ ['Cải tiến nhỏ, liên tục cho SP','Đổi mới gia tăng'],['Grab trong giao thông công cộng','Đổi mới phá vỡ / MHKD đột phá bình dân'],
+ ['"Khởi nghiệp là quá trình…" / "Nhà KN là người…"','Cả 3 câu trên'],['Nhà KN KHÔNG ngại…','Dấn thân'],
+ ['Đặc điểm nhà KN NGOẠI TRỪ','Tiêu tiền thoải mái'],['Điều KHÔNG quan trọng với nhà KN','Làm được tất cả công việc của DN'],
+ ['Khó xảy ra với nhà KN','Cân bằng gia đình và công việc'],['Làm theo thói quen, kinh nghiệm','Tư duy logic truyền thống'],
+ ['Tư duy sáng tạo','Nhạy bén với thay đổi của môi trường'],['Tư duy phát triển','Thận trọng; muốn việc thử thách'],
+ ['Khó nhất khi tìm đội','Người có cùng triết lý kinh doanh'],['Đi pitching kêu gọi rót tiền','Ý tưởng đi tìm đội nhóm'],
+ ['Cần DN ĐMST, NGOẠI TRỪ','Lao động được đào tạo tốt hơn'],['Nhà KN nên kết hợp kiểu người (Holland)','E + A + I'],
+ ['Stress bắt đầu từ','28 điểm (thang 0–56)'],['Căn cứ nhu cầu TT rồi cải tiến công nghệ của mình','Thị trường kéo'],
+ ['Nghiên cứu công nghệ mới để tạo SP mới','Công nghệ đẩy'],['Ý tưởng tốt → cơ hội tuyệt vời','Sai'],
+ ['Đánh giá cơ hội TT KHÔNG cần hỏi','Có bao nhiêu đối thủ cạnh tranh?'],['Kết hợp phỏng vấn & quan sát','Quan sát trước, phỏng vấn sau'],
+ ['Thị trường tiền tiêu là','Những KH đầu tiên sẽ mua SP'],['Thấu hiểu KH KHÔNG để biết','Lợi nhuận bao nhiêu từ KH này'],
+ ['Phân tích TT KHÔNG cần','Ai đang bán cho họ và lời thế nào'],['Một người tiêu biểu nhất','Persona (KH điển hình)'],
+ ['Kim tự tháp ngược, dữ liệu thứ cấp','Top-down'],['Khảo sát 1 quận rồi suy ra toàn thành phố','Bottom-up'],
+ ['Khảo sát tối thiểu để có ý nghĩa thống kê','300 KH mục tiêu'],['Sau "trả tiền" trong vòng đời SP','Lắp đặt để sử dụng'],
+ ['Sau "phân tích các lựa chọn" (NH 85)','Quyết định sử dụng thử'],['Bảng mô tả tổng quát SP giúp','KH tiềm năng hiểu rõ SP để đóng góp'],
+ ['Sản phẩm mẫu là','Minh họa trực quan bước đầu cho SP hoàn thiện'],['Mục tiêu SP mẫu','Nhận diện khái niệm SP nhanh, rõ, chính xác hơn'],
+ ['Lean startup','Build → Measure → Learn'],['Empathy map 4 bước (NH 90)','Thinks – Says – Feels – Does'],
+ ['5 áp lực KHÔNG phân tích','Năng lực tài chính của nhà KN'],['Kết quả 5 áp lực giúp','Cân nhắc có nên tham gia ngành'],
+ ['Đối thủ KHÔNG gồm','Đối thủ trong quá khứ'],['SWOT dùng để','Xây chiến lược từ S, W, O, T'],
+ ['Nguy cơ (T) là','Yếu tố bên ngoài gây bất lợi'],['SWOT hỗ trợ giai đoạn (NH 66)','Phân tích cạnh tranh'],
+ ['MHKD theo nghĩa hẹp','Mô hình doanh thu'],['Xerox 1958','Từ bán sang cho thuê'],['KFC','Nhượng quyền'],
+ ['Trả phí tháng/quý/năm','Thuê bao'],['Bán hàng công ty khác giá cao hơn','Bán lẻ truyền thống'],['Một phân khúc riêng nhất định','Thị trường ngách'],
+ ['Cung cấp nguồn lực chính cho DN','Đối tác chính'],['Tài sản quan trọng nhất','Nguồn lực chính'],['BMC KHÔNG có','Chi phí đầu tư ban đầu'],
+ ['VPC phóng to 2 khối','Tuyên bố giá trị + Phân khúc KH'],['Hồ sơ KH gồm','Công việc, lợi ích mong muốn, trở ngại'],
+ ['Chi phí chuyển đổi thuộc','Lực lượng thị trường'],['NCC & chuỗi giá trị thuộc','Lực lượng trong ngành'],['KHÔNG thuộc bản đồ MT','Các lực lượng xã hội'],
+ ['LTV : COCA khuyến cáo','≥ 3 : 1'],['NPV khả thi','NPV ≥ 0'],['IRR khả thi','IRR ≥ suất chiết khấu'],['Excel không có hàm','PP'],
+ ['Đã chi, không thu hồi','Chi phí chìm'],['Lợi ích bỏ lỡ','Chi phí cơ hội'],['Thiên thần, VC, IPO','Vốn chủ sở hữu'],['Factoring, vendor credit','Vốn vay nợ'],
+ ['Gọi vốn bất kỳ đâu, rất ngắn','Elevator Pitch'],['On-Stage Pitch','Có điều kiện, đầy đủ, demo tại chỗ'],['Hatton (2007)','Điểm mạnh/yếu của đội khi pitching'],
+ ['Số tiền gọi, % công ty, dùng vốn','Slide Kêu gọi hành động'],['TAM–SAM–SOM: quyết định hiện tại','SOM'],
+ ['KHKD dùng nội bộ','Kế hoạch vận hành (40–100 tr)'],['10–15 trang, DN mới bắt đầu','Kế hoạch tóm tắt'],['Đầy đủ dài','25–35 trang'],
+ ['Phân tích rủi ro sau bước','Phân tích và đánh giá kết quả'],['Phân tích đối thủ nằm trong','Phân tích thị trường'],['KHKD KHÔNG có phần','Phân tích sản phẩm thay thế'],
+ ['Phát biểu SAI về KHKD (NH 62)','"Phát triển MHKD rồi mới lập KHKD để tránh lập nhiều lần"']
+];
+var tb = $('sitTable'); SIT.forEach(function(r){ var tr = document.createElement('tr'); tr.innerHTML = '<td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td>'; tb.appendChild(tr); });
+
+// ---------- Đáp án 90 câu ----------
+var BANK = JSON.parse($('bankdata').textContent);
+var LET = 'abcde', ak = '';
+BANK.forEach(function(q){ ak += '<div title="'+esc(q.q)+'"><b>'+q.n+'.'+LET[q.a]+'</b> '+esc(q.o[q.a])+'</div>'; });
+$('akey').innerHTML = ak;
+$('akey').addEventListener('click', function(e){ var d = e.target.closest('div[title]'); if(d && !d.dataset.open){ d.dataset.open = 1; d.insertAdjacentHTML('afterbegin', '<span style="color:var(--muted)">'+esc(d.title)+'<br></span>'); } });
+
+// ---------- 30 thẻ ----------
+var CARDS = [
+ ['4 loại ĐMST theo đối tượng (OECD 2005)?','Sản phẩm · quy trình · tiếp thị · tổ chức'],
+ ['4 cấp độ đổi mới?','Gia tăng · duy trì · phá vỡ · đột phá'],
+ ['3 đặc điểm của khởi nghiệp?','Gia tăng của cải · năng động tầm nhìn, thay đổi, sáng tạo · gắn với sản phẩm'],
+ ['6 giai đoạn quy trình khởi nghiệp?','Ý tưởng & cơ hội → khả thi TT & SP → ngành & cạnh tranh → MHKD → vốn & tài chính → KHKD'],
+ ['4 đặc điểm nhà KN thành công?','Đam mê · tập trung SP & KH · kiên trì bất chấp thất bại · am hiểu thực thi'],
+ ['5 quan niệm sai lầm về nhà KN?','Bẩm sinh · thích mạo hiểm · vì tiền · phải trẻ · thích hào quang'],
+ ['Holland: nhà KN nên kết hợp?','E (dám nghĩ dám làm) + A (nghệ sĩ) + I (nghiên cứu)'],
+ ['4 giai đoạn quy trình cố vấn?','Xây quan hệ & nguyên tắc → định hướng ưu tiên → triển khai → kết thúc & nâng cấp'],
+ ['Thị trường kéo vs công nghệ đẩy: rủi ro?','Kéo: thấp · Đẩy: cao, vốn lớn'],
+ ['3 bước nhận thức cơ hội (Ardichvili)?','Cảm nhận nhu cầu/tài nguyên → nhận diện kết nối → tạo kết nối mới phù hợp nhất'],
+ ['4 tác lực môi trường khi quan sát xu hướng?','Kinh tế · xã hội · tiến bộ công nghệ · chính sách & chính trị'],
+ ['3 bước phân khúc thị trường?','Brainstorm → thu hẹp (7 tiêu chí) → nghiên cứu cơ bản'],
+ ['Thị trường tiền tiêu là gì?','TT mà khi chiếm ưu thế có sức mạnh chiếm TT lân cận, chỉ đổi ít chi tiết SP'],
+ ['End user profile vs persona?','Tổng hợp nhiều cá nhân vs 1 người tiêu biểu nhất'],
+ ['Công thức TAM?','Số người dùng cuối × doanh thu hằng năm mỗi người'],
+ ['Bước đầu & cuối của vòng đời sử dụng SP?','Nhận diện nhu cầu & xúc tác hành động … nói cho nhiều người khác'],
+ ['4 bước thiết kế SP (Risitano)?','Đặc tả vấn đề → khái niệm → hiện thân → chi tiết'],
+ ['5 bước tư duy thiết kế?','Đồng cảm → xác định vấn đề → tìm ý tưởng → tạo mẫu → kiểm tra'],
+ ['POV gồm 3 nội dung?','Ai là người dùng · nhu cầu tiềm ẩn chưa thỏa mãn · vì sao sâu sắc'],
+ ['Vòng lặp khởi nghiệp tinh gọn?','Build → Measure → Learn'],
+ ['5 áp lực cạnh tranh?','Người mới · NCC · người mua · SP thay thế · cạnh tranh nội ngành'],
+ ['3 yếu tố giá trị cốt lõi mạnh?','Duy nhất · quan trọng · phát triển theo thời gian'],
+ ['Chiến lược WT?','Phòng thủ: giảm điểm yếu, tránh mối đe dọa'],
+ ['Hai loại MHKD chính?','Chuẩn (standard) và phá vỡ (disruptive)'],
+ ['9 khối BMC?','Đối tác · hoạt động · nguồn lực · tuyên bố giá trị · quan hệ KH · kênh · phân khúc KH · chi phí · doanh thu'],
+ ['4 nhóm của Bản đồ môi trường?','Xu hướng chính · lực lượng thị trường · lực lượng trong ngành · kinh tế vĩ mô'],
+ ['Tiêu chí khả thi NPV, IRR, PP?','NPV ≥ 0 · IRR ≥ r · PP ≤ thời gian yêu cầu'],
+ ['4 loại nguồn vốn?','Cá nhân · chủ sở hữu · vay nợ · khác'],
+ ['Elevator Pitch?','≤ 2 phút, ≤ 300 từ, dạng khái niệm, tập trung WHAT'],
+ ['3 loại KHKD và độ dài?','Tóm tắt 10–15 · đầy đủ 25–35 · vận hành 40–100 trang']
+];
+var order = CARDS.map(function(_,i){return i;});
+function drawCards(){
+  $('cards').innerHTML = order.map(function(i, k){ var c = CARDS[i];
+    return '<div class="fc" tabindex="0"><div class="in"><div class="fa"><span class="num">#'+(k+1)+'</span>'+esc(c[0])+'</div><div class="fb">'+esc(c[1])+'</div></div></div>'; }).join('');
+}
+drawCards();
+$('cards').addEventListener('click', function(e){ var c = e.target.closest('.fc'); if(c) c.classList.toggle('flip'); });
+$('cards').addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ var c = e.target.closest('.fc'); if(c){ e.preventDefault(); c.classList.toggle('flip'); } } });
+$('fcShuffle').addEventListener('click', function(){ for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; } drawCards(); });
+$('fcFlipAll').addEventListener('click', function(){ var cs = document.querySelectorAll('.fc'); var any = Array.prototype.some.call(cs, function(c){ return !c.classList.contains('flip'); }); cs.forEach(function(c){ c.classList.toggle('flip', any); }); });
+
+// ---------- Tìm nhanh ----------
+function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d'); }
+function clearMarks(){ document.querySelectorAll('mark.sh').forEach(function(m){ var t = document.createTextNode(m.textContent); m.parentNode.replaceChild(t, m); t.parentNode.normalize(); }); }
+var firstHit = null;
+function doSearch(){
+  clearMarks(); firstHit = null;
+  var q = $('q').value.trim(), info = $('searchInfo');
+  var blocks = document.querySelectorAll('.topic');
+  if(q.length < 2){ blocks.forEach(function(b){ b.classList.remove('dim'); }); info.textContent = ''; return; }
+  var nq = norm(q), count = 0, nb = 0;
+  blocks.forEach(function(b){
+    var hit = norm(b.textContent).indexOf(nq) >= 0;
+    b.classList.toggle('dim', !hit);
+    if(!hit) return; nb++;
+    if(!firstHit) firstHit = b;
+    var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+      var p = n.parentNode; if(!p || p.closest('svg') || p.closest('script')) return NodeFilter.FILTER_REJECT;
+      return norm(n.nodeValue).indexOf(nq) >= 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+    var nodes = []; while(w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(n){
+      var v = n.nodeValue, nv = norm(v), out = document.createDocumentFragment(), i = 0, j;
+      while((j = nv.indexOf(nq, i)) >= 0){ out.appendChild(document.createTextNode(v.slice(i, j))); var m = document.createElement('mark'); m.className = 'sh'; m.textContent = v.slice(j, j+q.length); out.appendChild(m); count++; i = j + q.length; }
+      out.appendChild(document.createTextNode(v.slice(i))); n.parentNode.replaceChild(out, n);
+    });
+  });
+  info.textContent = nb ? (count+' kết quả · '+nb+' mục') : 'không thấy';
+}
+var tmr = null;
+$('q').addEventListener('input', function(){ clearTimeout(tmr); tmr = setTimeout(doSearch, 200); });
+$('q').addEventListener('keydown', function(e){ if(e.key==='Enter' && firstHit){ e.preventDefault(); var m = firstHit.querySelector('mark.sh') || firstHit; m.scrollIntoView({block:'center'}); } if(e.key==='Escape'){ this.value=''; doSearch(); } });
+
+drawMap();
+setInterval(drawMap, 60*60*1000);
+})();
+</script>
+</body>
+</html>
